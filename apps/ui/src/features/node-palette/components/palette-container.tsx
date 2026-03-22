@@ -1,4 +1,8 @@
+import { useT } from '@spectra/i18n'
+
 export function PaletteContainer() {
+  const { t } = useT()
+
   return (
     <div
       className="flex flex-col overflow-hidden"
@@ -6,11 +10,11 @@ export function PaletteContainer() {
     >
       <div className="p-3 pb-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
         <h3 className="text-[10.5px] font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
-          Nodes
+          {t('palette.title')}
         </h3>
         <input
           type="text"
-          placeholder="Search nodes..."
+          placeholder={t('palette.search_placeholder')}
           className="w-full h-[30px] rounded-md px-3 text-xs outline-none"
           style={{
             background: 'var(--bg-base)',
@@ -20,12 +24,12 @@ export function PaletteContainer() {
         />
       </div>
       <div className="flex-1 overflow-y-auto py-1.5">
-        <PaletteCategory name="Sources" color="var(--node-source)" count={5} />
-        <PaletteCategory name="Materials" color="var(--node-material)" count={6} />
-        <PaletteCategory name="Structures" color="var(--node-structure)" count={5} />
-        <PaletteCategory name="Solvers" color="var(--node-solver)" count={4} />
-        <PaletteCategory name="Analysis" color="var(--node-analysis)" count={4} />
-        <PaletteCategory name="Output" color="var(--node-output)" count={3} />
+        <PaletteCategory name={t('palette.category.sources')} color="var(--node-source)" count={5} />
+        <PaletteCategory name={t('palette.category.materials')} color="var(--node-material)" count={6} />
+        <PaletteCategory name={t('palette.category.structures')} color="var(--node-structure)" count={5} />
+        <PaletteCategory name={t('palette.category.solvers')} color="var(--node-solver)" count={4} />
+        <PaletteCategory name={t('palette.category.analysis')} color="var(--node-analysis)" count={4} />
+        <PaletteCategory name={t('palette.category.output')} color="var(--node-output)" count={3} />
       </div>
     </div>
   )

@@ -1,18 +1,22 @@
+import { useT } from '@spectra/i18n'
+
 export function ResultsPanel() {
+  const { t } = useT()
+
   return (
     <div
       className="col-span-3 flex flex-col"
       style={{ background: 'var(--bg-deep)', borderTop: '1px solid var(--border-default)' }}
     >
       <div className="flex items-center h-8 px-3" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-        <Tab label="Spectrum" active />
-        <Tab label="Data Table" />
-        <Tab label="Efficiency" />
-        <Tab label="Run Log" />
+        <Tab label={t('results.tab.spectrum')} active />
+        <Tab label={t('results.tab.data_table')} />
+        <Tab label={t('results.tab.efficiency')} />
+        <Tab label={t('results.tab.run_log')} />
       </div>
       <div className="flex-1 flex items-center justify-center">
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          Run a simulation to see results
+          {t('results.empty')}
         </p>
       </div>
     </div>

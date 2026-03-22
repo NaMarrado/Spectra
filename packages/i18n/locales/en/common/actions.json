@@ -1,0 +1,12 @@
+{
+  "common.run": "Run",
+  "common.stop": "Stop",
+  "common.save": "Save",
+  "common.undo": "Undo",
+  "common.redo": "Redo",
+  "common.delete": "Delete",
+  "common.cancel": "Cancel",
+  "common.ok": "OK",
+  "common.search": "Search",
+  "common.export": "Export"
+}

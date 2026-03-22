@@ -1,0 +1,12 @@
+{
+  "common.run": "Spustit",
+  "common.stop": "Zastavit",
+  "common.save": "Uložit",
+  "common.undo": "Zpět",
+  "common.redo": "Znovu",
+  "common.delete": "Smazat",
+  "common.cancel": "Zrušit",
+  "common.ok": "OK",
+  "common.search": "Hledat",
+  "common.export": "Exportovat"
+}

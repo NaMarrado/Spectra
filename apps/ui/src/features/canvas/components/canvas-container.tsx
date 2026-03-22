@@ -1,4 +1,8 @@
+import { useT } from '@spectra/i18n'
+
 export function CanvasContainer() {
+  const { t } = useT()
+
   return (
     <div className="relative overflow-hidden" style={{ background: 'var(--bg-base)' }}>
       <div
@@ -10,7 +14,7 @@ export function CanvasContainer() {
       />
       <div className="absolute inset-0 flex items-center justify-center">
         <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Drag nodes from the palette to start building
+          {t('canvas.empty')}
         </p>
       </div>
     </div>

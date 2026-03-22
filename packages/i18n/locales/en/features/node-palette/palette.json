@@ -1,0 +1,10 @@
+{
+  "palette.title": "Nodes",
+  "palette.search_placeholder": "Search nodes...",
+  "palette.category.sources": "Sources",
+  "palette.category.materials": "Materials",
+  "palette.category.structures": "Structures",
+  "palette.category.solvers": "Solvers",
+  "palette.category.analysis": "Analysis",
+  "palette.category.output": "Output"
+}
