@@ -1,33 +1,38 @@
 import { useT } from '@spectra/i18n'
 import { CATEGORY_COLORS, type NodeCategory } from '@spectra/graph-engine'
 import { getAllNodeTypes } from '@spectra/node-registry'
+import { useUIStore } from '../../../stores/ui-store'
 import { PaletteSearch } from './palette-search'
 import { PaletteCategory } from './palette-category'
 import { usePaletteSearch } from '../hooks/use-palette-search'
 
-const CATEGORIES: { key: NodeCategory; translationKey: string }[] = [
-  { key: 'sources', translationKey: 'palette.category.sources' },
-  { key: 'materials', translationKey: 'palette.category.materials' },
-  { key: 'structures', translationKey: 'palette.category.structures' },
-  { key: 'solvers', translationKey: 'palette.category.solvers' },
-  { key: 'analysis', translationKey: 'palette.category.analysis' },
-  { key: 'output', translationKey: 'palette.category.output' },
+const CATEGORIES: { key: NodeCategory; translationKey: string; descKey: string }[] = [
+  { key: 'sources', translationKey: 'palette.category.sources', descKey: 'palette.category.sources.desc' },
+  { key: 'materials', translationKey: 'palette.category.materials', descKey: 'palette.category.materials.desc' },
+  { key: 'structures', translationKey: 'palette.category.structures', descKey: 'palette.category.structures.desc' },
+  { key: 'solvers', translationKey: 'palette.category.solvers', descKey: 'palette.category.solvers.desc' },
+  { key: 'analysis', translationKey: 'palette.category.analysis', descKey: 'palette.category.analysis.desc' },
+  { key: 'output', translationKey: 'palette.category.output', descKey: 'palette.category.output.desc' },
 ]
 
 export function PaletteContainer() {
   const { t } = useT()
   const allNodes = getAllNodeTypes()
   const { query, setQuery, filtered } = usePaletteSearch(allNodes)
+  const togglePalette = useUIStore((s) => s.togglePalette)
 
   return (
     <div
-      className="flex flex-col overflow-hidden"
-      style={{ background: 'var(--bg-deep)', borderRight: '1px solid var(--border-default)' }}
+      className="flex flex-col overflow-hidden h-full"
+      style={{ background: 'var(--bg-deep)' }}
     >
       <div className="p-3 pb-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-        <h3 className="text-[10.5px] font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
-          {t('palette.title')}
-        </h3>
+        <div className="flex items-center justify-between mb-2">
+          <button onClick={togglePalette} className="text-[9px] px-1" style={{ color: 'var(--text-muted)' }}>{'\u25C0'}</button>
+          <h3 className="text-[10.5px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
+            {t('palette.title')}
+          </h3>
+        </div>
         <PaletteSearch value={query} onChange={setQuery} />
       </div>
       <div className="flex-1 overflow-y-auto py-1.5">
@@ -37,6 +42,7 @@ export function PaletteContainer() {
             name={t(cat.translationKey)}
             color={CATEGORY_COLORS[cat.key]}
             nodes={filtered.filter((n) => n.category === cat.key)}
+            tooltip={t(cat.descKey) !== cat.descKey ? t(cat.descKey) : undefined}
           />
         ))}
       </div>

@@ -1,5 +1,6 @@
 import { Handle, Position } from '@xyflow/react'
 import { useGraphStore } from '../../../stores/graph-store'
+import { useT } from '@spectra/i18n'
 
 interface NodePortProps {
   nodeId: string
@@ -12,6 +13,8 @@ interface NodePortProps {
 export function NodePort({ nodeId, type, id, label, color }: NodePortProps) {
   const isInput = type === 'target'
   const edges = useGraphStore((s) => s.edges)
+  const { t } = useT()
+  const translatedLabel = t(`port.${id}`) !== `port.${id}` ? t(`port.${id}`) : label
 
   const isConnected = edges.some((e) =>
     isInput
@@ -40,7 +43,7 @@ export function NodePort({ nodeId, type, id, label, color }: NodePortProps) {
           background: isConnected ? color : 'var(--bg-raised)',
         }}
       />
-      <span className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>{label}</span>
+      <span className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>{translatedLabel}</span>
     </div>
   )
 }

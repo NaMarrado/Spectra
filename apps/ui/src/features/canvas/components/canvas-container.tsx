@@ -37,7 +37,7 @@ export function CanvasContainer() {
   const isEmpty = nodes.length === 0
 
   return (
-    <div className="relative" style={{ background: 'var(--bg-base)' }}>
+    <div className="relative w-full h-full" style={{ background: 'var(--bg-base)' }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}

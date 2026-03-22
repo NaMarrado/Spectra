@@ -1,4 +1,5 @@
 import type { ParamDefinition } from '@spectra/graph-engine'
+import { useT } from '@spectra/i18n'
 
 interface SelectEditorProps {
   param: ParamDefinition
@@ -7,6 +8,8 @@ interface SelectEditorProps {
 }
 
 export function SelectEditor({ param, value, onChange }: SelectEditorProps) {
+  const { t } = useT()
+
   return (
     <select
       value={value}
@@ -18,9 +21,10 @@ export function SelectEditor({ param, value, onChange }: SelectEditorProps) {
         color: 'var(--text-primary)',
       }}
     >
-      {param.options?.map((opt) => (
-        <option key={opt.value} value={opt.value}>{opt.label}</option>
-      ))}
+      {param.options?.map((opt) => {
+        const label = t(`option.${opt.value}`) !== `option.${opt.value}` ? t(`option.${opt.value}`) : opt.label
+        return <option key={opt.value} value={opt.value}>{label}</option>
+      })}
     </select>
   )
 }

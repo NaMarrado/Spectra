@@ -1,40 +1,67 @@
 import { useState } from 'react'
+import { useSimulationStore } from '../../../stores/simulation-store'
 import { useUIStore } from '../../../stores/ui-store'
-import { ResultsTabs } from './results-tabs'
-import { ResultsEmpty } from './results-empty'
+import { useT } from '@spectra/i18n'
 import { SpectrumChart } from '../charts/spectrum-chart'
 import { DataTable } from '../charts/data-table'
+import { SummaryTab } from '../tabs/summary-tab'
+import { RunLogTab } from '../tabs/run-log-tab'
+import { ExportTab } from '../tabs/export-tab'
 import { RunHistoryPanel } from '../../run-history/components/run-history-panel'
 
+const TABS = [
+  { id: 'summary', key: 'results.tab.summary', universal: true },
+  { id: 'spectrum', key: 'results.tab.spectrum', domain: 'optics' },
+  { id: 'data_table', key: 'results.tab.data_table', universal: true },
+  { id: 'run_log', key: 'results.tab.run_log', universal: true },
+  { id: 'history', key: 'results.tab.history', universal: true },
+  { id: 'export', key: 'results.tab.export', universal: true },
+]
+
 export function ResultsPanel() {
-  const [activeTab, setActiveTab] = useState('spectrum')
-  const collapsed = useUIStore((s) => s.resultsPanelCollapsed)
-  const toggleCollapse = useUIStore((s) => s.toggleResultsPanel)
+  const [activeTab, setActiveTab] = useState('summary')
+  const { t } = useT()
+  const domain = useSimulationStore((s) => s.domain)
+  const toggleResults = useUIStore((s) => s.toggleResultsPanel)
+
+  const visibleTabs = TABS.filter((tab) =>
+    tab.universal || !tab.domain || tab.domain === domain || domain === 'mixed'
+  )
 
   return (
-    <div
-      className="col-span-3 flex flex-col"
-      style={{
-        background: 'var(--bg-deep)',
-        borderTop: '1px solid var(--border-default)',
-        height: collapsed ? 32 : undefined,
-        overflow: 'hidden',
-      }}
-    >
-      <ResultsTabs
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        onCollapse={toggleCollapse}
-        collapsed={collapsed}
-      />
-      {!collapsed && (
-        <>
-          {activeTab === 'spectrum' && <SpectrumChart />}
-          {activeTab === 'data_table' && <DataTable />}
-          {activeTab === 'efficiency' && <ResultsEmpty />}
-          {activeTab === 'run_log' && <RunHistoryPanel />}
-        </>
-      )}
+    <div className="h-full flex flex-col" style={{ background: 'var(--bg-deep)' }}>
+      <div className="flex flex-col flex-shrink-0" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+        <div className="flex items-center justify-between px-3 pt-2 pb-1">
+          <h3 className="text-[10.5px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
+            {t('results.title')}
+          </h3>
+          <button onClick={toggleResults} className="text-[9px] px-1" style={{ color: 'var(--text-muted)' }}>{'\u25B6'}</button>
+        </div>
+        <div className="flex flex-wrap px-1 pb-1 gap-0.5">
+          {visibleTabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className="px-2.5 py-1 rounded text-[10.5px]"
+              style={{
+                background: activeTab === tab.id ? 'var(--bg-hover)' : 'transparent',
+                color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-muted)',
+                fontWeight: activeTab === tab.id ? 600 : 400,
+              }}
+            >
+              {t(tab.key)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {activeTab === 'summary' && <SummaryTab />}
+        {activeTab === 'spectrum' && <SpectrumChart />}
+        {activeTab === 'data_table' && <DataTable />}
+        {activeTab === 'run_log' && <RunLogTab />}
+        {activeTab === 'history' && <RunHistoryPanel />}
+        {activeTab === 'export' && <ExportTab />}
+      </div>
     </div>
   )
 }
