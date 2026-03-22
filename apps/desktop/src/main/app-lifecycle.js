@@ -4,6 +4,7 @@ const { registerFileChannels } = require('./ipc/file-channels')
 const { registerSimulationChannels } = require('./ipc/simulation-channels')
 const { registerGraphChannels } = require('./ipc/graph-channels')
 const { spawnPython, setOnReady } = require('./python/spawner')
+const { startAPIServer } = require('./api/server')
 
 let mainWindow = null
 
@@ -36,6 +37,7 @@ function createMainWindow() {
     mainWindow.webContents.send('python:ready')
   })
   spawnPython()
+  startAPIServer(mainWindow, 3777)
 
   mainWindow.loadURL('http://localhost:5173')
 
