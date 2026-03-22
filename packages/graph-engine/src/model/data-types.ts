@@ -1,0 +1,10 @@
+export type PortDataType =
+  | 'spectrum'
+  | 'material'
+  | 'layer'
+  | 'layer-stack'
+  | 'nanoparticle'
+  | 'number'
+  | 'boolean'
+  | 'string'
+  | 'any'

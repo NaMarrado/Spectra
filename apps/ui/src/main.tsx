@@ -1,13 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { ReactFlowProvider } from '@xyflow/react'
 import { I18nProvider } from '@spectra/i18n'
+import { registerDummyNodes } from '@spectra/node-registry'
 import { App } from './app/app'
 import './styles/tailwind.css'
+
+registerDummyNodes()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
-      <App />
+      <ReactFlowProvider>
+        <App />
+      </ReactFlowProvider>
     </I18nProvider>
   </StrictMode>
 )

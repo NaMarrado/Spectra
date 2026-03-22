@@ -64,11 +64,19 @@ importers:
         specifier: ^6.0.0
         version: 6.4.1(@types/node@25.5.0)(jiti@1.21.7)
 
+  packages/graph-engine: {}
+
   packages/i18n:
     dependencies:
       react:
         specifier: ^19.0.0
         version: 19.2.4
+
+  packages/node-registry:
+    dependencies:
+      '@spectra/graph-engine':
+        specifier: workspace:*
+        version: link:../graph-engine
 
 packages:
 

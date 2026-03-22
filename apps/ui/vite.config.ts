@@ -8,6 +8,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@spectra/i18n': path.resolve(__dirname, '../../packages/i18n/src'),
+      '@spectra/graph-engine': path.resolve(__dirname, '../../packages/graph-engine/src'),
+      '@spectra/node-registry': path.resolve(__dirname, '../../packages/node-registry/src'),
     },
   },
 })

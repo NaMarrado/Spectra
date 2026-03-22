@@ -1,0 +1,9 @@
+{
+  "name": "@spectra/node-registry",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@spectra/graph-engine": "workspace:*"
+  }
+}

@@ -1,7 +1,23 @@
 import { useT } from '@spectra/i18n'
+import { CATEGORY_COLORS, type NodeCategory } from '@spectra/graph-engine'
+import { getAllNodeTypes } from '@spectra/node-registry'
+import { PaletteSearch } from './palette-search'
+import { PaletteCategory } from './palette-category'
+import { usePaletteSearch } from '../hooks/use-palette-search'
+
+const CATEGORIES: { key: NodeCategory; translationKey: string }[] = [
+  { key: 'sources', translationKey: 'palette.category.sources' },
+  { key: 'materials', translationKey: 'palette.category.materials' },
+  { key: 'structures', translationKey: 'palette.category.structures' },
+  { key: 'solvers', translationKey: 'palette.category.solvers' },
+  { key: 'analysis', translationKey: 'palette.category.analysis' },
+  { key: 'output', translationKey: 'palette.category.output' },
+]
 
 export function PaletteContainer() {
   const { t } = useT()
+  const allNodes = getAllNodeTypes()
+  const { query, setQuery, filtered } = usePaletteSearch(allNodes)
 
   return (
     <div
@@ -12,39 +28,17 @@ export function PaletteContainer() {
         <h3 className="text-[10.5px] font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>
           {t('palette.title')}
         </h3>
-        <input
-          type="text"
-          placeholder={t('palette.search_placeholder')}
-          className="w-full h-[30px] rounded-md px-3 text-xs outline-none"
-          style={{
-            background: 'var(--bg-base)',
-            border: '1px solid var(--border-default)',
-            color: 'var(--text-primary)',
-          }}
-        />
+        <PaletteSearch value={query} onChange={setQuery} />
       </div>
       <div className="flex-1 overflow-y-auto py-1.5">
-        <PaletteCategory name={t('palette.category.sources')} color="var(--node-source)" count={5} />
-        <PaletteCategory name={t('palette.category.materials')} color="var(--node-material)" count={6} />
-        <PaletteCategory name={t('palette.category.structures')} color="var(--node-structure)" count={5} />
-        <PaletteCategory name={t('palette.category.solvers')} color="var(--node-solver)" count={4} />
-        <PaletteCategory name={t('palette.category.analysis')} color="var(--node-analysis)" count={4} />
-        <PaletteCategory name={t('palette.category.output')} color="var(--node-output)" count={3} />
-      </div>
-    </div>
-  )
-}
-
-function PaletteCategory({ name, color, count }: { name: string; color: string; count: number }) {
-  return (
-    <div className="mb-0.5">
-      <div
-        className="flex items-center gap-1.5 px-3 py-1.5 cursor-pointer text-[11.5px] font-medium"
-        style={{ color: 'var(--text-secondary)' }}
-      >
-        <span className="w-[7px] h-[7px] rounded-full flex-shrink-0" style={{ background: color }} />
-        {name}
-        <span className="ml-auto text-[10px] font-mono" style={{ color: 'var(--text-muted)' }}>{count}</span>
+        {CATEGORIES.map((cat) => (
+          <PaletteCategory
+            key={cat.key}
+            name={t(cat.translationKey)}
+            color={CATEGORY_COLORS[cat.key]}
+            nodes={filtered.filter((n) => n.category === cat.key)}
+          />
+        ))}
       </div>
     </div>
   )
