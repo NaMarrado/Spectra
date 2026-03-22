@@ -2,6 +2,8 @@
   "results.title": "V\u00fdsledky",
   "results.tab.summary": "Souhrn",
   "results.tab.spectrum": "Spektrum",
+  "results.tab.layers": "Vrstvy",
+  "results.layer_view.empty": "P\u0159ipojte Layer View node pro vizualizaci stacku.",
   "results.tab.data_table": "Data",
   "results.tab.history": "Historie",
   "results.tab.export": "Export",

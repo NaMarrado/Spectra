@@ -13,6 +13,9 @@ from .spectrum_plot import handle_spectrum_plot
 from .electrical_output import handle_electrical_output
 from .cost_calculator import handle_cost_calculator
 from .custom_costs import handle_custom_costs
+from .dssc_dye import handle_dssc_dye
+from .dssc_solver import handle_dssc_solver
+from .layer_visualizer import handle_layer_visualizer
 
 register_handler('solar_spectrum', handle_solar_spectrum)
 register_handler('material', handle_material)
@@ -23,3 +26,6 @@ register_handler('spectrum_plot', handle_spectrum_plot)
 register_handler('electrical_output', handle_electrical_output)
 register_handler('cost_calculator', handle_cost_calculator)
 register_handler('custom_costs', handle_custom_costs)
+register_handler('dssc_dye', handle_dssc_dye)
+register_handler('dssc_solver', handle_dssc_solver)
+register_handler('layer_visualizer', handle_layer_visualizer)

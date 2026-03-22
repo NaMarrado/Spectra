@@ -2,6 +2,8 @@
   "results.title": "Results",
   "results.tab.summary": "Summary",
   "results.tab.spectrum": "Spectrum",
+  "results.tab.layers": "Layers",
+  "results.layer_view.empty": "Connect a Layer View node to see the stack visualization.",
   "results.tab.data_table": "Data",
   "results.tab.efficiency": "Efficiency",
   "results.tab.run_log": "Log",

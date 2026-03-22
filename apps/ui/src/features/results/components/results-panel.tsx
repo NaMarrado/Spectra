@@ -10,10 +10,12 @@ import { SummaryTab } from '../tabs/summary-tab'
 import { RunLogTab } from '../tabs/run-log-tab'
 import { ExportTab } from '../tabs/export-tab'
 import { RunHistoryPanel } from '../../run-history/components/run-history-panel'
+import { LayerViewTab } from '../tabs/layer-view-tab'
 
 const TABS = [
   { id: 'summary', key: 'results.tab.summary', universal: true },
   { id: 'spectrum', key: 'results.tab.spectrum', domain: 'optics' },
+  { id: 'layers', key: 'results.tab.layers', domain: 'optics' },
   { id: 'data_table', key: 'results.tab.data_table', universal: true },
   { id: 'run_log', key: 'results.tab.run_log', universal: true },
   { id: 'history', key: 'results.tab.history', universal: true },
@@ -67,6 +69,7 @@ export function ResultsPanel() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {activeTab === 'summary' && <SummaryTab />}
         {activeTab === 'spectrum' && <SpectrumChart />}
+        {activeTab === 'layers' && <LayerViewTab />}
         {activeTab === 'data_table' && <DataTable />}
         {activeTab === 'run_log' && <RunLogTab />}
         {activeTab === 'history' && <RunHistoryPanel />}

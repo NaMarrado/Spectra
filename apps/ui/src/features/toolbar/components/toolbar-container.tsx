@@ -174,11 +174,13 @@ export function ToolbarContainer() {
       <button
         className="flex items-center gap-1.5 px-3 h-7 rounded text-xs font-semibold"
         style={{
-          background: simStatus === 'running' ? 'var(--warning)' : 'var(--text-primary)',
-          color: 'var(--bg-abyss)',
+          background: simStatus === 'running' ? 'var(--error)' : 'var(--text-primary)',
+          color: simStatus === 'running' ? '#fff' : 'var(--bg-abyss)',
         }}
-        onClick={handleRun}
-        disabled={simStatus === 'running'}
+        onClick={simStatus === 'running' ? () => {
+          failRun('Cancelled by user')
+          window.location.reload()
+        } : handleRun}
       >
         {simStatus === 'running' ? t('common.stop') : t('common.run')}
       </button>

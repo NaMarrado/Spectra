@@ -123,6 +123,71 @@ const spectrumPlot: NodeTypeDefinition = {
   python_handler: 'spectrum_plot',
 }
 
+const layerVisualizer: NodeTypeDefinition = {
+  id: 'optics.layer-visualizer',
+  name: 'Structure View',
+  category: 'output',
+  icon: '\u2593',
+  inputs: [
+    { name: 'stack', type: 'layer-stack', label: 'Stack', required: false },
+    { name: 'dssc', type: 'any', label: 'DSSC', required: false },
+  ],
+  outputs: [
+    { name: 'image', type: 'any', label: 'Image', required: false },
+  ],
+  params: [],
+  python_handler: 'layer_visualizer',
+}
+
+const dsscDye: NodeTypeDefinition = {
+  id: 'optics.dssc-dye',
+  name: 'Natural Dye',
+  category: 'materials',
+  icon: '\u2740',
+  inputs: [],
+  outputs: [
+    { name: 'dye', type: 'any', label: 'Dye', required: false },
+  ],
+  params: [
+    { name: 'dye_id', label: 'Dye', type: 'select', default: 'chlorophyll_a', options: [
+      { label: 'Chlorophyll (spinach)', value: 'chlorophyll_a' },
+      { label: 'Anthocyanin (blueberry)', value: 'anthocyanin' },
+      { label: 'Curcumin (turmeric)', value: 'curcumin' },
+      { label: 'Beta-carotene (carrot)', value: 'beta_carotene' },
+      { label: 'Hibiscus extract', value: 'hibiscus' },
+      { label: 'Mixed berry blend', value: 'mixed_berry' },
+      { label: 'N719 (synthetic)', value: 'n719' },
+    ]},
+  ],
+  python_handler: 'dssc_dye',
+}
+
+const dsscSolver: NodeTypeDefinition = {
+  id: 'optics.dssc-solver',
+  name: 'DSSC Solver',
+  category: 'solvers',
+  icon: '\u2618',
+  inputs: [
+    { name: 'dye', type: 'any', label: 'Dye', required: true },
+  ],
+  outputs: [
+    { name: 'dssc', type: 'any', label: 'DSSC Data', required: false },
+    { name: 'electrical', type: 'any', label: 'Electrical', required: false },
+  ],
+  params: [
+    { name: 'tio2_thickness_um', label: 'TiO2 Thickness (\u03BCm)', type: 'number', default: 10, min: 1, max: 30, step: 1 },
+    { name: 'injection_efficiency', label: 'Injection Eff.', type: 'number', default: 0.85, min: 0.1, max: 1.0, step: 0.05 },
+    { name: 'electrolyte', label: 'Electrolyte', type: 'select', default: 'iodide', options: [
+      { label: 'Iodide (I-/I3-)', value: 'iodide' },
+      { label: 'Cobalt (Co2+/3+)', value: 'cobalt' },
+      { label: 'Copper (Cu+/2+)', value: 'copper' },
+    ]},
+    { name: 'cell_area_cm2', label: 'Cell Area (cm\u00B2)', type: 'number', default: 25, min: 1, max: 1000, step: 5 },
+    { name: 'temperature', label: 'Temperature (K)', type: 'number', default: 298, min: 250, max: 350, step: 5 },
+  ],
+  python_handler: 'dssc_solver',
+}
+
 const electricalOutput: NodeTypeDefinition = {
   id: 'optics.electrical-output',
   name: 'Electrical Output',
@@ -208,6 +273,8 @@ const commentBox: NodeTypeDefinition = {
 
 export function registerDummyNodes() {
   registerNodeType(solarSpectrum)
+  registerNodeType(dsscDye)
+  registerNodeType(dsscSolver)
   registerNodeType(material)
   registerNodeType(thinFilmLayer)
   registerNodeType(layerStack)
@@ -216,5 +283,6 @@ export function registerDummyNodes() {
   registerNodeType(costCalculator)
   registerNodeType(customCosts)
   registerNodeType(spectrumPlot)
+  registerNodeType(layerVisualizer)
   registerNodeType(commentBox)
 }
