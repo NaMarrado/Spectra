@@ -1,0 +1,11 @@
+{
+  "H2": {"name": "Hydrogen", "formula": "H2", "molar_mass": 2.016, "delta_Hf": 0},
+  "O2": {"name": "Oxygen", "formula": "O2", "molar_mass": 32.0, "delta_Hf": 0},
+  "H2O": {"name": "Water", "formula": "H2O", "molar_mass": 18.015, "delta_Hf": -285.83},
+  "CO2": {"name": "Carbon Dioxide", "formula": "CO2", "molar_mass": 44.01, "delta_Hf": -393.51},
+  "CH4": {"name": "Methane", "formula": "CH4", "molar_mass": 16.04, "delta_Hf": -74.87},
+  "NH3": {"name": "Ammonia", "formula": "NH3", "molar_mass": 17.031, "delta_Hf": -45.90},
+  "N2": {"name": "Nitrogen", "formula": "N2", "molar_mass": 28.014, "delta_Hf": 0},
+  "C2H5OH": {"name": "Ethanol", "formula": "C2H5OH", "molar_mass": 46.07, "delta_Hf": -277.0},
+  "NaCl": {"name": "Sodium Chloride", "formula": "NaCl", "molar_mass": 58.44, "delta_Hf": -411.12}
+}

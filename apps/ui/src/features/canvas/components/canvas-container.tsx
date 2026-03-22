@@ -10,6 +10,7 @@ import { useGraphStore } from '../../../stores/graph-store'
 import { useUIStore } from '../../../stores/ui-store'
 import { useCanvasDrop } from '../hooks/use-canvas-drop'
 import { BaseNode } from '../nodes/base-node'
+import { GroupNode } from '../nodes/group-node'
 import { useT } from '@spectra/i18n'
 
 export function CanvasContainer() {
@@ -23,7 +24,7 @@ export function CanvasContainer() {
   const setZoom = useUIStore((s) => s.setZoom)
   const { onDragOver, onDrop } = useCanvasDrop()
 
-  const nodeTypes: NodeTypes = useMemo(() => ({ spectraNode: BaseNode }), [])
+  const nodeTypes: NodeTypes = useMemo(() => ({ spectraNode: BaseNode, groupNode: GroupNode }), [])
 
   const onNodeClick = useCallback((_: unknown, node: { id: string }) => {
     setSelectedNode(node.id)
@@ -51,6 +52,9 @@ export function CanvasContainer() {
         nodeTypes={nodeTypes}
         fitView={false}
         deleteKeyCode="Delete"
+        selectionOnDrag
+        selectionMode={1}
+        multiSelectionKeyCode="Shift"
         proOptions={{ hideAttribution: true }}
         className="spectra-flow"
       >

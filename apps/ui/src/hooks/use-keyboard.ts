@@ -7,6 +7,9 @@ export function useKeyboardShortcuts() {
   const redo = useGraphStore((s) => s.redo)
   const selectedNodeId = useGraphStore((s) => s.selectedNodeId)
   const removeNode = useGraphStore((s) => s.removeNode)
+  const collapseToGroup = useGraphStore((s) => s.collapseToGroup)
+  const expandGroup = useGraphStore((s) => s.expandGroup)
+  const nodes = useGraphStore((s) => s.nodes)
   const save = useProjectStore((s) => s.save)
   const open = useProjectStore((s) => s.open)
 
@@ -29,6 +32,15 @@ export function useKeyboardShortcuts() {
       if (e.ctrlKey && e.key === 'o') {
         e.preventDefault()
         open()
+      }
+      if (e.ctrlKey && e.key === 'g') {
+        e.preventDefault()
+        const selectedIds = nodes.filter((n) => n.selected).map((n) => n.id)
+        if (selectedIds.length >= 2) collapseToGroup(selectedIds)
+      }
+      if (e.ctrlKey && e.shiftKey && e.key === 'G') {
+        e.preventDefault()
+        if (selectedNodeId) expandGroup(selectedNodeId)
       }
       if (e.key === 'Delete' && selectedNodeId) {
         removeNode(selectedNodeId)

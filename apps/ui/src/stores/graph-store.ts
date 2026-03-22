@@ -3,6 +3,7 @@ import type { Node, Edge, OnNodesChange, OnEdgesChange, Connection } from '@xyfl
 import { applyNodeChanges, applyEdgeChanges } from '@xyflow/react'
 import { getNodeType } from '@spectra/node-registry'
 import { CATEGORY_COLORS } from '@spectra/graph-engine'
+import type { GroupDefinition } from '@spectra/graph-engine'
 
 interface Snapshot {
   nodes: Node[]
@@ -27,6 +28,8 @@ interface GraphState {
   removeNode: (id: string) => void
   setSelectedNode: (id: string | null) => void
   updateNodeParam: (nodeId: string, paramName: string, value: unknown) => void
+  collapseToGroup: (nodeIds: string[], name?: string) => void
+  expandGroup: (groupNodeId: string) => void
   undo: () => void
   redo: () => void
 }
@@ -103,6 +106,131 @@ export const useGraphStore = create<GraphState>((set, get) => ({
           ? { ...n, data: { ...n.data, paramValues: { ...(n.data.paramValues as Record<string, unknown>), [paramName]: value } } }
           : n
       ),
+      past: [...s.past, snapshot],
+      future: [],
+      canUndo: true,
+      canRedo: false,
+    })
+  },
+
+  collapseToGroup: (nodeIds, name = 'Group') => {
+    const s = get()
+    const snapshot = saveSnapshot(s)
+    const selectedNodes = s.nodes.filter((n) => nodeIds.includes(n.id))
+    if (selectedNodes.length < 2) return
+
+    const innerEdges = s.edges.filter((e) => nodeIds.includes(e.source) && nodeIds.includes(e.target))
+    const externalEdgesIn = s.edges.filter((e) => !nodeIds.includes(e.source) && nodeIds.includes(e.target))
+    const externalEdgesOut = s.edges.filter((e) => nodeIds.includes(e.source) && !nodeIds.includes(e.target))
+
+    const exposedInputs = externalEdgesIn.map((e) => ({
+      portName: `in_${e.target}_${e.targetHandle}`,
+      innerNodeId: e.target,
+      innerPortName: e.targetHandle ?? '',
+      type: 'any',
+      label: e.targetHandle ?? 'Input',
+    }))
+
+    const exposedOutputs = externalEdgesOut.map((e) => ({
+      portName: `out_${e.source}_${e.sourceHandle}`,
+      innerNodeId: e.source,
+      innerPortName: e.sourceHandle ?? '',
+      type: 'any',
+      label: e.sourceHandle ?? 'Output',
+    }))
+
+    const avgX = selectedNodes.reduce((s, n) => s + n.position.x, 0) / selectedNodes.length
+    const avgY = selectedNodes.reduce((s, n) => s + n.position.y, 0) / selectedNodes.length
+
+    const group: GroupDefinition = {
+      id: `group-${Date.now()}`,
+      name,
+      innerNodes: selectedNodes.map((n) => ({
+        id: n.id,
+        typeId: n.data.typeId as string,
+        position: n.position,
+        paramValues: (n.data.paramValues as Record<string, unknown>) ?? {},
+      })),
+      innerEdges: innerEdges.map((e) => ({
+        id: e.id, source: e.source, sourceHandle: e.sourceHandle ?? null, target: e.target, targetHandle: e.targetHandle ?? null,
+      })),
+      exposedInputs,
+      exposedOutputs,
+    }
+
+    const groupNode: Node = {
+      id: group.id,
+      type: 'groupNode',
+      position: { x: avgX, y: avgY },
+      data: { typeId: '__group__', group },
+      selected: false,
+    }
+
+    const remainingNodes = s.nodes.filter((n) => !nodeIds.includes(n.id))
+    const remainingEdges = s.edges.filter((e) => !nodeIds.includes(e.source) && !nodeIds.includes(e.target))
+
+    const rewiredEdgesIn = externalEdgesIn.map((e) => ({
+      ...e,
+      target: group.id,
+      targetHandle: `in_${e.target}_${e.targetHandle}`,
+    }))
+    const rewiredEdgesOut = externalEdgesOut.map((e) => ({
+      ...e,
+      source: group.id,
+      sourceHandle: `out_${e.source}_${e.sourceHandle}`,
+    }))
+
+    set({
+      nodes: [...remainingNodes, groupNode],
+      edges: [...remainingEdges, ...rewiredEdgesIn, ...rewiredEdgesOut],
+      selectedNodeId: group.id,
+      past: [...s.past, snapshot],
+      future: [],
+      canUndo: true,
+      canRedo: false,
+    })
+  },
+
+  expandGroup: (groupNodeId) => {
+    const s = get()
+    const snapshot = saveSnapshot(s)
+    const groupNode = s.nodes.find((n) => n.id === groupNodeId)
+    if (!groupNode || !groupNode.data.group) return
+
+    const group = groupNode.data.group as GroupDefinition
+    const restoredNodes = group.innerNodes.map((n) => ({
+      id: n.id,
+      type: 'spectraNode',
+      position: { x: groupNode.position.x + (n.position.x - groupNode.position.x), y: groupNode.position.y + (n.position.y - groupNode.position.y) },
+      data: { typeId: n.typeId, paramValues: n.paramValues },
+      selected: false,
+    }))
+
+    const restoredEdges = group.innerEdges.map((e) => ({
+      id: e.id, source: e.source, sourceHandle: e.sourceHandle, target: e.target, targetHandle: e.targetHandle,
+      type: 'smoothstep', style: { strokeWidth: 2.5 },
+    }))
+
+    const externalEdges = s.edges.filter((e) => e.source === groupNodeId || e.target === groupNodeId)
+    const rewired = externalEdges.map((e) => {
+      if (e.target === groupNodeId) {
+        const mapping = group.exposedInputs.find((p) => p.portName === e.targetHandle)
+        if (mapping) return { ...e, target: mapping.innerNodeId, targetHandle: mapping.innerPortName }
+      }
+      if (e.source === groupNodeId) {
+        const mapping = group.exposedOutputs.find((p) => p.portName === e.sourceHandle)
+        if (mapping) return { ...e, source: mapping.innerNodeId, sourceHandle: mapping.innerPortName }
+      }
+      return e
+    })
+
+    const otherNodes = s.nodes.filter((n) => n.id !== groupNodeId)
+    const otherEdges = s.edges.filter((e) => e.source !== groupNodeId && e.target !== groupNodeId)
+
+    set({
+      nodes: [...otherNodes, ...restoredNodes],
+      edges: [...otherEdges, ...restoredEdges, ...rewired],
+      selectedNodeId: null,
       past: [...s.past, snapshot],
       future: [],
       canUndo: true,
