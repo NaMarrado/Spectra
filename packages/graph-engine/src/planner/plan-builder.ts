@@ -43,7 +43,7 @@ export function buildExecutionPlan(
 
     steps.push({
       nodeId,
-      handler: `optics.handlers.${node.data.typeId.split('.').pop()}`,
+      handler: typeDef.python_handler,
       params: node.data.paramValues ?? {},
       inputMappings,
     })

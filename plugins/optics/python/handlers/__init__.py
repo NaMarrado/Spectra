@@ -1,0 +1,19 @@
+import sys
+import os
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', 'python', 'sim-engine'))
+
+from src.plugins.registry import register_handler
+from .solar_spectrum import handle_solar_spectrum
+from .material import handle_material
+from .thin_film_layer import handle_thin_film_layer
+from .layer_stack import handle_layer_stack
+from .tmm_solver import handle_tmm_solver
+from .spectrum_plot import handle_spectrum_plot
+
+register_handler('solar_spectrum', handle_solar_spectrum)
+register_handler('material', handle_material)
+register_handler('thin_film_layer', handle_thin_film_layer)
+register_handler('layer_stack', handle_layer_stack)
+register_handler('tmm_solver', handle_tmm_solver)
+register_handler('spectrum_plot', handle_spectrum_plot)

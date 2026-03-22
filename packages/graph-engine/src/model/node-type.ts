@@ -10,4 +10,5 @@ export interface NodeTypeDefinition {
   inputs: PortDefinition[]
   outputs: PortDefinition[]
   params: ParamDefinition[]
+  python_handler: string
 }

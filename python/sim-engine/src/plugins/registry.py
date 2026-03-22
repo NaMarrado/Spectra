@@ -25,6 +25,8 @@ def discover_plugins(plugins_dir: str):
             if python_dir not in sys.path:
                 sys.path.insert(0, python_dir)
             try:
+                if "handlers" in sys.modules:
+                    del sys.modules["handlers"]
                 importlib.import_module("handlers")
-            except ImportError:
-                pass
+            except ImportError as e:
+                print(f"[Plugin] Failed to load {plugin_name}: {e}", file=sys.stderr)
