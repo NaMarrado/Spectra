@@ -5,6 +5,10 @@ interface GraphAPIData {
 
 interface SpectraAPI {
   platform: string
+  workspace: {
+    onCreate: (cb: (name: string) => void) => () => void
+    onSwitch: (cb: (index: number) => void) => () => void
+  }
   graph: {
     load: (data: GraphAPIData) => Promise<boolean>
     onLoad: (cb: (data: GraphAPIData) => void) => () => void

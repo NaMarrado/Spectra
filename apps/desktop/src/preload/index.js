@@ -9,6 +9,18 @@ contextBridge.exposeInMainWorld('spectra', {
     saveAs: (data) => ipcRenderer.invoke('file:save-as', data),
     open: () => ipcRenderer.invoke('file:open'),
   },
+  workspace: {
+    onCreate: (cb) => {
+      const listener = (_event, name) => cb(name)
+      ipcRenderer.on('workspace:create', listener)
+      return () => ipcRenderer.off('workspace:create', listener)
+    },
+    onSwitch: (cb) => {
+      const listener = (_event, index) => cb(index)
+      ipcRenderer.on('workspace:switch', listener)
+      return () => ipcRenderer.off('workspace:switch', listener)
+    },
+  },
   graph: {
     load: (graphData) => ipcRenderer.invoke('graph:load', graphData),
     onLoad: (cb) => {

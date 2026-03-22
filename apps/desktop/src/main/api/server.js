@@ -37,6 +37,18 @@ function startAPIServer(window, port = 3777) {
         return respond(res, 200, { results: lastResults })
       }
 
+      if (req.method === 'POST' && url === '/api/workspace/create') {
+        const data = JSON.parse(body)
+        mainWindow.webContents.send('workspace:create', data.name || 'Untitled')
+        return respond(res, 200, { created: true })
+      }
+
+      if (req.method === 'POST' && url === '/api/workspace/switch') {
+        const data = JSON.parse(body)
+        mainWindow.webContents.send('workspace:switch', data.index ?? 0)
+        return respond(res, 200, { switched: true })
+      }
+
       if (req.method === 'POST' && url === '/api/graph') {
         const data = JSON.parse(body)
         mainWindow.webContents.send('graph:load-data', data)

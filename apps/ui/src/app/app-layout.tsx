@@ -8,6 +8,7 @@ import { PropertiesPopup } from '../features/properties/components/properties-po
 import { useKeyboardShortcuts } from '../hooks/use-keyboard'
 import { useGraphAPI } from '../hooks/use-graph-api'
 import { useAutosave } from '../hooks/use-autosave'
+import { TabBar } from '../features/workspace/components/tab-bar'
 import { useUIStore } from '../stores/ui-store'
 
 export function AppLayout() {
@@ -50,6 +51,7 @@ export function AppLayout() {
 
   return (
     <div className="h-screen w-screen flex flex-col">
+      <TabBar />
       <ToolbarContainer />
 
       <div className="flex-1 flex overflow-hidden">

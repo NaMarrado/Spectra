@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useGraphStore } from '../stores/graph-store'
+import { useWorkspaceStore } from '../stores/workspace-store'
 import { getNodeType } from '@spectra/node-registry'
 import { CATEGORY_COLORS } from '@spectra/graph-engine'
 
@@ -69,6 +70,15 @@ export function useGraphAPI() {
       }
     })
 
-    return () => cleanup?.()
-  }, [addNode])
+    const cleanupWsCreate = window.spectra?.workspace?.onCreate((name: string) => {
+      useWorkspaceStore.getState().addWorkspace(name)
+    })
+
+    const cleanupWsSwitch = window.spectra?.workspace?.onSwitch((index: number) => {
+      const ws = useWorkspaceStore.getState().workspaces[index]
+      if (ws) useWorkspaceStore.getState().setActive(ws.id)
+    })
+
+    return () => { cleanup?.(); cleanupWsCreate?.(); cleanupWsSwitch?.() }
+  }, [])
 }

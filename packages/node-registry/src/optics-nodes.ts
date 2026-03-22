@@ -123,6 +123,75 @@ const spectrumPlot: NodeTypeDefinition = {
   python_handler: 'spectrum_plot',
 }
 
+const electricalOutput: NodeTypeDefinition = {
+  id: 'optics.electrical-output',
+  name: 'Electrical Output',
+  category: 'analysis',
+  icon: 'W',
+  inputs: [
+    { name: 'absorption', type: 'spectrum', label: 'Absorption', required: true },
+  ],
+  outputs: [
+    { name: 'electrical', type: 'any', label: 'Electrical', required: false },
+  ],
+  params: [
+    { name: 'bandgap_eV', label: 'Bandgap (eV)', type: 'number', default: 1.12, min: 0.5, max: 3.0, step: 0.01 },
+    { name: 'temperature', label: 'Temperature (K)', type: 'number', default: 300, min: 200, max: 400, step: 5 },
+  ],
+  python_handler: 'electrical_output',
+}
+
+const costCalculator: NodeTypeDefinition = {
+  id: 'optics.cost-calculator',
+  name: 'Cost Calculator',
+  category: 'analysis',
+  icon: '$',
+  inputs: [
+    { name: 'electrical', type: 'any', label: 'Electrical', required: true },
+  ],
+  outputs: [
+    { name: 'cost', type: 'any', label: 'Cost', required: false },
+  ],
+  params: [
+    { name: 'region', label: 'Region', type: 'select', default: 'CZ', options: [
+      { label: 'Czech Republic', value: 'CZ' },
+      { label: 'Germany', value: 'DE' },
+      { label: 'United States', value: 'US' },
+      { label: 'United Kingdom', value: 'UK' },
+      { label: 'Australia', value: 'AU' },
+      { label: 'Custom', value: 'custom' },
+    ]},
+    { name: 'area', label: 'Panel Area (m\u00B2)', type: 'number', default: 2.0, min: 0.1, max: 100, step: 0.1 },
+    { name: 'hours_per_day', label: 'Sun Hours/Day', type: 'number', default: 4.0, min: 1, max: 12, step: 0.5 },
+    { name: 'price_per_kWh', label: 'Price/kWh', type: 'number', default: 6.2, min: 0.01, max: 50, step: 0.1 },
+  ],
+  python_handler: 'cost_calculator',
+}
+
+const customCosts: NodeTypeDefinition = {
+  id: 'optics.custom-costs',
+  name: 'Profitability',
+  category: 'analysis',
+  icon: '\u00B1',
+  inputs: [
+    { name: 'cost', type: 'any', label: 'Cost Data', required: true },
+  ],
+  outputs: [
+    { name: 'profitability', type: 'any', label: 'Profitability', required: false },
+  ],
+  params: [
+    { name: 'manufacturing_cost', label: 'Manufacturing Cost', type: 'number', default: 0, min: 0, max: 10000000, step: 1000 },
+    { name: 'installation_cost', label: 'Installation Cost', type: 'number', default: 0, min: 0, max: 10000000, step: 1000 },
+    { name: 'yearly_maintenance', label: 'Yearly Maintenance', type: 'number', default: 0, min: 0, max: 1000000, step: 100 },
+    { name: 'lifespan_years', label: 'Lifespan (years)', type: 'number', default: 25, min: 1, max: 50, step: 1 },
+    { name: 'custom_1_name', label: 'Custom Cost 1 Name', type: 'text', default: '' },
+    { name: 'custom_1_value', label: 'Custom Cost 1 Value', type: 'number', default: 0, min: 0, max: 10000000, step: 100 },
+    { name: 'custom_2_name', label: 'Custom Cost 2 Name', type: 'text', default: '' },
+    { name: 'custom_2_value', label: 'Custom Cost 2 Value', type: 'number', default: 0, min: 0, max: 10000000, step: 100 },
+  ],
+  python_handler: 'custom_costs',
+}
+
 const commentBox: NodeTypeDefinition = {
   id: '__comment__',
   name: 'Comment Box',
@@ -143,6 +212,9 @@ export function registerDummyNodes() {
   registerNodeType(thinFilmLayer)
   registerNodeType(layerStack)
   registerNodeType(tmmSolver)
+  registerNodeType(electricalOutput)
+  registerNodeType(costCalculator)
+  registerNodeType(customCosts)
   registerNodeType(spectrumPlot)
   registerNodeType(commentBox)
 }

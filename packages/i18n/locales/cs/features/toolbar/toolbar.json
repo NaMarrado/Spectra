@@ -2,5 +2,7 @@
   "toolbar.brand": "Spectra",
   "toolbar.theme_switch_dark": "Přepnout na světlý motiv",
   "toolbar.theme_switch_light": "Přepnout na tmavý motiv",
-  "toolbar.zoom": "Přiblížení"
+  "toolbar.zoom": "Přiblížení",
+  "workspace.rename": "Přejmenovat",
+  "workspace.close": "Zavřít"
 }

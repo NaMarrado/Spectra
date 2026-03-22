@@ -19,19 +19,19 @@ export function SpectrumChart() {
   }
 
   return (
-    <div className="flex-1 p-3 select-none">
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={spectrumData} margin={{ top: 5, right: 20, bottom: 40, left: 10 }} accessibilityLayer={false}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
-          <XAxis
-            dataKey="wavelength"
-            stroke="var(--text-muted)"
-            fontSize={10}
-            fontFamily="JetBrains Mono"
-            tickFormatter={(v: number) => Math.round(v).toString()}
-            minTickGap={50}
-            label={{ value: t('results.chart.x_label'), position: 'bottom', offset: 20, fill: 'var(--text-muted)', fontSize: 12 }}
-          />
+    <div className="flex-1 flex flex-col p-3 select-none">
+      <div className="flex-1">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={spectrumData} margin={{ top: 5, right: 20, bottom: 5, left: 10 }} accessibilityLayer={false}>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+            <XAxis
+              dataKey="wavelength"
+              stroke="var(--text-muted)"
+              fontSize={10}
+              fontFamily="JetBrains Mono"
+              tickFormatter={(v: number) => Math.round(v).toString()}
+              minTickGap={50}
+            />
           <YAxis
             stroke="var(--text-muted)"
             fontSize={10}
@@ -63,8 +63,12 @@ export function SpectrumChart() {
             tabIndex={-1}
             className="brush-no-focus"
           />
-        </LineChart>
-      </ResponsiveContainer>
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="text-center text-[13px] pt-1.5 font-mono" style={{ color: 'var(--text-muted)' }}>
+        {t('results.chart.x_label')}
+      </div>
     </div>
   )
 }
