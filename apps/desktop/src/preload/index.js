@@ -9,6 +9,13 @@ contextBridge.exposeInMainWorld('spectra', {
     saveAs: (data) => ipcRenderer.invoke('file:save-as', data),
     open: () => ipcRenderer.invoke('file:open'),
   },
+  graph: {
+    load: (graphData) => ipcRenderer.invoke('graph:load', graphData),
+    onLoad: (cb) => {
+      ipcRenderer.on('graph:load-data', (_event, data) => cb(data))
+      return () => ipcRenderer.removeListener('graph:load-data', cb)
+    },
+  },
   simulation: {
     runNode: (payload) => ipcRenderer.invoke('simulation:run-node', payload),
     ping: () => ipcRenderer.invoke('simulation:ping'),

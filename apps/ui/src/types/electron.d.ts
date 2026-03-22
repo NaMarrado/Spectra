@@ -1,5 +1,14 @@
+interface GraphAPIData {
+  nodes: { id: string; typeId: string; x: number; y: number; params?: Record<string, unknown> }[]
+  edges: { source: string; sourcePort: string; target: string; targetPort: string }[]
+}
+
 interface SpectraAPI {
   platform: string
+  graph: {
+    load: (data: GraphAPIData) => Promise<boolean>
+    onLoad: (cb: (data: GraphAPIData) => void) => () => void
+  }
   file: {
     save: (filePath: string, data: string) => Promise<string>
     saveAs: (data: string) => Promise<string | null>

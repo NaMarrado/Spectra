@@ -2,6 +2,7 @@ const { app, BrowserWindow } = require('electron')
 const path = require('path')
 const { registerFileChannels } = require('./ipc/file-channels')
 const { registerSimulationChannels } = require('./ipc/simulation-channels')
+const { registerGraphChannels } = require('./ipc/graph-channels')
 const { spawnPython, setOnReady } = require('./python/spawner')
 
 let mainWindow = null
@@ -29,6 +30,7 @@ function createMainWindow() {
 
   registerFileChannels(mainWindow)
   registerSimulationChannels(mainWindow)
+  registerGraphChannels(mainWindow)
 
   setOnReady(() => {
     mainWindow.webContents.send('python:ready')
