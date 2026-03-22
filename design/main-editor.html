@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Spectra — Node-Based Simulation Engine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  /* ═══════════════════════════════════════════
+     DESIGN TOKENS
+     ═══════════════════════════════════════════ */
+  /* ═══ DARK THEME (default) ═══ */
+  :root, [data-theme="dark"] {
+    --bg-abyss: #09090b;
+    --bg-deep: #0f0f12;
+    --bg-base: #141418;
+    --bg-raised: #1a1a1f;
+    --bg-surface: #222228;
+    --bg-hover: #2a2a32;
+    --bg-active: #333340;
+
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --border-default: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --border-focus: rgba(255, 255, 255, 0.3);
+
+    --text-primary: #f0f0f0;
+    --text-secondary: #8c8c96;
+    --text-muted: #55555e;
+    --text-accent: #ffffff;
+
+    --accent: #ffffff;
+    --accent-glow: rgba(255, 255, 255, 0.08);
+    --accent-dim: rgba(255, 255, 255, 0.04);
+
+    --canvas-dot: rgba(255, 255, 255, 0.04);
+    --chart-accent: #a78bfa;
+    --chart-ref: #f59e0b;
+  }
+
+  /* ═══ LIGHT THEME ═══ */
+  [data-theme="light"] {
+    --bg-abyss: #f2f2f4;
+    --bg-deep: #f8f8fa;
+    --bg-base: #ffffff;
+    --bg-raised: #ffffff;
+    --bg-surface: #f0f0f3;
+    --bg-hover: #e8e8ec;
+    --bg-active: #dddde2;
+
+    --border-subtle: rgba(0, 0, 0, 0.04);
+    --border-default: rgba(0, 0, 0, 0.09);
+    --border-strong: rgba(0, 0, 0, 0.15);
+    --border-focus: rgba(0, 0, 0, 0.25);
+
+    --text-primary: #111114;
+    --text-secondary: #5c5c66;
+    --text-muted: #9c9ca6;
+    --text-accent: #111114;
+
+    --accent: #111114;
+    --accent-glow: rgba(0, 0, 0, 0.05);
+    --accent-dim: rgba(0, 0, 0, 0.03);
+
+    --canvas-dot: rgba(0, 0, 0, 0.06);
+    --chart-accent: #7c3aed;
+    --chart-ref: #d97706;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+    --shadow-node: 0 1px 8px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.12);
+  }
+
+  /* Node Category Colors (same for both themes) */
+  :root {
+    --node-source: #22c55e;
+    --node-source-bg: rgba(34, 197, 94, 0.12);
+    --node-material: #f59e0b;
+    --node-material-bg: rgba(245, 158, 11, 0.12);
+    --node-structure: #f97316;
+    --node-structure-bg: rgba(249, 115, 22, 0.12);
+    --node-solver: #3b82f6;
+    --node-solver-bg: rgba(59, 130, 246, 0.12);
+    --node-analysis: #a855f7;
+    --node-analysis-bg: rgba(168, 85, 247, 0.12);
+    --node-output: #ec4899;
+    --node-output-bg: rgba(236, 72, 153, 0.12);
+
+    /* Status */
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --error: #ef4444;
+
+    /* Fonts */
+    --font-ui: 'Outfit', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Sizing */
+    --toolbar-h: 42px;
+    --statusbar-h: 26px;
+    --sidebar-left: 232px;
+    --sidebar-right: 272px;
+    --results-h: 192px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+    --shadow-node: 0 2px 16px rgba(0,0,0,0.45), 0 0 1px rgba(100,160,255,0.1);
+    --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.1);
+  }
+
+  /* ═══════════════════════════════════════════
+     RESET & BASE
+     ═══════════════════════════════════════════ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-ui);
+    background: var(--bg-abyss);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.45;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════════════════════════════════════
+     APP SHELL
+     ═══════════════════════════════════════════ */
+  .app {
+    display: grid;
+    grid-template-rows: var(--toolbar-h) 1fr var(--results-h) var(--statusbar-h);
+    grid-template-columns: var(--sidebar-left) 1fr var(--sidebar-right);
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ═══════════════════════════════════════════
+     TOOLBAR
+     ═══════════════════════════════════════════ */
+  .toolbar {
+    grid-column: 1 / -1;
+    background: var(--bg-deep);
+    border-bottom: 1px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 2px;
+    z-index: 100;
+  }
+
+  .toolbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 16px;
+    padding-right: 16px;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .toolbar-brand svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .toolbar-brand span {
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+  }
+
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .toolbar-group + .toolbar-group {
+    margin-left: 6px;
+    padding-left: 8px;
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .toolbar-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .toolbar-btn svg { width: 15px; height: 15px; }
+
+  .toolbar-btn.run-btn {
+    width: auto;
+    padding: 0 12px;
+    gap: 6px;
+    background: var(--accent);
+    border: none;
+    color: var(--bg-abyss);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .toolbar-btn.run-btn:hover {
+    opacity: 0.85;
+  }
+
+  .toolbar-btn.theme-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  .toolbar-spacer { flex: 1; }
+
+  .toolbar-zoom {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  /* ═══════════════════════════════════════════
+     LEFT SIDEBAR — NODE PALETTE
+     ═══════════════════════════════════════════ */
+  .sidebar-left {
+    background: var(--bg-deep);
+    border-right: 1px solid var(--border-default);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .palette-header {
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .palette-header h3 {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .palette-search {
+    position: relative;
+  }
+
+  .palette-search input {
+    width: 100%;
+    height: 30px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    padding: 0 10px 0 30px;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .palette-search input:focus {
+    border-color: var(--border-focus);
+  }
+
+  .palette-search input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .palette-search svg {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 13px;
+    height: 13px;
+    color: var(--text-muted);
+  }
+
+  .palette-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 0;
+  }
+
+  .palette-list::-webkit-scrollbar { width: 4px; }
+  .palette-list::-webkit-scrollbar-track { background: transparent; }
+  .palette-list::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 4px; }
+
+  .palette-category {
+    margin-bottom: 2px;
+  }
+
+  .palette-category-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .palette-category-header:hover { color: var(--text-primary); }
+
+  .palette-category-header .chevron {
+    width: 10px;
+    height: 10px;
+    transition: transform 0.2s;
+    opacity: 0.5;
+  }
+
+  .palette-category-header .cat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .palette-category-header .cat-count {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .palette-items {
+    padding: 2px 8px 4px;
+  }
+
+  .palette-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: grab;
+    transition: all 0.12s;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .palette-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .palette-item .item-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 9px;
+  }
+
+  /* ═══════════════════════════════════════════
+     CANVAS
+     ═══════════════════════════════════════════ */
+  .canvas {
+    position: relative;
+    background: var(--bg-base);
+    overflow: hidden;
+  }
+
+  .canvas-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--canvas-dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ═══ NODES ═══ */
+  .node {
+    position: absolute;
+    min-width: 170px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    box-shadow: var(--shadow-node);
+    font-size: 12px;
+    transition: box-shadow 0.2s;
+  }
+
+  .node.selected {
+    border-color: var(--text-primary);
+    box-shadow: var(--shadow-node), 0 0 0 1px var(--text-primary);
+  }
+
+  .node-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 7px 7px 0 0;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.2px;
+  }
+
+  .node-header .node-icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.9;
+  }
+
+  .node-body {
+    padding: 6px 0;
+  }
+
+  .node-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 11px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    position: relative;
+  }
+
+  .node-row .port {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .node-row .port.port-in {
+    left: -5px;
+  }
+
+  .node-row .port.port-out {
+    right: -5px;
+  }
+
+  .node-row .port.connected {
+    background: currentColor;
+  }
+
+  .node-row .row-value {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .node-status {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  /* Node type variants */
+  .node.source .node-header {
+    background: linear-gradient(135deg, rgba(34,197,94,0.18), rgba(34,197,94,0.06));
+    color: var(--node-source);
+  }
+  .node.source .port { color: var(--node-source); }
+
+  .node.material .node-header {
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(245,158,11,0.06));
+    color: var(--node-material);
+  }
+  .node.material .port { color: var(--node-material); }
+
+  .node.structure .node-header {
+    background: linear-gradient(135deg, rgba(249,115,22,0.18), rgba(249,115,22,0.06));
+    color: var(--node-structure);
+  }
+  .node.structure .port { color: var(--node-structure); }
+
+  .node.solver .node-header {
+    background: linear-gradient(135deg, rgba(59,130,246,0.18), rgba(59,130,246,0.06));
+    color: var(--node-solver);
+  }
+  .node.solver .port { color: var(--node-solver); }
+
+  .node.analysis .node-header {
+    background: linear-gradient(135deg, rgba(168,85,247,0.18), rgba(168,85,247,0.06));
+    color: var(--node-analysis);
+  }
+  .node.analysis .port { color: var(--node-analysis); }
+
+  .node.output .node-header {
+    background: linear-gradient(135deg, rgba(236,72,153,0.18), rgba(236,72,153,0.06));
+    color: var(--node-output);
+  }
+  .node.output .port { color: var(--node-output); }
+
+  /* ═══ EDGES (SVG connections) ═══ */
+  .canvas-edges {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .canvas-edges path {
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+
+  .canvas-nodes {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  /* ═══ MINIMAP ═══ */
+  .minimap {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 140px;
+    height: 90px;
+    background: rgba(10, 22, 40, 0.85);
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    overflow: hidden;
+  }
+
+  .minimap-viewport {
+    position: absolute;
+    border: 1px solid var(--accent);
+    background: rgba(0, 212, 255, 0.04);
+    border-radius: 2px;
+    top: 18px; left: 22px;
+    width: 65px; height: 42px;
+  }
+
+  .minimap-node {
+    position: absolute;
+    border-radius: 1.5px;
+    opacity: 0.7;
+  }
+
+  /* ═══════════════════════════════════════════
+     RIGHT SIDEBAR — PROPERTIES
+     ═══════════════════════════════════════════ */
+  .sidebar-right {
+    background: var(--bg-deep);
+    border-left: 1px solid var(--border-default);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .props-header {
+    padding: 10px 14px 9px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .props-header .props-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--node-solver);
+    background: rgba(59, 130, 246, 0.12);
+  }
+
+  .props-header h3 {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .props-header .props-type {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    background: var(--bg-surface);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .props-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+  }
+
+  .props-body::-webkit-scrollbar { width: 4px; }
+  .props-body::-webkit-scrollbar-track { background: transparent; }
+  .props-body::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 4px; }
+
+  .props-section {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 8px 14px 10px;
+  }
+
+  .props-section-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .props-field {
+    margin-bottom: 8px;
+  }
+
+  .props-field:last-child { margin-bottom: 0; }
+
+  .props-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .props-label span {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  .props-label .props-value {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .props-input {
+    width: 100%;
+    height: 28px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    border-radius: 5px;
+    padding: 0 9px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    outline: none;
+  }
+
+  .props-input:focus { border-color: var(--border-focus); }
+
+  .props-select {
+    width: 100%;
+    height: 28px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    border-radius: 5px;
+    padding: 0 9px;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23506882' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+  }
+
+  .props-slider-track {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-surface);
+    border-radius: 2px;
+    position: relative;
+    margin-top: 3px;
+  }
+
+  .props-slider-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--text-primary);
+  }
+
+  .props-slider-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    border: 2px solid var(--bg-base);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .props-range-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .props-range-row .props-input { text-align: center; }
+
+  .props-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 0;
+  }
+
+  .props-toggle-row span { font-size: 11.5px; color: var(--text-secondary); }
+
+  .toggle {
+    width: 32px;
+    height: 18px;
+    background: var(--bg-surface);
+    border-radius: 9px;
+    position: relative;
+    border: 1px solid var(--border-default);
+  }
+
+  .toggle.on {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .toggle-knob {
+    width: 12px;
+    height: 12px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: all 0.2s;
+  }
+
+  .toggle.on .toggle-knob {
+    left: 16px;
+    background: var(--bg-base);
+  }
+
+  /* ═══════════════════════════════════════════
+     BOTTOM — RESULTS PANEL
+     ═══════════════════════════════════════════ */
+  .results {
+    grid-column: 1 / -1;
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border-default);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .results-tabs {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .results-tab {
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .results-tab:hover { color: var(--text-secondary); }
+
+  .results-tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .results-tab svg { width: 13px; height: 13px; }
+
+  .results-collapse {
+    margin-left: auto;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+  }
+
+  .results-collapse:hover { background: var(--bg-hover); color: var(--text-secondary); }
+
+  .results-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Spectrum Chart */
+  .results-chart {
+    flex: 1;
+    padding: 12px 16px;
+    position: relative;
+  }
+
+  .chart-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-left: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .chart-ylabel {
+    position: absolute;
+    left: -36px;
+    top: 50%;
+    transform: rotate(-90deg) translateX(50%);
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .chart-xlabel {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .chart-gridline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-subtle);
+  }
+
+  .chart-tick {
+    position: absolute;
+    bottom: -14px;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    transform: translateX(-50%);
+  }
+
+  .chart-ytick {
+    position: absolute;
+    left: -28px;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    transform: translateY(50%);
+  }
+
+  .chart-curve {
+    position: absolute;
+    inset: 0;
+  }
+
+  .chart-curve svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .chart-legend {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    display: flex;
+    gap: 14px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chart-legend-dot {
+    width: 8px;
+    height: 3px;
+    border-radius: 1px;
+  }
+
+  /* Data Table */
+  .results-table-wrap {
+    width: 340px;
+    border-left: 1px solid var(--border-subtle);
+    overflow-y: auto;
+  }
+
+  .results-table-wrap::-webkit-scrollbar { width: 4px; }
+  .results-table-wrap::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 4px; }
+
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .results-table th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-raised);
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .results-table td {
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .results-table tr:hover td {
+    background: var(--bg-hover);
+  }
+
+  /* ═══════════════════════════════════════════
+     STATUS BAR
+     ═══════════════════════════════════════════ */
+  .statusbar {
+    grid-column: 1 / -1;
+    background: var(--bg-abyss);
+    border-top: 1px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    gap: 4px;
+  }
+
+  .statusbar-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px;
+  }
+
+  .statusbar-item + .statusbar-item {
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.4);
+  }
+
+  .statusbar-spacer { flex: 1; }
+
+  .statusbar-item .mono {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══════════════ TOOLBAR ═══════════════ -->
+  <div class="toolbar">
+    <div class="toolbar-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5" stroke="var(--accent)"/>
+        <line x1="12" y1="2" x2="12" y2="22" stroke="var(--accent)" opacity="0.4"/>
+        <line x1="2" y1="8.5" x2="22" y2="8.5" stroke="var(--accent)" opacity="0.4"/>
+      </svg>
+      <span>Spectra</span>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="toolbar-btn run-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6,3 20,12 6,21"/></svg>
+        Run
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="toolbar-btn" title="Undo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13a4 4 0 0 1 0 8H9"/><polyline points="7,14 3,10 7,6"/></svg>
+      </button>
+      <button class="toolbar-btn" title="Redo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H8a4 4 0 0 0 0 8h7"/><polyline points="17,14 21,10 17,6"/></svg>
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="toolbar-btn" title="Save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/></svg>
+      </button>
+      <button class="toolbar-btn" title="Export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+
+    <span class="toolbar-spacer"></span>
+
+    <div class="toolbar-group">
+      <button class="toolbar-btn theme-btn" onclick="toggleTheme()" title="Toggle theme">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/></svg>
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <div class="toolbar-zoom">
+        <button class="toolbar-btn" title="Zoom out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="7" y1="11" x2="15" y2="11"/></svg>
+        </button>
+        <span>100%</span>
+        <button class="toolbar-btn" title="Zoom in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="11" y1="7" x2="11" y2="15"/><line x1="7" y1="11" x2="15" y2="11"/></svg>
+        </button>
+        <button class="toolbar-btn" title="Fit view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LEFT SIDEBAR ═══════════════ -->
+  <div class="sidebar-left">
+    <div class="palette-header">
+      <h3>Nodes</h3>
+      <div class="palette-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search nodes...">
+      </div>
+    </div>
+    <div class="palette-list">
+
+      <!-- Sources -->
+      <div class="palette-category">
+        <div class="palette-category-header">
+          <svg class="chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 1.5l3.5 3.5-3.5 3.5"/></svg>
+          <span class="cat-dot" style="background: var(--node-source)"></span>
+          Sources
+          <span class="cat-count">5</span>
+        </div>
+        <div class="palette-items">
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-source-bg); color: var(--node-source);">&#9788;</span>
+            Solar Spectrum
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-source-bg); color: var(--node-source);">&#9679;</span>
+            Blackbody Source
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-source-bg); color: var(--node-source);">&#8594;</span>
+            Monochromatic
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-source-bg); color: var(--node-source);">&#9790;</span>
+            Thermal Radiation
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-source-bg); color: var(--node-source);">&#9998;</span>
+            Custom Spectrum
+          </div>
+        </div>
+      </div>
+
+      <!-- Materials -->
+      <div class="palette-category">
+        <div class="palette-category-header">
+          <svg class="chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 1.5l3.5 3.5-3.5 3.5"/></svg>
+          <span class="cat-dot" style="background: var(--node-material)"></span>
+          Materials
+          <span class="cat-count">6</span>
+        </div>
+        <div class="palette-items">
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-material-bg); color: var(--node-material);">&#9673;</span>
+            Material Database
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-material-bg); color: var(--node-material);">Au</span>
+            Metal
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-material-bg); color: var(--node-material);">Si</span>
+            Semiconductor
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-material-bg); color: var(--node-material);">&#9645;</span>
+            Dielectric
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-material-bg); color: var(--node-material);">&#9686;</span>
+            Metamaterial
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-material-bg); color: var(--node-material);">&#9998;</span>
+            Custom Material
+          </div>
+        </div>
+      </div>
+
+      <!-- Structures -->
+      <div class="palette-category">
+        <div class="palette-category-header">
+          <svg class="chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 1.5l3.5 3.5-3.5 3.5"/></svg>
+          <span class="cat-dot" style="background: var(--node-structure)"></span>
+          Structures
+          <span class="cat-count">5</span>
+        </div>
+        <div class="palette-items">
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-structure-bg); color: var(--node-structure);">&#9644;</span>
+            Thin Film Layer
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-structure-bg); color: var(--node-structure);">&#9776;</span>
+            Layer Stack
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-structure-bg); color: var(--node-structure);">&#9679;</span>
+            Nanoparticle
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-structure-bg); color: var(--node-structure);">&#8226;</span>
+            Quantum Dot
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-structure-bg); color: var(--node-structure);">&#9673;</span>
+            Core-Shell
+          </div>
+        </div>
+      </div>
+
+      <!-- Solvers -->
+      <div class="palette-category">
+        <div class="palette-category-header">
+          <svg class="chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 1.5l3.5 3.5-3.5 3.5"/></svg>
+          <span class="cat-dot" style="background: var(--node-solver)"></span>
+          Solvers
+          <span class="cat-count">4</span>
+        </div>
+        <div class="palette-items">
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-solver-bg); color: var(--node-solver);">T</span>
+            TMM Solver
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-solver-bg); color: var(--node-solver);">M</span>
+            Mie Solver
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-solver-bg); color: var(--node-solver);">E</span>
+            Effective Medium
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-solver-bg); color: var(--node-solver);">F</span>
+            Fresnel Solver
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis -->
+      <div class="palette-category">
+        <div class="palette-category-header">
+          <svg class="chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 1.5l3.5 3.5-3.5 3.5"/></svg>
+          <span class="cat-dot" style="background: var(--node-analysis)"></span>
+          Analysis
+          <span class="cat-count">4</span>
+        </div>
+        <div class="palette-items">
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-analysis-bg); color: var(--node-analysis);">&#951;</span>
+            Solar Efficiency
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-analysis-bg); color: var(--node-analysis);">W</span>
+            Integrated Power
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-analysis-bg); color: var(--node-analysis);">&#8796;</span>
+            Comparison
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-analysis-bg); color: var(--node-analysis);">&#8597;</span>
+            Parameter Sweep
+          </div>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="palette-category">
+        <div class="palette-category-header">
+          <svg class="chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 1.5l3.5 3.5-3.5 3.5"/></svg>
+          <span class="cat-dot" style="background: var(--node-output)"></span>
+          Output
+          <span class="cat-count">3</span>
+        </div>
+        <div class="palette-items">
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-output-bg); color: var(--node-output);">&#9636;</span>
+            Spectrum Plot
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-output-bg); color: var(--node-output);">&#9638;</span>
+            Layer Diagram
+          </div>
+          <div class="palette-item">
+            <span class="item-icon" style="background: var(--node-output-bg); color: var(--node-output);">&#8615;</span>
+            Export Data
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ CANVAS ═══════════════ -->
+  <div class="canvas">
+    <div class="canvas-grid"></div>
+
+    <!-- SVG Edges -->
+    <svg class="canvas-edges" viewBox="0 0 900 600">
+      <!-- Solar Spectrum → Layer Stack -->
+      <path d="M 238 95 C 300 95, 300 175, 362 175" stroke="var(--node-source)" />
+      <!-- Material → Layer Stack -->
+      <path d="M 238 265 C 300 265, 300 195, 362 195" stroke="var(--node-material)" />
+      <!-- Layer Stack → TMM Solver -->
+      <path d="M 542 185 C 604 185, 604 145, 566 145" stroke="var(--node-structure)" />
+      <!-- TMM Solver → Spectrum Plot -->
+      <path d="M 730 135 C 780 135, 750 345, 566 355" stroke="var(--node-solver)" />
+      <!-- Solar Spectrum → TMM Solver (spectrum input) -->
+      <path d="M 238 115 C 370 115, 460 115, 566 125" stroke="var(--node-source)" opacity="0.4"/>
+    </svg>
+
+    <!-- Nodes -->
+    <div class="canvas-nodes">
+
+      <!-- Node 1: Solar Spectrum (Source) -->
+      <div class="node source" style="left: 68px; top: 62px; width: 172px;">
+        <div class="node-header">
+          <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          Solar Spectrum
+        </div>
+        <div class="node-body">
+          <div class="node-row">
+            <span>Standard</span>
+            <span class="row-value">AM1.5G</span>
+            <span class="port port-out connected" style="color: var(--node-source)"></span>
+          </div>
+          <div class="node-row">
+            <span>Spectrum</span>
+            <span class="port port-out connected" style="color: var(--node-source)"></span>
+          </div>
+        </div>
+        <span class="node-status" style="background: var(--success)"></span>
+      </div>
+
+      <!-- Node 2: Material (Gold) -->
+      <div class="node material" style="left: 68px; top: 222px; width: 172px;">
+        <div class="node-header">
+          <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+          Gold (Au)
+        </div>
+        <div class="node-body">
+          <div class="node-row">
+            <span>Material</span>
+            <span class="row-value">Au</span>
+            <span class="port port-out connected" style="color: var(--node-material)"></span>
+          </div>
+          <div class="node-row">
+            <span>Source</span>
+            <span class="row-value">Palik</span>
+          </div>
+        </div>
+        <span class="node-status" style="background: var(--success)"></span>
+      </div>
+
+      <!-- Node 3: Layer Stack -->
+      <div class="node structure" style="left: 365px; top: 140px; width: 180px;">
+        <div class="node-header">
+          <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="16" width="16" height="4" rx="1"/></svg>
+          Layer Stack
+        </div>
+        <div class="node-body">
+          <div class="node-row">
+            <span class="port port-in connected" style="color: var(--node-source)"></span>
+            <span>Spectrum</span>
+          </div>
+          <div class="node-row">
+            <span class="port port-in connected" style="color: var(--node-material)"></span>
+            <span>Material</span>
+            <span class="row-value">3 layers</span>
+            <span class="port port-out connected" style="color: var(--node-structure)"></span>
+          </div>
+        </div>
+        <span class="node-status" style="background: var(--success)"></span>
+      </div>
+
+      <!-- Node 4: TMM Solver -->
+      <div class="node solver selected" style="left: 568px; top: 88px; width: 165px;">
+        <div class="node-header">
+          <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+          TMM Solver
+        </div>
+        <div class="node-body">
+          <div class="node-row">
+            <span class="port port-in connected" style="color: var(--node-source)"></span>
+            <span>Spectrum</span>
+          </div>
+          <div class="node-row">
+            <span class="port port-in connected" style="color: var(--node-structure)"></span>
+            <span>Stack</span>
+          </div>
+          <div class="node-row">
+            <span>Angle</span>
+            <span class="row-value">0&deg;</span>
+          </div>
+          <div class="node-row">
+            <span>Absorption</span>
+            <span class="port port-out connected" style="color: var(--node-solver)"></span>
+          </div>
+          <div class="node-row">
+            <span>Reflection</span>
+            <span class="port port-out" style="color: var(--node-solver)"></span>
+          </div>
+        </div>
+        <span class="node-status" style="background: var(--node-solver); box-shadow: 0 0 6px rgba(59,130,246,0.5);"></span>
+      </div>
+
+      <!-- Node 5: Spectrum Plot -->
+      <div class="node output" style="left: 568px; top: 310px; width: 180px;">
+        <div class="node-header">
+          <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          Spectrum Plot
+        </div>
+        <div class="node-body">
+          <div class="node-row">
+            <span class="port port-in connected" style="color: var(--node-solver)"></span>
+            <span>Data</span>
+            <span class="row-value">Absorption</span>
+          </div>
+          <div class="node-row">
+            <span>X Axis</span>
+            <span class="row-value">&#955; (nm)</span>
+          </div>
+          <div class="node-row">
+            <span>Y Axis</span>
+            <span class="row-value">A (%)</span>
+          </div>
+        </div>
+        <span class="node-status" style="background: var(--success)"></span>
+      </div>
+
+    </div>
+
+    <!-- Minimap -->
+    <div class="minimap">
+      <div class="minimap-viewport"></div>
+      <div class="minimap-node" style="width:14px;height:8px;top:28px;left:12px;background:var(--node-source);opacity:0.5;"></div>
+      <div class="minimap-node" style="width:14px;height:8px;top:52px;left:12px;background:var(--node-material);opacity:0.5;"></div>
+      <div class="minimap-node" style="width:16px;height:8px;top:38px;left:52px;background:var(--node-structure);opacity:0.5;"></div>
+      <div class="minimap-node" style="width:14px;height:10px;top:26px;left:82px;background:var(--node-solver);opacity:0.7;border:1px solid var(--accent);"></div>
+      <div class="minimap-node" style="width:16px;height:8px;top:60px;left:82px;background:var(--node-output);opacity:0.5;"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ RIGHT SIDEBAR ═══════════════ -->
+  <div class="sidebar-right">
+    <div class="props-header">
+      <span class="props-icon">T</span>
+      <h3>TMM Solver</h3>
+      <span class="props-type">optics.tmm-solver</span>
+    </div>
+    <div class="props-body">
+
+      <!-- Parameters Section -->
+      <div class="props-section">
+        <div class="props-section-title">Parameters</div>
+
+        <div class="props-field">
+          <div class="props-label">
+            <span>Angle of Incidence</span>
+            <span class="props-value">0.0&deg;</span>
+          </div>
+          <div class="props-slider-track">
+            <div class="props-slider-fill" style="width: 0%"></div>
+            <div class="props-slider-thumb" style="left: 0%"></div>
+          </div>
+        </div>
+
+        <div class="props-field">
+          <div class="props-label">
+            <span>Polarization</span>
+          </div>
+          <select class="props-select">
+            <option>Unpolarized</option>
+            <option>s-polarized</option>
+            <option>p-polarized</option>
+          </select>
+        </div>
+
+        <div class="props-field">
+          <div class="props-label">
+            <span>Wavelength Range (nm)</span>
+          </div>
+          <div class="props-range-row">
+            <input class="props-input" type="text" value="300">
+            <input class="props-input" type="text" value="2500">
+          </div>
+        </div>
+
+        <div class="props-field">
+          <div class="props-label">
+            <span>Resolution</span>
+            <span class="props-value">500 pts</span>
+          </div>
+          <div class="props-slider-track">
+            <div class="props-slider-fill" style="width: 48%"></div>
+            <div class="props-slider-thumb" style="left: 48%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outputs Section -->
+      <div class="props-section">
+        <div class="props-section-title">Outputs</div>
+
+        <div class="props-toggle-row">
+          <span>Absorption</span>
+          <div class="toggle on"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="props-toggle-row">
+          <span>Reflection</span>
+          <div class="toggle on"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="props-toggle-row">
+          <span>Transmission</span>
+          <div class="toggle"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="props-toggle-row">
+          <span>E-field Profile</span>
+          <div class="toggle"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <!-- Advanced Section -->
+      <div class="props-section">
+        <div class="props-section-title">Advanced</div>
+
+        <div class="props-field">
+          <div class="props-label">
+            <span>Coherent Layers</span>
+          </div>
+          <select class="props-select">
+            <option>All coherent</option>
+            <option>Substrate incoherent</option>
+            <option>Custom</option>
+          </select>
+        </div>
+
+        <div class="props-toggle-row">
+          <span>Cache Results</span>
+          <div class="toggle on"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <!-- Run Info Section -->
+      <div class="props-section">
+        <div class="props-section-title">Last Run</div>
+        <div class="props-field">
+          <div class="props-label">
+            <span>Duration</span>
+            <span class="props-value">0.34s</span>
+          </div>
+        </div>
+        <div class="props-field">
+          <div class="props-label">
+            <span>Memory</span>
+            <span class="props-value">12.4 MB</span>
+          </div>
+        </div>
+        <div class="props-field">
+          <div class="props-label">
+            <span>Cache</span>
+            <span class="props-value" style="color: var(--success)">HIT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ RESULTS PANEL ═══════════════ -->
+  <div class="results">
+    <div class="results-tabs">
+      <div class="results-tab active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        Spectrum
+      </div>
+      <div class="results-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+        Data Table
+      </div>
+      <div class="results-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M6 20V4M18 20v-6"/></svg>
+        Efficiency
+      </div>
+      <div class="results-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Run Log
+      </div>
+      <button class="results-collapse" title="Collapse">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="results-body">
+
+      <!-- Chart -->
+      <div class="results-chart">
+        <div class="chart-area">
+          <span class="chart-ylabel">Absorption (%)</span>
+          <span class="chart-xlabel">Wavelength (nm)</span>
+
+          <!-- Y grid + ticks -->
+          <div class="chart-gridline" style="bottom: 25%"></div>
+          <div class="chart-gridline" style="bottom: 50%"></div>
+          <div class="chart-gridline" style="bottom: 75%"></div>
+          <div class="chart-gridline" style="bottom: 100%"></div>
+          <span class="chart-ytick" style="bottom: 0%">0</span>
+          <span class="chart-ytick" style="bottom: 25%">25</span>
+          <span class="chart-ytick" style="bottom: 50%">50</span>
+          <span class="chart-ytick" style="bottom: 75%">75</span>
+          <span class="chart-ytick" style="bottom: 100%">100</span>
+
+          <!-- X ticks -->
+          <span class="chart-tick" style="left: 0%">300</span>
+          <span class="chart-tick" style="left: 20%">700</span>
+          <span class="chart-tick" style="left: 40%">1100</span>
+          <span class="chart-tick" style="left: 60%">1500</span>
+          <span class="chart-tick" style="left: 80%">1900</span>
+          <span class="chart-tick" style="left: 100%">2500</span>
+
+          <!-- Curve SVG -->
+          <div class="chart-curve">
+            <svg viewBox="0 0 500 120" preserveAspectRatio="none">
+              <!-- Multi-layer design (our concept) -->
+              <path d="M 0 15 C 20 12, 30 8, 50 6 C 80 4, 100 5, 130 8 C 160 10, 200 14, 240 12 C 280 10, 310 16, 340 20 C 370 22, 400 18, 430 22 C 460 28, 480 35, 500 40"
+                    fill="none" stroke="var(--accent)" stroke-width="1.8" opacity="0.9"/>
+              <!-- Area fill for multi-layer -->
+              <path d="M 0 15 C 20 12, 30 8, 50 6 C 80 4, 100 5, 130 8 C 160 10, 200 14, 240 12 C 280 10, 310 16, 340 20 C 370 22, 400 18, 430 22 C 460 28, 480 35, 500 40 L 500 120 L 0 120 Z"
+                    fill="url(#grad-accent)" opacity="0.15"/>
+
+              <!-- Silicon reference -->
+              <path d="M 0 55 C 20 50, 40 42, 60 38 C 100 32, 130 30, 160 35 C 200 42, 240 55, 280 65 C 320 78, 360 90, 400 100 C 440 108, 470 112, 500 115"
+                    fill="none" stroke="var(--node-material)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.6"/>
+
+              <defs>
+                <linearGradient id="grad-accent" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" />
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Legend -->
+          <div class="chart-legend">
+            <div class="chart-legend-item">
+              <span class="chart-legend-dot" style="background: var(--accent)"></span>
+              Multi-Layer (87.3%)
+            </div>
+            <div class="chart-legend-item">
+              <span class="chart-legend-dot" style="background: var(--node-material); opacity:0.6"></span>
+              Silicon ref. (22.1%)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>&#955; (nm)</th>
+              <th>A (%)</th>
+              <th>R (%)</th>
+              <th>T (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>300</td><td>96.2</td><td>3.1</td><td>0.7</td></tr>
+            <tr><td>400</td><td>97.8</td><td>1.9</td><td>0.3</td></tr>
+            <tr><td>500</td><td>95.1</td><td>4.2</td><td>0.7</td></tr>
+            <tr><td>600</td><td>93.4</td><td>5.8</td><td>0.8</td></tr>
+            <tr><td>700</td><td>91.7</td><td>7.1</td><td>1.2</td></tr>
+            <tr><td>800</td><td>89.3</td><td>8.9</td><td>1.8</td></tr>
+            <tr><td>1000</td><td>86.5</td><td>10.2</td><td>3.3</td></tr>
+            <tr><td>1200</td><td>84.1</td><td>11.8</td><td>4.1</td></tr>
+            <tr><td>1500</td><td>80.2</td><td>14.3</td><td>5.5</td></tr>
+            <tr><td>2000</td><td>74.8</td><td>17.1</td><td>8.1</td></tr>
+            <tr><td>2500</td><td>68.3</td><td>20.5</td><td>11.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ STATUS BAR ═══════════════ -->
+  <div class="statusbar">
+    <div class="statusbar-item">
+      <span class="status-dot"></span>
+      Python Ready
+    </div>
+    <div class="statusbar-item">
+      Last run: <span class="mono">2.31s</span>
+    </div>
+    <div class="statusbar-item">
+      Nodes: <span class="mono">5</span>
+    </div>
+    <div class="statusbar-item">
+      Edges: <span class="mono">5</span>
+    </div>
+    <span class="statusbar-spacer"></span>
+    <div class="statusbar-item">
+      <span class="mono">optics v1.0.0</span>
+    </div>
+    <div class="statusbar-item">
+      Zoom: <span class="mono">100%</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
