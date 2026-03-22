@@ -1,6 +1,7 @@
 import { useThemeToggle } from '../../../hooks/use-theme'
 import { useGraphStore } from '../../../stores/graph-store'
 import { useUIStore } from '../../../stores/ui-store'
+import { useProjectStore } from '../../../stores/project-store'
 import { useT } from '@spectra/i18n'
 
 export function ToolbarContainer() {
@@ -11,6 +12,9 @@ export function ToolbarContainer() {
   const canRedo = useGraphStore((s) => s.canRedo)
   const undo = useGraphStore((s) => s.undo)
   const redo = useGraphStore((s) => s.redo)
+  const save = useProjectStore((s) => s.save)
+  const fileName = useProjectStore((s) => s.fileName)
+  const isDirty = useProjectStore((s) => s.isDirty)
 
   return (
     <div
@@ -20,6 +24,9 @@ export function ToolbarContainer() {
       <div className="flex items-center gap-2 mr-4 pr-4" style={{ borderRight: '1px solid var(--border-subtle)' }}>
         <span className="font-semibold text-sm tracking-wider uppercase" style={{ color: 'var(--text-primary)' }}>
           {t('toolbar.brand')}
+        </span>
+        <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+          — {fileName}{isDirty ? ' *' : ''}
         </span>
       </div>
 
@@ -36,7 +43,7 @@ export function ToolbarContainer() {
       </div>
 
       <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
-        <ToolbarBtn title={t('common.save')}>{t('common.save')}</ToolbarBtn>
+        <ToolbarBtn title={t('common.save')} onClick={save}>{t('common.save')}</ToolbarBtn>
       </div>
 
       <div className="flex-1" />

@@ -11,6 +11,7 @@ export default defineConfig({
       '@spectra/graph-engine': path.resolve(__dirname, '../../packages/graph-engine/src'),
       '@spectra/node-registry': path.resolve(__dirname, '../../packages/node-registry/src'),
       '@spectra/command-bus': path.resolve(__dirname, '../../packages/command-bus/src'),
+      '@spectra/persistence': path.resolve(__dirname, '../../packages/persistence/src'),
     },
   },
 })

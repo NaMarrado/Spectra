@@ -1,5 +1,6 @@
 const { app, BrowserWindow } = require('electron')
 const path = require('path')
+const { registerFileChannels } = require('./ipc/file-channels')
 
 let mainWindow = null
 
@@ -16,13 +17,15 @@ function createMainWindow() {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true,
+      sandbox: false,
     },
   })
 
   mainWindow.once('ready-to-show', () => {
     mainWindow.show()
   })
+
+  registerFileChannels(mainWindow)
 
   mainWindow.loadURL('http://localhost:5173')
 

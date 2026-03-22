@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
 import { useGraphStore } from '../stores/graph-store'
+import { useProjectStore } from '../stores/project-store'
 
 export function useKeyboardShortcuts() {
   const undo = useGraphStore((s) => s.undo)
   const redo = useGraphStore((s) => s.redo)
   const selectedNodeId = useGraphStore((s) => s.selectedNodeId)
   const removeNode = useGraphStore((s) => s.removeNode)
+  const save = useProjectStore((s) => s.save)
+  const open = useProjectStore((s) => s.open)
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -19,6 +22,14 @@ export function useKeyboardShortcuts() {
         e.preventDefault()
         redo()
       }
+      if (e.ctrlKey && e.key === 's') {
+        e.preventDefault()
+        save()
+      }
+      if (e.ctrlKey && e.key === 'o') {
+        e.preventDefault()
+        open()
+      }
       if (e.key === 'Delete' && selectedNodeId) {
         removeNode(selectedNodeId)
       }
@@ -26,5 +37,5 @@ export function useKeyboardShortcuts() {
 
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [undo, redo, selectedNodeId, removeNode])
+  }, [undo, redo, selectedNodeId, removeNode, save, open])
 }
