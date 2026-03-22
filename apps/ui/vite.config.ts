@@ -12,6 +12,8 @@ export default defineConfig({
       '@spectra/node-registry': path.resolve(__dirname, '../../packages/node-registry/src'),
       '@spectra/command-bus': path.resolve(__dirname, '../../packages/command-bus/src'),
       '@spectra/persistence': path.resolve(__dirname, '../../packages/persistence/src'),
+      '@spectra/run-recorder': path.resolve(__dirname, '../../packages/run-recorder/src'),
+      '@spectra/telemetry': path.resolve(__dirname, '../../packages/telemetry/src'),
     },
   },
 })

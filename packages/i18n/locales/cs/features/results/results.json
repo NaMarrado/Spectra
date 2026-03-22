@@ -11,5 +11,7 @@
   "results.chart.reflection": "Odrazivost",
   "results.table.wavelength": "\u03BB (nm)",
   "results.table.absorption": "A (%)",
-  "results.table.reflection": "R (%)"
+  "results.table.reflection": "R (%)",
+  "results.run_log.empty": "Žádné běhy. Klikněte na Run pro spuštění simulace.",
+  "results.export_csv": "Exportovat CSV"
 }

@@ -11,5 +11,7 @@
   "results.chart.reflection": "Reflection",
   "results.table.wavelength": "\u03BB (nm)",
   "results.table.absorption": "A (%)",
-  "results.table.reflection": "R (%)"
+  "results.table.reflection": "R (%)",
+  "results.run_log.empty": "No runs yet. Click Run to start a simulation.",
+  "results.export_csv": "Export CSV"
 }

@@ -6,6 +6,8 @@ import { useSimulationStore } from '../../../stores/simulation-store'
 import { useT } from '@spectra/i18n'
 import { buildExecutionPlan } from '@spectra/graph-engine'
 import { getNodeType } from '@spectra/node-registry'
+import { addRun } from '@spectra/run-recorder'
+import { logger } from '@spectra/telemetry'
 
 export function ToolbarContainer() {
   const { theme, toggle } = useThemeToggle()
@@ -65,9 +67,40 @@ export function ToolbarContainer() {
       }
 
       const allResults = Object.values(nodeOutputs).reduce((acc, o) => ({ ...acc, ...o }), {})
-      completeRun(allResults, Date.now() - startTime)
+      const duration = Date.now() - startTime
+      completeRun(allResults, duration)
+      logger.info('simulation', 'Run completed', { duration, nodeCount: nodes.length })
+
+      const paramSnapshot: Record<string, Record<string, unknown>> = {}
+      nodes.forEach((n) => { paramSnapshot[n.id] = (n.data.paramValues as Record<string, unknown>) ?? {} })
+
+      addRun({
+        id: `run-${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        duration,
+        status: 'completed',
+        nodeCount: nodes.length,
+        edgeCount: edges.length,
+        params: paramSnapshot,
+        results: allResults,
+        error: null,
+      })
     } catch (e) {
-      failRun(e instanceof Error ? e.message : 'Unknown error')
+      const errMsg = e instanceof Error ? e.message : 'Unknown error'
+      failRun(errMsg)
+      logger.error('simulation', 'Run failed', { error: errMsg })
+
+      addRun({
+        id: `run-${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        duration: Date.now() - startTime,
+        status: 'failed',
+        nodeCount: nodes.length,
+        edgeCount: edges.length,
+        params: {},
+        results: null,
+        error: errMsg,
+      })
     }
   }
 
