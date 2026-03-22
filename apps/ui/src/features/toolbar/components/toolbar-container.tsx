@@ -2,7 +2,10 @@ import { useThemeToggle } from '../../../hooks/use-theme'
 import { useGraphStore } from '../../../stores/graph-store'
 import { useUIStore } from '../../../stores/ui-store'
 import { useProjectStore } from '../../../stores/project-store'
+import { useSimulationStore } from '../../../stores/simulation-store'
 import { useT } from '@spectra/i18n'
+import { buildExecutionPlan } from '@spectra/graph-engine'
+import { getNodeType } from '@spectra/node-registry'
 
 export function ToolbarContainer() {
   const { theme, toggle } = useThemeToggle()
@@ -15,6 +18,58 @@ export function ToolbarContainer() {
   const save = useProjectStore((s) => s.save)
   const fileName = useProjectStore((s) => s.fileName)
   const isDirty = useProjectStore((s) => s.isDirty)
+  const simStatus = useSimulationStore((s) => s.status)
+  const startRun = useSimulationStore((s) => s.startRun)
+  const completeRun = useSimulationStore((s) => s.completeRun)
+  const failRun = useSimulationStore((s) => s.failRun)
+
+  const handleRun = async () => {
+    if (simStatus === 'running') return
+    const { nodes, edges } = useGraphStore.getState()
+    if (nodes.length === 0) return
+
+    const plan = buildExecutionPlan(
+      nodes.map((n) => ({ id: n.id, data: n.data as { typeId: string; paramValues?: Record<string, unknown> } })),
+      edges.map((e) => ({ source: e.source, sourceHandle: e.sourceHandle ?? null, target: e.target, targetHandle: e.targetHandle ?? null })),
+      getNodeType
+    )
+
+    startRun()
+    const startTime = Date.now()
+    const nodeOutputs: Record<string, Record<string, unknown>> = {}
+
+    try {
+      for (const step of plan.steps) {
+        const inputs: Record<string, unknown> = {}
+        for (const mapping of step.inputMappings) {
+          inputs[mapping.portName] = nodeOutputs[mapping.sourceNodeId]?.[mapping.sourcePortName]
+        }
+
+        if (!window.spectra?.simulation) {
+          throw new Error('Python not connected')
+        }
+
+        const result = await window.spectra.simulation.runNode({
+          handler: step.handler,
+          params: step.params,
+          inputs,
+        }) as { type: string; payload?: { outputs?: Record<string, unknown>; message?: string } }
+
+        if (result.type === 'error') {
+          throw new Error(result.payload?.message ?? 'Unknown error')
+        }
+
+        if (result.type === 'result' && result.payload?.outputs) {
+          nodeOutputs[step.nodeId] = result.payload.outputs
+        }
+      }
+
+      const allResults = Object.values(nodeOutputs).reduce((acc, o) => ({ ...acc, ...o }), {})
+      completeRun(allResults, Date.now() - startTime)
+    } catch (e) {
+      failRun(e instanceof Error ? e.message : 'Unknown error')
+    }
+  }
 
   return (
     <div
@@ -32,9 +87,14 @@ export function ToolbarContainer() {
 
       <button
         className="flex items-center gap-1.5 px-3 h-7 rounded text-xs font-semibold"
-        style={{ background: 'var(--text-primary)', color: 'var(--bg-abyss)' }}
+        style={{
+          background: simStatus === 'running' ? 'var(--warning)' : 'var(--text-primary)',
+          color: 'var(--bg-abyss)',
+        }}
+        onClick={handleRun}
+        disabled={simStatus === 'running'}
       >
-        {t('common.run')}
+        {simStatus === 'running' ? t('common.stop') : t('common.run')}
       </button>
 
       <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>

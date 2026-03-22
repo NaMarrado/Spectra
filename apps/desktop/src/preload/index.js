@@ -1,5 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron')
 
+const progressListeners = []
+
 contextBridge.exposeInMainWorld('spectra', {
   platform: process.platform,
   file: {
@@ -7,4 +9,21 @@ contextBridge.exposeInMainWorld('spectra', {
     saveAs: (data) => ipcRenderer.invoke('file:save-as', data),
     open: () => ipcRenderer.invoke('file:open'),
   },
+  simulation: {
+    runNode: (payload) => ipcRenderer.invoke('simulation:run-node', payload),
+    ping: () => ipcRenderer.invoke('simulation:ping'),
+    status: () => ipcRenderer.invoke('simulation:status'),
+    onProgress: (cb) => {
+      progressListeners.push(cb)
+      return () => { const i = progressListeners.indexOf(cb); if (i >= 0) progressListeners.splice(i, 1) }
+    },
+    onPythonReady: (cb) => {
+      ipcRenderer.on('python:ready', cb)
+      return () => ipcRenderer.removeListener('python:ready', cb)
+    },
+  },
+})
+
+ipcRenderer.on('simulation:progress', (_event, data) => {
+  progressListeners.forEach((cb) => cb(data))
 })

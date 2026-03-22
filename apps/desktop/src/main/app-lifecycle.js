@@ -1,6 +1,8 @@
 const { app, BrowserWindow } = require('electron')
 const path = require('path')
 const { registerFileChannels } = require('./ipc/file-channels')
+const { registerSimulationChannels } = require('./ipc/simulation-channels')
+const { spawnPython, setOnReady } = require('./python/spawner')
 
 let mainWindow = null
 
@@ -26,6 +28,12 @@ function createMainWindow() {
   })
 
   registerFileChannels(mainWindow)
+  registerSimulationChannels(mainWindow)
+
+  setOnReady(() => {
+    mainWindow.webContents.send('python:ready')
+  })
+  spawnPython()
 
   mainWindow.loadURL('http://localhost:5173')
 

@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import { useT } from '@spectra/i18n'
 import { useGraphStore } from '../../../stores/graph-store'
 import { useUIStore } from '../../../stores/ui-store'
@@ -11,7 +12,18 @@ export function StatusBarContainer() {
   const simStatus = useSimulationStore((s) => s.status)
   const lastRunDuration = useSimulationStore((s) => s.lastRunDuration)
 
-  const pythonConnected = false
+  const [pythonConnected, setPythonConnected] = useState(false)
+
+  useEffect(() => {
+    const checkStatus = async () => {
+      const connected = await window.spectra?.simulation?.status() ?? false
+      setPythonConnected(connected)
+    }
+    checkStatus()
+    const interval = setInterval(checkStatus, 3000)
+    const cleanup = window.spectra?.simulation?.onPythonReady?.(() => setPythonConnected(true))
+    return () => { clearInterval(interval); cleanup?.() }
+  }, [])
 
   return (
     <div
