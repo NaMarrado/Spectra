@@ -23,7 +23,7 @@ export function PaletteContainer() {
 
   return (
     <div
-      className="flex flex-col overflow-hidden h-full"
+      className="flex flex-col overflow-hidden h-full select-none"
       style={{ background: 'var(--bg-deep)' }}
     >
       <div className="p-3 pb-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>

@@ -1,10 +1,16 @@
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { useEffect } from 'react'
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Brush } from 'recharts'
 import { useT } from '@spectra/i18n'
 import { useSimulationStore } from '../../../stores/simulation-store'
 import { ResultsEmpty } from '../components/results-empty'
 
 export function SpectrumChart() {
   const { t } = useT()
+
+  useEffect(() => {
+    document.querySelectorAll('.recharts-brush-traveller, [role="slider"]')
+      .forEach((el) => el.setAttribute('tabindex', '-1'))
+  })
   const results = useSimulationStore((s) => s.results)
   const spectrumData = results?.spectrum as { wavelength: number; absorption: number; reflection: number }[] | undefined
 
@@ -13,22 +19,26 @@ export function SpectrumChart() {
   }
 
   return (
-    <div className="flex-1 p-3">
+    <div className="flex-1 p-3 select-none">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={spectrumData} margin={{ top: 5, right: 20, bottom: 20, left: 10 }}>
+        <LineChart data={spectrumData} margin={{ top: 5, right: 20, bottom: 40, left: 10 }} accessibilityLayer={false}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
           <XAxis
             dataKey="wavelength"
             stroke="var(--text-muted)"
             fontSize={10}
             fontFamily="JetBrains Mono"
-            label={{ value: t('results.chart.x_label'), position: 'bottom', offset: 5, fill: 'var(--text-muted)', fontSize: 10 }}
+            tickFormatter={(v: number) => Math.round(v).toString()}
+            minTickGap={50}
+            label={{ value: t('results.chart.x_label'), position: 'bottom', offset: 20, fill: 'var(--text-muted)', fontSize: 12 }}
           />
           <YAxis
             stroke="var(--text-muted)"
             fontSize={10}
             fontFamily="JetBrains Mono"
-            label={{ value: t('results.chart.y_label'), angle: -90, position: 'insideLeft', offset: 0, fill: 'var(--text-muted)', fontSize: 10 }}
+            domain={[0, 100]}
+            tickCount={5}
+            label={{ value: t('results.chart.y_label'), angle: -90, position: 'insideLeft', offset: 0, fill: 'var(--text-muted)', fontSize: 12, tabIndex: -1, className: 'no-focus-label' }}
           />
           <Tooltip
             contentStyle={{
@@ -39,9 +49,20 @@ export function SpectrumChart() {
               fontFamily: 'JetBrains Mono',
             }}
             labelStyle={{ color: 'var(--text-primary)' }}
+            labelFormatter={(v: number) => `${Math.round(v)} nm`}
+            formatter={(value: number, name: string) => [`${value.toFixed(1)}%`, name]}
           />
           <Line type="monotone" dataKey="absorption" stroke="var(--node-solver)" strokeWidth={2} dot={false} name={t('results.chart.absorption')} />
           <Line type="monotone" dataKey="reflection" stroke="var(--node-material)" strokeWidth={2} dot={false} name={t('results.chart.reflection')} />
+          <Brush
+            dataKey="wavelength"
+            height={28}
+            stroke="var(--text-muted)"
+            fill="var(--bg-base)"
+            tickFormatter={(v: number) => Math.round(v).toString()}
+            tabIndex={-1}
+            className="brush-no-focus"
+          />
         </LineChart>
       </ResponsiveContainer>
     </div>

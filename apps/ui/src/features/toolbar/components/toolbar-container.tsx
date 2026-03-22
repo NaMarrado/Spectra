@@ -159,7 +159,7 @@ export function ToolbarContainer() {
 
   return (
     <div
-      className="flex items-center px-3 gap-1 h-[42px] flex-shrink-0"
+      className="flex items-center px-3 gap-1 h-[42px] flex-shrink-0 select-none"
       style={{ background: 'var(--bg-deep)', borderBottom: '1px solid var(--border-default)' }}
     >
       <div className="flex items-center gap-2 mr-4 pr-4" style={{ borderRight: '1px solid var(--border-subtle)' }}>

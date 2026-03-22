@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { useSimulationStore } from '../../../stores/simulation-store'
 import { useUIStore } from '../../../stores/ui-store'
 import { useT } from '@spectra/i18n'
+
+const WIDE_TABS = new Set(['spectrum', 'data_table'])
 import { SpectrumChart } from '../charts/spectrum-chart'
 import { DataTable } from '../charts/data-table'
 import { SummaryTab } from '../tabs/summary-tab'
@@ -23,13 +25,22 @@ export function ResultsPanel() {
   const { t } = useT()
   const domain = useSimulationStore((s) => s.domain)
   const toggleResults = useUIStore((s) => s.toggleResultsPanel)
+  const setResultsWidth = useUIStore((s) => s.setResultsWidth)
+
+  const handleTabChange = useCallback((tabId: string) => {
+    setActiveTab(tabId)
+    if (WIDE_TABS.has(tabId)) {
+      const currentWidth = useUIStore.getState().resultsWidth
+      if (currentWidth < 500) setResultsWidth(560)
+    }
+  }, [setResultsWidth])
 
   const visibleTabs = TABS.filter((tab) =>
     tab.universal || !tab.domain || tab.domain === domain || domain === 'mixed'
   )
 
   return (
-    <div className="h-full flex flex-col" style={{ background: 'var(--bg-deep)' }}>
+    <div className="h-full flex flex-col select-none" style={{ background: 'var(--bg-deep)' }} onContextMenu={(e) => e.preventDefault()}>
       <div className="flex flex-col flex-shrink-0" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
         <div className="flex items-center justify-between px-3 pt-2 pb-1">
           <h3 className="text-[10.5px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
@@ -41,12 +52,11 @@ export function ResultsPanel() {
           {visibleTabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleTabChange(tab.id)}
               className="px-2.5 py-1 rounded text-[10.5px]"
               style={{
                 background: activeTab === tab.id ? 'var(--bg-hover)' : 'transparent',
                 color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-muted)',
-                fontWeight: activeTab === tab.id ? 600 : 400,
               }}
             >
               {t(tab.key)}

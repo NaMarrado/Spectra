@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { NodeProps } from '@xyflow/react'
 import { NodeHeader } from './node-header'
 import { NodePort } from './node-port'
@@ -11,13 +10,12 @@ export function BaseNode({ id, data, selected }: NodeProps) {
   const typeDef = getNodeType(data.typeId as string)
   const setSelectedNode = useGraphStore((s) => s.setSelectedNode)
   const { t } = useT()
-  const [descOpen, setDescOpen] = useState(false)
 
   if (!typeDef) return null
 
   const color = CATEGORY_COLORS[typeDef.category]
   const translatedName = t(`node.${typeDef.id}`) !== `node.${typeDef.id}` ? t(`node.${typeDef.id}`) : typeDef.name
-  const description = t(`node.${typeDef.id}.desc`) !== `node.${typeDef.id}.desc` ? t(`node.${typeDef.id}.desc`) : ''
+  const description = t(`node.${typeDef.id}.desc`) !== `node.${typeDef.id}.desc` ? t(`node.${typeDef.id}.desc`) : undefined
 
   return (
     <div
@@ -32,26 +30,7 @@ export function BaseNode({ id, data, selected }: NodeProps) {
       }}
       onClick={() => setSelectedNode(id)}
     >
-      <NodeHeader name={translatedName} icon={typeDef.icon} color={color} />
-
-      {description && (
-        <div className="px-3" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-          <button
-            onClick={(e) => { e.stopPropagation(); setDescOpen(!descOpen) }}
-            className="flex items-center gap-1 py-1.5 w-full text-left"
-          >
-            <span className="text-[9px] opacity-50" style={{ transform: descOpen ? 'rotate(90deg)' : 'none', transition: 'transform 0.15s' }}>
-              &#9654;
-            </span>
-            <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{t('node.description')}</span>
-          </button>
-          {descOpen && (
-            <p className="text-[10.5px] pb-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {description}
-            </p>
-          )}
-        </div>
-      )}
+      <NodeHeader name={translatedName} icon={typeDef.icon} color={color} description={description} />
 
       <div className="py-1.5">
         {typeDef.inputs.map((input) => (

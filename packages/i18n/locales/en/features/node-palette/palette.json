@@ -20,6 +20,8 @@
   "node.optics.layer-stack": "Layer Stack",
   "node.optics.tmm-solver": "TMM Solver",
   "node.optics.spectrum-plot": "Spectrum Plot",
+  "node.__comment__": "Comment Box",
+  "node.__comment__.desc": "Visual annotation box for organizing and labeling areas of your graph. Resizable, renameable, no effect on simulation.",
   "node.quantum.fmo-preset": "FMO Complex",
   "node.quantum.coherent-transport": "Coherent Transport",
   "node.quantum.efficiency": "Transport Efficiency",

@@ -26,15 +26,17 @@ export function useCanvasDrop() {
       const position = screenToFlowPosition({ x: event.clientX, y: event.clientY })
       nodeIdCounter++
 
+      const isComment = typeId === '__comment__'
+
       addNode({
         id: `node-${nodeIdCounter}`,
-        type: 'spectraNode',
+        type: isComment ? 'commentNode' : 'spectraNode',
         position,
-        data: {
-          typeId,
-          paramValues: Object.fromEntries(typeDef.params.map((p) => [p.name, p.default])),
-        },
+        data: isComment
+          ? { typeId, label: 'Comment', color: '#06b6d4', width: 300, height: 200, paramValues: { label: 'Comment', color: '#06b6d4' } }
+          : { typeId, paramValues: Object.fromEntries(typeDef.params.map((p) => [p.name, p.default])) },
         selected: false,
+        ...(isComment ? { zIndex: -1 } : {}),
       })
     },
     [screenToFlowPosition, addNode]

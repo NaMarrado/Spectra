@@ -27,7 +27,7 @@ export function StatusBarContainer() {
 
   return (
     <div
-      className="flex items-center px-2.5 text-[11px] gap-1 h-[26px] flex-shrink-0"
+      className="flex items-center px-2.5 text-[11px] gap-1 h-[26px] flex-shrink-0 select-none"
       style={{ background: 'var(--bg-abyss)', borderTop: '1px solid var(--border-default)', color: 'var(--text-muted)' }}
     >
       <StatusItem>
@@ -48,7 +48,7 @@ export function StatusBarContainer() {
         </StatusItem>
       )}
       <StatusItem>{t('status.nodes')}: <span className="font-mono text-[10.5px]">{nodeCount}</span></StatusItem>
-      <StatusItem>Edges: <span className="font-mono text-[10.5px]">{edgeCount}</span></StatusItem>
+      <StatusItem>{t('status.connections')}: <span className="font-mono text-[10.5px]">{edgeCount}</span></StatusItem>
       <div className="flex-1" />
     </div>
   )

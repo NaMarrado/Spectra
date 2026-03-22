@@ -123,6 +123,20 @@ const spectrumPlot: NodeTypeDefinition = {
   python_handler: 'spectrum_plot',
 }
 
+const commentBox: NodeTypeDefinition = {
+  id: '__comment__',
+  name: 'Comment Box',
+  category: 'groups',
+  icon: '\u2610',
+  inputs: [],
+  outputs: [],
+  params: [
+    { name: 'label', label: 'Title', type: 'text', default: 'Comment' },
+    { name: 'color', label: 'Color', type: 'text', default: '#06b6d4' },
+  ],
+  python_handler: '',
+}
+
 export function registerDummyNodes() {
   registerNodeType(solarSpectrum)
   registerNodeType(material)
@@ -130,4 +144,5 @@ export function registerDummyNodes() {
   registerNodeType(layerStack)
   registerNodeType(tmmSolver)
   registerNodeType(spectrumPlot)
+  registerNodeType(commentBox)
 }

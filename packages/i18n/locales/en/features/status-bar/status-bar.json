@@ -3,5 +3,6 @@
   "status.python_ready": "Python: Ready",
   "status.nodes": "Nodes",
   "status.zoom": "Zoom",
-  "status.running": "Running..."
+  "status.running": "Running...",
+  "status.connections": "Connections"
 }

@@ -43,4 +43,51 @@
   .react-flow__handle:hover {
     transform: translate(-50%, -50%) scale(1.25) !important;
   }
+
+  .recharts-wrapper *:focus,
+  .recharts-wrapper *:focus-visible,
+  .recharts-wrapper *:focus-within {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .recharts-label:focus,
+  .recharts-label:focus-visible,
+  .no-focus-label:focus,
+  .no-focus-label:focus-visible {
+    outline: none !important;
+  }
+
+  .recharts-brush-traveller:focus,
+  .recharts-brush-traveller:focus-visible,
+  .recharts-brush-traveller *:focus,
+  .recharts-brush-traveller *:focus-visible,
+  [role="slider"]:focus,
+  [role="slider"]:focus-visible {
+    outline: none !important;
+  }
+
+  .recharts-brush-traveller:focus rect,
+  .recharts-brush-traveller:focus-visible rect,
+  [role="slider"]:focus rect,
+  [role="slider"]:focus-visible rect {
+    stroke: transparent !important;
+  }
+
+  .recharts-label:-moz-focusring,
+  .recharts-brush-traveller:-moz-focusring,
+  [role="slider"]:-moz-focusring {
+    outline: none !important;
+  }
+
+  .recharts-brush-slide {
+    fill: var(--bg-surface) !important;
+    fill-opacity: 0.5 !important;
+  }
+
+  .recharts-brush-traveller rect {
+    fill: var(--text-muted) !important;
+    stroke: none !important;
+  }
 }

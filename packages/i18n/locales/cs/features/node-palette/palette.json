@@ -20,6 +20,8 @@
   "node.optics.layer-stack": "Z\u00e1sobn\u00edk vrstev",
   "node.optics.tmm-solver": "TMM Solver",
   "node.optics.spectrum-plot": "Spektr\u00e1ln\u00ed graf",
+  "node.__comment__": "Koment\u00e1\u0159ov\u00fd box",
+  "node.__comment__.desc": "Vizu\u00e1ln\u00ed anota\u010dn\u00ed box pro organizaci a popisov\u00e1n\u00ed oblast\u00ed grafu. Bez vlivu na simulaci.",
   "node.quantum.fmo-preset": "FMO Komplex",
   "node.quantum.coherent-transport": "Koherentn\u00ed transport",
   "node.quantum.efficiency": "\u00da\u010dinnost transportu",
