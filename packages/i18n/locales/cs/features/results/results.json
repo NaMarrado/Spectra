@@ -1,7 +1,15 @@
 {
   "results.tab.spectrum": "Spektrum",
-  "results.tab.data_table": "Datová tabulka",
-  "results.tab.efficiency": "Účinnost",
-  "results.tab.run_log": "Log běhu",
-  "results.empty": "Spusťte simulaci pro zobrazení výsledků"
+  "results.tab.data_table": "Datov\u00e1 tabulka",
+  "results.tab.efficiency": "\u00da\u010dinnost",
+  "results.tab.run_log": "Log b\u011bhu",
+  "results.empty": "Spus\u0165te simulaci pro zobrazen\u00ed v\u00fdsledk\u016f",
+  "results.collapse": "P\u0159epnout panel",
+  "results.chart.x_label": "\u03BB (nm)",
+  "results.chart.y_label": "Hodnota (%)",
+  "results.chart.absorption": "Absorpce",
+  "results.chart.reflection": "Odrazivost",
+  "results.table.wavelength": "\u03BB (nm)",
+  "results.table.absorption": "A (%)",
+  "results.table.reflection": "R (%)"
 }

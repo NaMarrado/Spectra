@@ -2,5 +2,6 @@
   "status.python_not_connected": "Python: Nepřipojen",
   "status.python_ready": "Python: Připraven",
   "status.nodes": "Uzly",
-  "status.zoom": "Přiblížení"
+  "status.zoom": "Přiblížení",
+  "status.running": "Běží..."
 }

@@ -1,10 +1,12 @@
 import { useThemeToggle } from '../../../hooks/use-theme'
 import { useGraphStore } from '../../../stores/graph-store'
+import { useUIStore } from '../../../stores/ui-store'
 import { useT } from '@spectra/i18n'
 
 export function ToolbarContainer() {
   const { theme, toggle } = useThemeToggle()
   const { t } = useT()
+  const zoom = useUIStore((s) => s.zoom)
   const canUndo = useGraphStore((s) => s.canUndo)
   const canRedo = useGraphStore((s) => s.canRedo)
   const undo = useGraphStore((s) => s.undo)
@@ -49,7 +51,7 @@ export function ToolbarContainer() {
       </button>
 
       <div className="flex items-center gap-1 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
-        <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>100%</span>
+        <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{Math.round(zoom * 100)}%</span>
       </div>
     </div>
   )

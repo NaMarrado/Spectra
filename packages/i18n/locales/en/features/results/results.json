@@ -3,5 +3,13 @@
   "results.tab.data_table": "Data Table",
   "results.tab.efficiency": "Efficiency",
   "results.tab.run_log": "Run Log",
-  "results.empty": "Run a simulation to see results"
+  "results.empty": "Run a simulation to see results",
+  "results.collapse": "Toggle panel",
+  "results.chart.x_label": "\u03BB (nm)",
+  "results.chart.y_label": "Value (%)",
+  "results.chart.absorption": "Absorption",
+  "results.chart.reflection": "Reflection",
+  "results.table.wavelength": "\u03BB (nm)",
+  "results.table.absorption": "A (%)",
+  "results.table.reflection": "R (%)"
 }
