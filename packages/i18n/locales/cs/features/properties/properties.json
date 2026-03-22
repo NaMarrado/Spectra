@@ -1,4 +1,5 @@
 {
   "properties.title": "Vlastnosti",
-  "properties.empty": "Vyberte uzel pro zobrazení vlastností"
+  "properties.empty": "Vyberte uzel pro zobrazení vlastností",
+  "properties.parameters": "Parametry"
 }

@@ -30,7 +30,10 @@ export function useCanvasDrop() {
         id: `node-${nodeIdCounter}`,
         type: 'spectraNode',
         position,
-        data: { typeId },
+        data: {
+          typeId,
+          paramValues: Object.fromEntries(typeDef.params.map((p) => [p.name, p.default])),
+        },
         selected: false,
       })
     },

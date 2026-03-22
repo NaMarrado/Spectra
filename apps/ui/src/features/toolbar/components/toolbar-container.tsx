@@ -1,9 +1,14 @@
 import { useThemeToggle } from '../../../hooks/use-theme'
+import { useGraphStore } from '../../../stores/graph-store'
 import { useT } from '@spectra/i18n'
 
 export function ToolbarContainer() {
   const { theme, toggle } = useThemeToggle()
   const { t } = useT()
+  const canUndo = useGraphStore((s) => s.canUndo)
+  const canRedo = useGraphStore((s) => s.canRedo)
+  const undo = useGraphStore((s) => s.undo)
+  const redo = useGraphStore((s) => s.redo)
 
   return (
     <div
@@ -24,8 +29,8 @@ export function ToolbarContainer() {
       </button>
 
       <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
-        <ToolbarBtn title={t('common.undo')}>{t('common.undo')}</ToolbarBtn>
-        <ToolbarBtn title={t('common.redo')}>{t('common.redo')}</ToolbarBtn>
+        <ToolbarBtn title={t('common.undo')} disabled={!canUndo} onClick={undo}>{t('common.undo')}</ToolbarBtn>
+        <ToolbarBtn title={t('common.redo')} disabled={!canRedo} onClick={redo}>{t('common.redo')}</ToolbarBtn>
       </div>
 
       <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
@@ -50,12 +55,14 @@ export function ToolbarContainer() {
   )
 }
 
-function ToolbarBtn({ title, children }: { title: string; children: React.ReactNode }) {
+function ToolbarBtn({ title, children, disabled, onClick }: { title: string; children: React.ReactNode; disabled?: boolean; onClick?: () => void }) {
   return (
     <button
       className="h-7 px-2 rounded text-xs"
-      style={{ color: 'var(--text-secondary)' }}
+      style={{ color: disabled ? 'var(--text-muted)' : 'var(--text-secondary)', opacity: disabled ? 0.4 : 1 }}
       title={title}
+      disabled={disabled}
+      onClick={onClick}
     >
       {children}
     </button>
