@@ -51,7 +51,10 @@ function startAPIServer(window, port = 3777) {
 
       if (req.method === 'POST' && url === '/api/graph') {
         const data = JSON.parse(body)
-        mainWindow.webContents.send('graph:load-data', data)
+        const json = JSON.stringify(data)
+        await mainWindow.webContents.executeJavaScript(
+          `window.__spectraLoadGraph && window.__spectraLoadGraph(${json})`
+        ).catch(() => {})
         return respond(res, 200, { loaded: true, nodes: data.nodes?.length ?? 0 })
       }
 
