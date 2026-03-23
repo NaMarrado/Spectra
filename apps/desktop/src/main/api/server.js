@@ -37,6 +37,25 @@ function startAPIServer(window, port = 3777) {
         return respond(res, 200, { results: lastResults })
       }
 
+      if (req.method === 'GET' && url === '/api/views') {
+        const views = ['summary', 'data']
+        if (lastResults) {
+          if (lastResults.spectrum) views.push('spectrum')
+          if (lastResults.image) views.push('layers')
+          if (lastResults.electrical) views.push('electrical')
+          if (lastResults.profitability) views.push('profitability')
+        }
+        return respond(res, 200, { views })
+      }
+
+      if (req.method === 'GET' && url?.startsWith('/api/results/')) {
+        const type = url.split('/api/results/')[1]
+        if (!lastResults) return respond(res, 404, { error: 'No results available' })
+        const data = lastResults[type]
+        if (!data) return respond(res, 404, { error: `No "${type}" in results` })
+        return respond(res, 200, { [type]: data })
+      }
+
       if (req.method === 'POST' && url === '/api/workspace/create') {
         const data = JSON.parse(body)
         mainWindow.webContents.send('workspace:create', data.name || 'Untitled')

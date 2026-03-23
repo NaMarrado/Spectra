@@ -34,6 +34,7 @@ function registerSimulationChannels(mainWindow) {
 
     const steps = data.steps || []
     const nodeOutputs = {}
+    const nodeTimings = []
 
     for (const step of steps) {
       const inputs = {}
@@ -42,15 +43,20 @@ function registerSimulationChannels(mainWindow) {
       }
 
       const id = crypto.randomUUID()
+      const stepStart = Date.now()
       const result = await sendAndWait({
         id,
         type: 'execute_node',
         payload: { handler: step.handler, params: step.params || {}, inputs },
       })
+      const stepDuration = Date.now() - stepStart
 
       if (result.type === 'error') {
-        return { error: result.payload?.message, step: step.nodeId }
+        nodeTimings.push({ nodeId: step.nodeId, handler: step.handler, duration_ms: stepDuration, status: 'failed' })
+        return { error: result.payload?.message, step: step.nodeId, nodeTimings }
       }
+
+      nodeTimings.push({ nodeId: step.nodeId, handler: step.handler, duration_ms: stepDuration, status: 'completed' })
 
       if (result.type === 'result' && result.payload?.outputs) {
         nodeOutputs[step.nodeId] = result.payload.outputs
@@ -59,11 +65,11 @@ function registerSimulationChannels(mainWindow) {
 
     const outputStep = steps.find(s => s.handler === 'output_collector')
     if (!outputStep) {
-      return { error: 'No Output node in graph' }
+      return { error: 'No Output node in graph', nodeTimings }
     }
     const results = nodeOutputs[outputStep.nodeId] || {}
 
-    return { results, nodeOutputs }
+    return { results, nodeOutputs, nodeTimings }
   })
 
   ipcMain.handle('simulation:ping', async () => {

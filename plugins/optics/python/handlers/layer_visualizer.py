@@ -12,27 +12,56 @@ MATERIAL_COLORS = {
     'Bi2Te3': '#556B7A', 'Al2O3': '#f0e8d8', 'ITO': '#b8d8b8',
 }
 
+THEMES = {
+    'dark': {'bg': '#141418', 'border': '#444450', 'air_bg': '#2a4a5a', 'air_text': '#a0d0e8', 'label': '#888'},
+    'light': {'bg': '#f0f0f4', 'border': '#c0c0cc', 'air_bg': '#d0e8f0', 'air_text': '#3a6a7a', 'label': '#666'},
+}
+
+MATERIAL_NAMES_CS = {
+    'Silicon': 'Křemík', 'Silicon Dioxide': 'Oxid křemičitý', 'Titanium Dioxide': 'Oxid titaničitý',
+    'Gold': 'Zlato', 'Silver': 'Stříbro', 'Aluminium Oxide': 'Oxid hlinitý',
+    'Lead Sulfide': 'Sulfid olovnatý', 'Cadmium Selenide': 'Selenid kademnatý',
+    'Indium Tin Oxide': 'ITO', 'Bismuth Telluride': 'Telurid bismutitý', 'Air': 'Vzduch',
+}
+
+DSSC_NAMES_CS = {
+    'Glass + ITO': 'Sklo + ITO', 'TiO2 nanoparticles': 'TiO2 nanočástice',
+    'Carbon electrode': 'Uhlíková elektroda', 'Glass': 'Sklo',
+    'soaked in TiO2': 'napuštěno v TiO2', 'liquid': 'kapalina',
+    'graphite pencil': 'grafitová tužka', 'bottom substrate': 'spodní substrát',
+}
+
 
 def handle_layer_visualizer(params, inputs, request_id):
     stack_data = inputs.get('stack', {})
     dssc_data = inputs.get('dssc', {})
+    theme_id = params.get('theme', 'dark')
+    locale = params.get('locale', 'en')
+    theme = THEMES.get(theme_id, THEMES['dark'])
 
     if stack_data and stack_data.get('layers'):
-        return generate_stack_image(stack_data)
+        return generate_stack_image(stack_data, theme, locale)
     elif dssc_data:
-        return generate_dssc_image(dssc_data)
+        return generate_dssc_image(dssc_data, theme, locale)
     else:
         return {'image': {'base64': '', 'error': 'No data. Connect a Layer Stack or DSSC Solver.'}}
 
 
-def generate_stack_image(stack_data):
+def translate_name(name, locale):
+    if locale == 'cs':
+        return MATERIAL_NAMES_CS.get(name, name)
+    return name
+
+
+def generate_stack_image(stack_data, theme, locale='en'):
     layers = stack_data.get('layers', [])
-    bg, border = '#141418', '#444450'
+    bg, border = theme['bg'], theme['border']
 
     layer_info = []
     for layer in layers:
         mat = layer.get('material', {})
-        layer_info.append({'id': mat.get('id', '?'), 'name': mat.get('name', '?'), 'thickness_nm': layer.get('thickness_nm', 100)})
+        name = translate_name(mat.get('name', '?'), locale)
+        layer_info.append({'id': mat.get('id', '?'), 'name': name, 'thickness_nm': layer.get('thickness_nm', 100)})
 
     n = len(layer_info)
     layer_h = 1.2
@@ -43,7 +72,8 @@ def generate_stack_image(stack_data):
     ax.set_facecolor(bg)
 
     y = 0.2
-    draw_air(ax, y, air_h, border)
+    air_label = 'Vzduch' if locale == 'cs' else 'Air'
+    draw_air(ax, y, air_h, theme, air_label)
     y += air_h
 
     for layer in layer_info:
@@ -56,7 +86,7 @@ def generate_stack_image(stack_data):
         ax.text(6.4, y + layer_h / 2, fmt_thick(layer['thickness_nm']), ha='right', va='center', fontsize=11, color=tc, fontfamily='monospace')
         y += layer_h
 
-    draw_air(ax, y, air_h, border)
+    draw_air(ax, y, air_h, theme, air_label)
     y += air_h
 
     ax.set_xlim(0, 7)
@@ -67,8 +97,8 @@ def generate_stack_image(stack_data):
     return {'image': render(fig, bg)}
 
 
-def generate_dssc_image(dssc_data):
-    bg, border = '#141418', '#444450'
+def generate_dssc_image(dssc_data, theme, locale='en'):
+    bg, border = theme['bg'], theme['border']
     dye_name = dssc_data.get('dye_name', 'Natural Dye')
     tio2_um = dssc_data.get('tio2_thickness_um', 10)
     electrolyte = dssc_data.get('electrolyte', 'iodide')
@@ -76,13 +106,25 @@ def generate_dssc_image(dssc_data):
     side = np.sqrt(area)
     eff = dssc_data.get('efficiency_pct', 0)
 
+    def dl(en_name, en_detail):
+        if locale == 'cs':
+            return DSSC_NAMES_CS.get(en_name, en_name), DSSC_NAMES_CS.get(en_detail, en_detail)
+        return en_name, en_detail
+
+    n1, d1 = dl('Glass + ITO', f'{side:.0f}\u00d7{side:.0f} cm')
+    n2, d2 = dl('TiO2 nanoparticles', f'{tio2_um} \u03BCm')
+    n3, d3 = dye_name, (DSSC_NAMES_CS.get('soaked in TiO2', 'soaked in TiO2') if locale == 'cs' else 'soaked in TiO2')
+    n4, d4 = dl(f'Electrolyte ({electrolyte})', 'liquid')
+    n5, d5 = dl('Carbon electrode', 'graphite pencil')
+    n6, d6 = dl('Glass', 'bottom substrate')
+
     layers = [
-        ('Glass + ITO', f'{side:.0f}\u00d7{side:.0f} cm', '#8ab89a', 0.7),
-        ('TiO2 nanoparticles', f'{tio2_um} \u03BCm', '#e0e0ee', 1.0),
-        (dye_name, 'soaked in TiO2', '#4B0082', 0.8),
-        (f'Electrolyte ({electrolyte})', 'liquid', '#7a5230', 0.7),
-        ('Carbon electrode', 'graphite pencil', '#2a2a2a', 0.6),
-        ('Glass', 'bottom substrate', '#8ab89a', 0.7),
+        (n1, d1 if d1 != n1 else f'{side:.0f}\u00d7{side:.0f} cm', '#8ab89a', 0.7),
+        (n2, d2 if d2 != n2 else f'{tio2_um} \u03BCm', '#e0e0ee', 1.0),
+        (n3, d3, '#4B0082', 0.8),
+        (n4, d4, '#7a5230', 0.7),
+        (n5, d5, '#2a2a2a', 0.6),
+        (n6, d6, '#8ab89a', 0.7),
     ]
 
     total_h = sum(h for _, _, _, h in layers)
@@ -101,7 +143,7 @@ def generate_dssc_image(dssc_data):
         y += h
 
     ax.text(3.5, y + 0.4, f'DSSC Cell  |  {side:.0f}\u00d7{side:.0f} cm  |  ~2mm  |  {eff}%', ha='center', va='center',
-            fontsize=11, color='#888', fontfamily='monospace')
+            fontsize=11, color=theme['label'], fontfamily='monospace')
 
     ax.set_xlim(0, 7)
     ax.set_ylim(0, y + 0.8)
@@ -111,10 +153,10 @@ def generate_dssc_image(dssc_data):
     return {'image': render(fig, bg)}
 
 
-def draw_air(ax, y, h, border):
-    rect = patches.FancyBboxPatch((0.3, y), 6.4, h, boxstyle="round,pad=0.05", facecolor='#2a4a5a', edgecolor=border, linewidth=0.5)
+def draw_air(ax, y, h, theme, label='Air'):
+    rect = patches.FancyBboxPatch((0.3, y), 6.4, h, boxstyle="round,pad=0.05", facecolor=theme['air_bg'], edgecolor=theme['border'], linewidth=0.5)
     ax.add_patch(rect)
-    ax.text(3.5, y + h / 2, 'Air', ha='center', va='center', fontsize=11, color='#a0d0e8', fontweight='bold')
+    ax.text(3.5, y + h / 2, label, ha='center', va='center', fontsize=11, color=theme['air_text'], fontweight='bold')
 
 
 def text_color(hex_c):

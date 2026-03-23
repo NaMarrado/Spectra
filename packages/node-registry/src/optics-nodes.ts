@@ -133,7 +133,12 @@ const layerVisualizer: NodeTypeDefinition = {
   outputs: [
     { name: 'image', type: 'image', label: 'Image', required: false },
   ],
-  params: [],
+  params: [
+    { name: 'theme', label: 'Theme', type: 'select', default: 'dark', options: [
+      { label: 'Dark', value: 'dark' },
+      { label: 'Light', value: 'light' },
+    ]},
+  ],
   python_handler: 'layer_visualizer',
 }
 

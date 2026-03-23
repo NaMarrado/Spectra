@@ -3,11 +3,14 @@ import { useGraphStore } from '../../../stores/graph-store'
 import { useUIStore } from '../../../stores/ui-store'
 import { useProjectStore } from '../../../stores/project-store'
 import { useSimulationStore } from '../../../stores/simulation-store'
+import { useViewerStore } from '../../../stores/viewer-store'
 import { useT, type Locale } from '@spectra/i18n'
 import { buildExecutionPlan } from '@spectra/graph-engine'
 import { getNodeType } from '@spectra/node-registry'
 import { addRun } from '@spectra/run-recorder'
 import { logger } from '@spectra/telemetry'
+import { ViewSwitcher } from '../../view-switcher/components/view-switcher'
+import { useAvailableViews } from '../../view-switcher/hooks/use-available-views'
 
 export function ToolbarContainer() {
   const { theme, toggle } = useThemeToggle()
@@ -21,6 +24,10 @@ export function ToolbarContainer() {
   const fileName = useProjectStore((s) => s.fileName)
   const isDirty = useProjectStore((s) => s.isDirty)
   const simStatus = useSimulationStore((s) => s.status)
+  const activeView = useViewerStore((s) => s.activeView)
+  const isCanvasMode = activeView === 'canvas'
+
+  useAvailableViews()
   const startRun = useSimulationStore((s) => s.startRun)
   const completeRun = useSimulationStore((s) => s.completeRun)
   const failRun = useSimulationStore((s) => s.failRun)
@@ -34,8 +41,15 @@ export function ToolbarContainer() {
     const { nodes, edges } = useGraphStore.getState()
     if (nodes.length === 0) return
 
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark'
     const plan = buildExecutionPlan(
-      nodes.map((n) => ({ id: n.id, data: n.data as { typeId: string; paramValues?: Record<string, unknown> } })),
+      nodes.map((n) => {
+        const data = n.data as { typeId: string; paramValues?: Record<string, unknown> }
+        if (data.typeId === 'optics.layer-visualizer') {
+          return { id: n.id, data: { ...data, paramValues: { ...data.paramValues, theme: currentTheme, locale } } }
+        }
+        return { id: n.id, data }
+      }),
       edges.map((e) => ({ source: e.source, sourceHandle: e.sourceHandle ?? null, target: e.target, targetHandle: e.targetHandle ?? null })),
       getNodeType
     )
@@ -64,10 +78,12 @@ export function ToolbarContainer() {
 
       const allResults: Record<string, unknown> = data.results ?? {}
       const nodeOutputs = data.nodeOutputs ?? {}
+      const timings = data.nodeTimings as { nodeId: string; handler: string; duration_ms: number; status: 'completed' | 'failed' }[] ?? []
       const duration = Date.now() - startTime
 
       completeRun(allResults, duration)
       setPerNodeOutputs(nodeOutputs)
+      for (const t of timings) { addNodeTiming(t) }
       logger.info('simulation', 'Run completed', { duration, nodeCount: nodes.length })
 
       const metrics: Record<string, number | string> = {}
@@ -153,7 +169,7 @@ export function ToolbarContainer() {
       </div>
 
       <button
-        className="flex items-center gap-1.5 px-3 h-7 rounded text-xs font-semibold"
+        className="flex items-center justify-center w-[72px] h-7 rounded text-xs font-semibold"
         style={{
           background: simStatus === 'running' ? 'var(--error)' : 'var(--text-primary)',
           color: simStatus === 'running' ? '#fff' : 'var(--bg-abyss)',
@@ -166,16 +182,17 @@ export function ToolbarContainer() {
         {simStatus === 'running' ? t('common.stop') : t('common.run')}
       </button>
 
-      <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
-        <ToolbarBtn title={t('common.undo')} disabled={!canUndo} onClick={undo}>{t('common.undo')}</ToolbarBtn>
-        <ToolbarBtn title={t('common.redo')} disabled={!canRedo} onClick={redo}>{t('common.redo')}</ToolbarBtn>
-      </div>
-
-      <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
-        <ToolbarBtn title={t('common.save')} onClick={save}>{t('common.save')}</ToolbarBtn>
-      </div>
+      <ViewSwitcher />
 
       <div className="flex-1" />
+
+      {isCanvasMode && (
+        <div className="flex items-center gap-0.5 mr-2 pr-2" style={{ borderRight: '1px solid var(--border-subtle)' }}>
+          <ToolbarBtn title={t('common.undo')} disabled={!canUndo} onClick={undo}>{t('common.undo')}</ToolbarBtn>
+          <ToolbarBtn title={t('common.redo')} disabled={!canRedo} onClick={redo}>{t('common.redo')}</ToolbarBtn>
+          <ToolbarBtn title={t('common.save')} onClick={save}>{t('common.save')}</ToolbarBtn>
+        </div>
+      )}
 
       <button
         onClick={() => setLocale(locale === 'en' ? 'cs' : 'en')}
