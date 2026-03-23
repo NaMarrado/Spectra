@@ -14,8 +14,8 @@ import { LayerViewTab } from '../tabs/layer-view-tab'
 
 const TABS = [
   { id: 'summary', key: 'results.tab.summary', universal: true },
-  { id: 'spectrum', key: 'results.tab.spectrum', domain: 'optics' },
-  { id: 'layers', key: 'results.tab.layers', domain: 'optics' },
+  { id: 'spectrum', key: 'results.tab.spectrum', detect: 'spectrum' },
+  { id: 'layers', key: 'results.tab.layers', detect: 'image' },
   { id: 'data_table', key: 'results.tab.data_table', universal: true },
   { id: 'run_log', key: 'results.tab.run_log', universal: true },
   { id: 'history', key: 'results.tab.history', universal: true },
@@ -37,9 +37,12 @@ export function ResultsPanel() {
     }
   }, [setResultsWidth])
 
-  const visibleTabs = TABS.filter((tab) =>
-    tab.universal || !tab.domain || tab.domain === domain || domain === 'mixed'
-  )
+  const results = useSimulationStore((s) => s.results)
+  const visibleTabs = TABS.filter((tab) => {
+    if (tab.universal) return true
+    if (tab.detect && results && (results as Record<string, unknown>)[tab.detect]) return true
+    return false
+  })
 
   return (
     <div className="h-full flex flex-col select-none" style={{ background: 'var(--bg-deep)' }} onContextMenu={(e) => e.preventDefault()}>

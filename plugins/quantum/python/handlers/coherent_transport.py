@@ -15,12 +15,17 @@ def handle_coherent_transport(params, inputs, request_id):
     decoherence_rate = float(params.get('decoherence_rate', 50))
     time_steps = int(params.get('time_steps', 200))
 
+    if len(energies) != sites:
+        raise ValueError(f'Energies array has {len(energies)} elements, expected {sites}')
+    if len(couplings) != sites or any(len(row) != sites for row in couplings):
+        raise ValueError(f'Couplings matrix must be {sites}x{sites}')
+
     H = np.zeros((sites, sites))
     for i in range(sites):
         H[i, i] = energies[i]
     for i in range(sites):
         for j in range(sites):
-            if i != j and i < len(couplings) and j < len(couplings[i]):
+            if i != j:
                 H[i, j] = couplings[i][j]
 
     H_norm = H - np.mean(np.diag(H)) * np.eye(sites)
@@ -53,17 +58,18 @@ def handle_coherent_transport(params, inputs, request_id):
 
     sink_population = float(result.expect[sink][-1])
     source_remaining = float(result.expect[source][-1])
-    efficiency = sink_population / max(1.0 - source_remaining, 0.001) if source_remaining < 0.99 else sink_population
+    transferred = 1.0 - source_remaining
+    efficiency = sink_population / transferred if transferred > 1e-10 else 0.0
 
     return {
         'transport_efficiency': {
-            'value': round(min(efficiency, 1.0) * 100, 2),
+            'value': round(efficiency * 100, 2),
             'sink_population': round(sink_population * 100, 2),
             'source_remaining': round(source_remaining * 100, 2),
         },
         'energy_output': {
             'populations': populations,
             'sites': sites,
-            'efficiency_pct': round(min(efficiency, 1.0) * 100, 2),
+            'efficiency_pct': round(efficiency * 100, 2),
         },
     }

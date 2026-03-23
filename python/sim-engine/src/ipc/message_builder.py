@@ -1,11 +1,16 @@
 import json
 import sys
+import os
+
+# Open direct file descriptor to stdout fd (1) — bypasses sys.stdout redirect
+# This ensures NDJSON always goes to real stdout even if sys.stdout is redirected
+_ipc_out = os.fdopen(os.dup(1), 'w')
 
 
 def send(msg: dict):
     line = json.dumps(msg, default=str)
-    sys.stdout.write(line + "\n")
-    sys.stdout.flush()
+    _ipc_out.write(line + "\n")
+    _ipc_out.flush()
 
 
 def send_pong(request_id: str):

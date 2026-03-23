@@ -27,6 +27,45 @@ function registerSimulationChannels(mainWindow) {
     }
   })
 
+  ipcMain.handle('simulation:run-graph', async (_event, data) => {
+    if (!isRunning()) {
+      return { error: 'Python not connected' }
+    }
+
+    const steps = data.steps || []
+    const nodeOutputs = {}
+
+    for (const step of steps) {
+      const inputs = {}
+      for (const mapping of (step.inputMappings || [])) {
+        inputs[mapping.portName] = nodeOutputs[mapping.sourceNodeId]?.[mapping.sourcePortName]
+      }
+
+      const id = crypto.randomUUID()
+      const result = await sendAndWait({
+        id,
+        type: 'execute_node',
+        payload: { handler: step.handler, params: step.params || {}, inputs },
+      })
+
+      if (result.type === 'error') {
+        return { error: result.payload?.message, step: step.nodeId }
+      }
+
+      if (result.type === 'result' && result.payload?.outputs) {
+        nodeOutputs[step.nodeId] = result.payload.outputs
+      }
+    }
+
+    const outputStep = steps.find(s => s.handler === 'output_collector')
+    if (!outputStep) {
+      return { error: 'No Output node in graph' }
+    }
+    const results = nodeOutputs[outputStep.nodeId] || {}
+
+    return { results, nodeOutputs }
+  })
+
   ipcMain.handle('simulation:ping', async () => {
     if (!isRunning()) return false
     const id = `ping-${Date.now()}`

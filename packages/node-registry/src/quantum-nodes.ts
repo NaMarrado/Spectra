@@ -24,8 +24,8 @@ const coherentTransport: NodeTypeDefinition = {
     { name: 'energy_input', type: 'spectrum', label: 'Energy Input', required: false },
   ],
   outputs: [
-    { name: 'transport_efficiency', type: 'any', label: 'Efficiency', required: false },
-    { name: 'energy_output', type: 'any', label: 'Dynamics', required: false },
+    { name: 'transport_efficiency', type: 'electrical', label: 'Efficiency', required: false },
+    { name: 'energy_output', type: 'quantum-state', label: 'Dynamics', required: false },
   ],
   params: [
     { name: 'temperature', label: 'Temperature (K)', type: 'number', default: 300, min: 1, max: 1000, step: 10 },
@@ -41,7 +41,7 @@ const quantumEfficiency: NodeTypeDefinition = {
   category: 'output',
   icon: '\u03B7',
   inputs: [
-    { name: 'energy_output', type: 'any', label: 'Dynamics', required: true },
+    { name: 'energy_output', type: 'quantum-state', label: 'Dynamics', required: true },
   ],
   outputs: [],
   params: [],

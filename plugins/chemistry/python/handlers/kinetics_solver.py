@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.integrate import solve_ivp
+from scipy.constants import R as GAS_CONSTANT
 
 
 def handle_kinetics_solver(params, inputs, request_id):
@@ -13,8 +14,7 @@ def handle_kinetics_solver(params, inputs, request_id):
     temperature = float(params.get('temperature', 298.15))
 
     Ea = reaction.get('activation_energy', 50.0)
-    R = 8.314
-    temp_factor = np.exp(-Ea * 1000 / (R * temperature))
+    temp_factor = np.exp(-Ea * 1000 / (GAS_CONSTANT * temperature))
     kf_eff = kf * temp_factor
     kr_eff = kr * temp_factor
 
@@ -40,8 +40,4 @@ def handle_kinetics_solver(params, inputs, request_id):
 
     return {
         'concentration_data': concentration_data,
-        'spectrum': [
-            {'wavelength': d['time'] * 100, 'absorption': d.get(name_1, 0) * 100, 'reflection': d.get('Product', 0) * 100}
-            for d in concentration_data[::max(1, len(concentration_data) // 50)]
-        ],
     }

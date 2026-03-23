@@ -1,19 +1,8 @@
 import numpy as np
-
-# Constants
-q = 1.602e-19       # electron charge (C)
-h = 6.626e-34       # Planck constant (J*s)
-c = 2.998e8          # speed of light (m/s)
-k = 1.381e-23        # Boltzmann constant (J/K)
-T = 300              # temperature (K)
-
-# AM1.5G approximate spectral irradiance (W/m2/nm) at key wavelengths
-AM15G_DATA = [
-    (300, 0.05), (350, 0.5), (400, 1.2), (450, 1.7), (500, 1.6),
-    (550, 1.5), (600, 1.5), (650, 1.4), (700, 1.3), (750, 1.15),
-    (800, 1.1), (850, 0.95), (900, 0.9), (950, 0.6), (1000, 0.7),
-    (1050, 0.6), (1100, 0.5), (1150, 0.2), (1200, 0.4),
-]
+from solcore.solar_cell import SolarCell
+from solcore.solar_cell_solver import solar_cell_solver
+from solcore.structure import Junction
+from solcore.light_source import LightSource
 
 
 def handle_electrical_output(params, inputs, request_id):
@@ -21,60 +10,72 @@ def handle_electrical_output(params, inputs, request_id):
     spectrum_data = absorption_data.get('spectrum', [])
 
     if not spectrum_data:
-        return {'electrical': {'error': 'No absorption data'}}
+        raise ValueError('No absorption spectrum data provided')
 
     bandgap_eV = float(params.get('bandgap_eV', 1.12))
+
     temperature = float(params.get('temperature', 300))
 
-    wavelengths = np.array([d['wavelength'] for d in spectrum_data])
+    wavelengths_nm = np.array([d['wavelength'] for d in spectrum_data])
     absorptance = np.array([d['absorption'] / 100.0 for d in spectrum_data])
+    wavelengths_m = wavelengths_nm * 1e-9
 
-    am15g_wl = np.array([d[0] for d in AM15G_DATA])
-    am15g_irr = np.array([d[1] for d in AM15G_DATA])
-    irradiance = np.interp(wavelengths, am15g_wl, am15g_irr)
+    light = LightSource(source_type='standard', version='AM1.5g',
+                        x=wavelengths_m, output_units='photon_flux_per_m')
 
-    wl_m = wavelengths * 1e-9
-    photon_energy = h * c / wl_m
+    junction = Junction(kind='DB', Eg=bandgap_eV, A=1, R=0, n=1)
+    cell = SolarCell([junction])
 
-    bandgap_J = bandgap_eV * q
-    below_bandgap = photon_energy < bandgap_J
-    absorptance_effective = absorptance.copy()
-    absorptance_effective[below_bandgap] = 0
+    from solcore.interpolate import interp1d
+    junction.eqe = interp1d(wavelengths_m, absorptance, bounds_error=False, fill_value=0)
 
-    photon_flux = irradiance * 1e9 / photon_energy
-    absorbed_flux = photon_flux * absorptance_effective
+    voltages = np.linspace(0, bandgap_eV * 0.95, 300)
 
-    dl = np.gradient(wavelengths) * 1e-9
-    Jsc = q * np.sum(absorbed_flux * dl)
+    solar_cell_solver(cell, 'iv',
+        user_options={
+            'light_source': light,
+            'wavelength': wavelengths_m,
+            'T_ambient': temperature,
+            'T': temperature,
+            'db_mode': 'boltzmann',
+            'voltages': voltages,
+            'internal_voltages': voltages,
+            'light_iv': light,
+        })
 
-    J0 = 1e-12 * q
-    if Jsc > 0:
-        Voc = (k * temperature / q) * np.log(Jsc / J0 + 1)
+    iv_curve = cell[0].iv(voltages)
+    current = -iv_curve
+    power = voltages * current
+
+    Jsc = float(current[0])
+    max_power_idx = int(np.argmax(power))
+    Pmax = float(power[max_power_idx])
+    Vmpp = float(voltages[max_power_idx])
+
+    positive_current = current > 0
+    if np.any(positive_current) and not np.all(positive_current):
+        sign_changes = np.where(np.diff(np.sign(iv_curve)))[0]
+        if len(sign_changes) > 0:
+            idx = sign_changes[0]
+            Voc = float(np.interp(0, [float(iv_curve[idx+1]), float(iv_curve[idx])],
+                                     [float(voltages[idx+1]), float(voltages[idx])]))
+        else:
+            Voc = float(voltages[np.argmin(np.abs(iv_curve))])
     else:
-        Voc = 0
+        Voc = float(voltages[np.argmin(np.abs(iv_curve))])
 
-    voc_norm = q * Voc / (k * temperature)
-    if voc_norm > 1:
-        FF = (voc_norm - np.log(voc_norm + 0.72)) / (voc_norm + 1)
-    else:
-        FF = 0.25
-
-    Pmax = Jsc * Voc * FF
-    Pin = 1000
-    efficiency = (Pmax / Pin) * 100 if Pin > 0 else 0
-
-    power_per_m2 = Pmax
-    power_2m2_panel = Pmax * 2
+    FF = Pmax / (Jsc * Voc) if Jsc > 0 and Voc > 0 else 0
+    efficiency = Pmax / 1000.0 * 100
 
     return {
         'electrical': {
-            'Jsc_A_m2': round(float(Jsc), 4),
-            'Jsc_mA_cm2': round(float(Jsc) / 10, 2),
-            'Voc_V': round(float(Voc), 4),
-            'FF': round(float(FF), 4),
-            'efficiency_pct': round(float(efficiency), 2),
-            'power_W_m2': round(float(power_per_m2), 2),
-            'power_2m2_panel_W': round(float(power_2m2_panel), 1),
+            'Jsc_A_m2': round(Jsc, 4),
+            'Jsc_mA_cm2': round(Jsc / 10, 2),
+            'Voc_V': round(Voc, 4),
+            'FF': round(FF, 4),
+            'efficiency_pct': round(efficiency, 2),
+            'power_W_m2': round(Pmax, 2),
+            'power_2m2_panel_W': round(Pmax * 2, 1),
             'bandgap_eV': bandgap_eV,
             'temperature_K': temperature,
         }

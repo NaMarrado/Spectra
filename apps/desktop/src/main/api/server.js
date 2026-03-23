@@ -98,7 +98,12 @@ function startAPIServer(window, port = 3777) {
           }
         }
 
-        const allResults = Object.values(nodeOutputs).reduce((acc, o) => ({ ...acc, ...o }), {})
+        // Collect ONLY from Output node — no fallback
+        const outputStep = steps.find(s => s.handler === 'output_collector')
+        if (!outputStep) {
+          return respond(res, 400, { error: 'No Output node in graph. Add an Output node and connect results to it.' })
+        }
+        const allResults = nodeOutputs[outputStep.nodeId] || {}
         lastResults = allResults
 
         mainWindow.webContents.send('simulation:complete', allResults)

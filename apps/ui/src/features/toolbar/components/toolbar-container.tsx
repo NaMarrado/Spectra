@@ -50,41 +50,22 @@ export function ToolbarContainer() {
     startRun()
     setDomain(domain)
     const startTime = Date.now()
-    const nodeOutputs: Record<string, Record<string, unknown>> = {}
 
     try {
-      for (const step of plan.steps) {
-        const inputs: Record<string, unknown> = {}
-        for (const mapping of step.inputMappings) {
-          inputs[mapping.portName] = nodeOutputs[mapping.sourceNodeId]?.[mapping.sourcePortName]
-        }
-
-        if (!window.spectra?.simulation) {
-          throw new Error('Python not connected')
-        }
-
-        const stepStart = Date.now()
-        const result = await window.spectra.simulation.runNode({
-          handler: step.handler,
-          params: step.params,
-          inputs,
-        }) as { type: string; payload?: { outputs?: Record<string, unknown>; message?: string } }
-        const stepDuration = Date.now() - stepStart
-
-        if (result.type === 'error') {
-          addNodeTiming({ nodeId: step.nodeId, handler: step.handler, duration_ms: stepDuration, status: 'failed' })
-          throw new Error(result.payload?.message ?? 'Unknown error')
-        }
-
-        addNodeTiming({ nodeId: step.nodeId, handler: step.handler, duration_ms: stepDuration, status: 'completed' })
-
-        if (result.type === 'result' && result.payload?.outputs) {
-          nodeOutputs[step.nodeId] = result.payload.outputs
-        }
+      if (!window.spectra?.simulation) {
+        throw new Error('Python not connected')
       }
 
-      const allResults = Object.values(nodeOutputs).reduce((acc, o) => ({ ...acc, ...o }), {})
+      const data = await window.spectra.simulation.runGraph({ steps: plan.steps })
+
+      if (data.error) {
+        throw new Error(data.error)
+      }
+
+      const allResults: Record<string, unknown> = data.results ?? {}
+      const nodeOutputs = data.nodeOutputs ?? {}
       const duration = Date.now() - startTime
+
       completeRun(allResults, duration)
       setPerNodeOutputs(nodeOutputs)
       logger.info('simulation', 'Run completed', { duration, nodeCount: nodes.length })

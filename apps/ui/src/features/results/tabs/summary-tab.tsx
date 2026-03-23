@@ -10,8 +10,8 @@ export function SummaryTab() {
   const nodeTimings = useSimulationStore((s) => s.nodeTimings)
 
   const electrical = results?.electrical as { efficiency_pct: number; power_W_m2: number; Jsc_mA_cm2: number; Voc_V: number; FF: number; power_2m2_panel_W: number } | undefined
-  const cost = results?.cost as { total_power_W: number; daily_kWh: number; monthly_kWh: number; yearly_kWh: number; daily_savings: number; monthly_savings: number; yearly_savings: number; currency: string; roi_years: number; region: string; estimated_panel_cost: number } | undefined
-  const profit = results?.profitability as { total_upfront: number; yearly_net_profit: number; lifetime_profit: number; roi_years: number; lifespan_years: number; profitable: boolean; currency: string; yearly_savings: number; yearly_maintenance: number } | undefined
+  const cost = results?.cost as { yearly_revenue: number; monthly_revenue: number; daily_revenue: number; currency: string; unit_label: string } | undefined
+  const profit = results?.profitability as { total_upfront: number; yearly_revenue: number; yearly_costs: number; yearly_net_profit: number; lifetime_profit: number; roi_years: number; lifespan_years: number; profitable: boolean; currency: string } | undefined
 
   if (!results) {
     return <Empty text={t('results.empty')} />
@@ -69,14 +69,10 @@ export function SummaryTab() {
 
       {cost && (
         <>
-          <SectionTitle text={`${t('results.summary.cost')} (${cost.region})`} />
+          <SectionTitle text={t('results.summary.revenue')} />
           <div className="grid grid-cols-2 gap-2 mb-3">
-            <MetricCard label={t('results.summary.yearly_savings')} value={`${cost.yearly_savings} ${cost.currency}`} highlight />
-            <MetricCard label={t('results.summary.monthly_savings')} value={`${cost.monthly_savings} ${cost.currency}`} />
-            <MetricCard label={t('results.summary.yearly_kwh')} value={`${cost.yearly_kWh} kWh`} />
-            <MetricCard label={t('results.summary.daily_kwh')} value={`${cost.daily_kWh} kWh`} />
-            <MetricCard label={t('results.summary.panel_cost')} value={`${cost.estimated_panel_cost} ${cost.currency}`} />
-            <MetricCard label={t('results.summary.roi')} value={`${cost.roi_years} ${t('results.summary.years')}`} />
+            <MetricCard label={t('results.summary.yearly_revenue')} value={`${cost.yearly_revenue} ${cost.currency}`} highlight />
+            <MetricCard label={t('results.summary.monthly_revenue')} value={`${cost.monthly_revenue} ${cost.currency}`} />
           </div>
         </>
       )}

@@ -74,7 +74,7 @@ const thermodynamicsNode: NodeTypeDefinition = {
     { name: 'reaction', type: 'reaction', label: 'Reaction', required: true },
   ],
   outputs: [
-    { name: 'thermodynamics', type: 'any', label: 'Results', required: false },
+    { name: 'thermodynamics', type: 'cost', label: 'Results', required: false },
   ],
   params: [
     { name: 'temperature', label: 'Temperature (K)', type: 'number', default: 298.15, min: 100, max: 1000, step: 5 },

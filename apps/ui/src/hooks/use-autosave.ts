@@ -50,7 +50,10 @@ export function useAutosave() {
           activeId: data.activeId ?? data.workspaces[0].id,
         })
       }
-    } catch {}
+    } catch (e) {
+      console.warn('Autosave restore failed:', e)
+      localStorage.removeItem(WORKSPACES_KEY)
+    }
   }, [])
 
   // Save on change

@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.constants import R as GAS_CONSTANT
 
 
 def handle_thermodynamics(params, inputs, request_id):
@@ -11,8 +12,7 @@ def handle_thermodynamics(params, inputs, request_id):
     delta_S = float(params.get('entropy_change', -0.1))
     delta_G = delta_H - temperature * delta_S
 
-    R = 8.314
-    K_eq = np.exp(-delta_G * 1000 / (R * temperature)) if abs(delta_G) < 500 else (1e10 if delta_G < 0 else 1e-10)
+    K_eq = np.exp(-delta_G * 1000 / (GAS_CONSTANT * temperature))
 
     return {
         'thermodynamics': {
@@ -23,8 +23,4 @@ def handle_thermodynamics(params, inputs, request_id):
             'temperature_K': temperature,
             'spontaneous': delta_G < 0,
         },
-        'spectrum': [
-            {'wavelength': T, 'absorption': round(float(np.exp(-(delta_H * 1000 - T * delta_S * 1000) / (R * T))), 4) * 100, 'reflection': 0}
-            for T in range(200, 800, 20)
-        ],
     }

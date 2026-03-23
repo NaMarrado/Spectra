@@ -30,6 +30,7 @@ contextBridge.exposeInMainWorld('spectra', {
   },
   simulation: {
     runNode: (payload) => ipcRenderer.invoke('simulation:run-node', payload),
+    runGraph: (data) => ipcRenderer.invoke('simulation:run-graph', data),
     ping: () => ipcRenderer.invoke('simulation:ping'),
     status: () => ipcRenderer.invoke('simulation:status'),
     onProgress: (cb) => {

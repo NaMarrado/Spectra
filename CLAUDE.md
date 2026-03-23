@@ -1,3 +1,28 @@
+# CRITICAL RULES — READ FIRST
+
+1. **ALWAYS use installed Python libraries for calculations. NEVER write manual approximations.** We have Solcore, tmm, QuTiP, scipy — USE THEM. This is a simulation engine, accuracy is everything.
+2. **NEVER ask about commits.** User will tell you when to commit.
+3. **NEVER postpone anything.** No "we'll do this later", no "ok for now". Always build for endgame. Do it right the first time.
+4. **NEVER ask "is this good enough".** Make it correct.
+5. **Each node does ONE thing.** Maximum granularity. No god-nodes that do multiple things.
+6. **All data types must be strict.** No `type: 'any'` unless the node is genuinely universal (Output, Scale). Node inputs must specify the exact data type they accept — if a math node takes numbers, the port type is `number`, not `any`. This ensures only compatible nodes can connect.
+7. **NO FALLBACKS. EVER.** This is a simulation engine. If a library call fails, the node FAILS. No approximate backup calculations. Either it works correctly or it errors. Fallbacks hide bugs and produce wrong results.
+8. **NO LAZY IMPLEMENTATIONS.** Do it right the first time. No "good enough for now". Endgame always.
+9. **Libraries are SOURCE OF TRUTH.** Our code adapts to the library API, not the other way around. Never override library results with custom calculations. The library authors know physics better than us.
+10. **ZERO custom ANYTHING when a library exists.** No hand-typed data, no custom calculations, no custom constants, no custom formulas. If a library does it — USE IT. This applies to everything: data, math, physics, chemistry. Even if our version "looks correct" — not acceptable.
+
+---
+
+# Justified Custom Code (NOT from libraries — documented reasons)
+
+These are the ONLY places where we use custom code instead of a library. Each has a documented reason why no library exists for this.
+
+docs/CUSTOM_CODE_REGISTRY.md
+
+If you find custom code NOT in this list — it's a bug. Fix it by using a library.
+
+---
+
 # Spectra — Project Context
 
 ## What is this?

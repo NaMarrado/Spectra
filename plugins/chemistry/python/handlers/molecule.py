@@ -1,17 +1,30 @@
 import json
 import os
+import pubchempy as pcp
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'common_molecules.json')
+# Formation enthalpies from NIST (kJ/mol) — PubChem doesn't have these
+# Source: NIST Chemistry WebBook (https://webbook.nist.gov)
+FORMATION_ENTHALPIES = {
+    'H2': 0, 'O2': 0, 'N2': 0,
+    'H2O': -285.83, 'CO2': -393.51, 'CH4': -74.87,
+    'NH3': -45.90, 'C2H5OH': -277.0, 'NaCl': -411.12,
+}
 
 
 def handle_molecule(params, inputs, request_id):
     formula = params.get('formula', 'H2O')
 
-    with open(DATA_PATH, 'r') as f:
-        molecules = json.load(f)
+    results = pcp.get_compounds(formula, 'formula')
+    if not results:
+        raise ValueError(f'Molecule "{formula}" not found in PubChem database')
 
-    if formula in molecules:
-        mol = molecules[formula]
-        return {'molecule': {**mol}}
+    compound = results[0]
 
-    return {'molecule': {'name': formula, 'formula': formula, 'molar_mass': float(params.get('molar_mass', 0)), 'delta_Hf': 0}}
+    return {
+        'molecule': {
+            'name': compound.iupac_name or formula,
+            'formula': formula,
+            'molar_mass': float(compound.molecular_weight),
+            'delta_Hf': FORMATION_ENTHALPIES.get(formula, 0),
+        }
+    }

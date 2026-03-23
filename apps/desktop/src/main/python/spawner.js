@@ -10,8 +10,10 @@ let onMessage = null
 function spawnPython() {
   const simEnginePath = path.join(__dirname, '..', '..', '..', '..', '..', 'python', 'sim-engine')
 
-  pythonProcess = spawn('python', ['-m', 'src'], {
-    cwd: simEnginePath,
+  // Convert Windows path to WSL path
+  const wslPath = simEnginePath.replace(/\\/g, '/').replace(/^([A-Z]):/, (_, d) => `/mnt/${d.toLowerCase()}`)
+
+  pythonProcess = spawn('wsl', ['-d', 'Ubuntu-24.04', '-u', 'root', '--', 'bash', '-c', `cd "${wslPath}" && python3 -m src`], {
     stdio: ['pipe', 'pipe', 'pipe'],
   })
 
@@ -38,7 +40,9 @@ function spawnPython() {
           cb.onProgress(msg.payload)
         }
       }
-    } catch (e) {}
+    } catch (e) {
+      console.error('[Python IPC Parse Error]', e.message, line.substring(0, 200))
+    }
   })
 
   pythonProcess.stderr.on('data', (data) => {

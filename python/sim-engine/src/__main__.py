@@ -1,7 +1,15 @@
 import sys
 import os
+import io
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# Capture real stdout for NDJSON IPC
+_real_stdout = sys.stdout
+
+# Redirect all library prints (Solcore, tmm warnings) to stderr
+# so they don't mix with our NDJSON protocol on stdout
+sys.stdout = sys.stderr
 
 from src.ipc.message_parser import parse_message
 from src.ipc.message_builder import send

@@ -13,6 +13,7 @@ const CATEGORIES: { key: NodeCategory; translationKey: string; descKey: string }
   { key: 'solvers', translationKey: 'palette.category.solvers', descKey: 'palette.category.solvers.desc' },
   { key: 'analysis', translationKey: 'palette.category.analysis', descKey: 'palette.category.analysis.desc' },
   { key: 'output', translationKey: 'palette.category.output', descKey: 'palette.category.output.desc' },
+  { key: 'utility', translationKey: 'palette.category.utility', descKey: 'palette.category.utility.desc' },
 ]
 
 export function PaletteContainer() {

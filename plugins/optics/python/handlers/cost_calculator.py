@@ -34,11 +34,6 @@ def handle_cost_calculator(params, inputs, request_id):
     monthly_savings = monthly_kwh * price_per_kwh
     yearly_savings = yearly_kwh * price_per_kwh
 
-    # ROI estimate (typical panel cost ~15000 CZK / ~500 EUR per m2)
-    panel_cost_per_m2 = {'CZK': 15000, 'EUR': 500, 'USD': 550, 'GBP': 450, 'AUD': 700}.get(currency, 500)
-    total_cost = panel_cost_per_m2 * area
-    roi_years = total_cost / yearly_savings if yearly_savings > 0 else float('inf')
-
     return {
         'cost': {
             'total_power_W': round(total_power_w, 1),
@@ -53,7 +48,5 @@ def handle_cost_calculator(params, inputs, request_id):
             'area_m2': area,
             'hours_per_day': hours_per_day,
             'region': preset['name'],
-            'estimated_panel_cost': round(total_cost, 0),
-            'roi_years': round(roi_years, 1),
         }
     }
