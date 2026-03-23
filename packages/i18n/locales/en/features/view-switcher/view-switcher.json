@@ -1,0 +1,9 @@
+{
+  "view_switcher.canvas": "Canvas",
+  "view_switcher.spectrum": "Spectrum",
+  "view_switcher.layers": "Layers",
+  "view_switcher.summary": "Summary",
+  "view_switcher.electrical": "IV Curve",
+  "view_switcher.profitability": "Profitability",
+  "view_switcher.data": "Data"
+}

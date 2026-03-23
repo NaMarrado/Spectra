@@ -9,9 +9,9 @@ export function SummaryDetail() {
 
   return (
     <div className="p-3 space-y-3">
-      <SectionLabel text={t('viewer.detail.run_info')} />
+      <SectionLabel text={t('viewer_detail.run_info')} />
       <DetailRow label={t('results.summary.duration')} value={duration ? `${(duration / 1000).toFixed(2)}s` : '-'} />
-      <DetailRow label={t('viewer.detail.domain')} value={domain ?? '-'} />
+      <DetailRow label={t('viewer_detail.domain')} value={domain ?? '-'} />
       <DetailRow label={t('results.summary.nodes_executed')} value={String(nodeTimings.length)} />
     </div>
   )

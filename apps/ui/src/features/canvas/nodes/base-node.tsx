@@ -35,7 +35,7 @@ export function BaseNode({ id, data, selected }: NodeProps) {
     return Array.from({ length: count }, (_, i) => ({
       name: `in_${i + 1}`,
       type: basePort.type,
-      label: `Input ${i + 1}`,
+      label: `${t('common.input')} ${i + 1}`,
       required: false,
     }))
   }, [hasDynamicInputs, typeDef.inputs, edges, id])

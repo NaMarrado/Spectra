@@ -29,7 +29,7 @@ export function RunListItem({ run, active, onClick }: RunListItemProps) {
         />
       </div>
       <div className="flex items-center gap-2 mt-0.5">
-        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{run.nodeCount} {t('viewer.run_list.nodes')}</span>
+        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{run.nodeCount} {t('run_list.nodes')}</span>
         <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{durationSec}s</span>
       </div>
     </button>

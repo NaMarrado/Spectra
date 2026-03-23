@@ -14,6 +14,7 @@ import { useAutosave } from '../hooks/use-autosave'
 import { TabBar } from '../features/workspace/components/tab-bar'
 import { useUIStore } from '../stores/ui-store'
 import { useViewerStore } from '../stores/viewer-store'
+import { useT } from '@spectra/i18n'
 
 export function AppLayout() {
   useKeyboardShortcuts()
@@ -31,6 +32,7 @@ export function AppLayout() {
   const setResultsWidth = useUIStore((s) => s.setResultsWidth)
   const activeView = useViewerStore((s) => s.activeView)
   const isCanvasMode = activeView === 'canvas'
+  const { t } = useT()
 
   const dragging = useRef(false)
 
@@ -66,7 +68,7 @@ export function AppLayout() {
           onClick={togglePalette}
           className="flex-shrink-0 w-6 flex items-center justify-center text-[10px]"
           style={{ background: 'var(--bg-deep)', color: 'var(--text-muted)', borderRight: '1px solid var(--border-default)' }}
-          title="Show palette"
+          title={t('common.show_palette')}
         >
           {'\u25B6'}
         </button>
@@ -82,7 +84,7 @@ export function AppLayout() {
         onClick={toggleViewerLeft}
         className="flex-shrink-0 w-6 flex items-center justify-center text-[10px]"
         style={{ background: 'var(--bg-deep)', color: 'var(--text-muted)', borderRight: '1px solid var(--border-default)' }}
-        title="Show runs"
+        title={t('common.show_runs')}
       >
         {'\u25B6'}
       </button>
@@ -100,7 +102,7 @@ export function AppLayout() {
           onClick={toggleResults}
           className="flex-shrink-0 w-6 flex items-center justify-center text-[10px]"
           style={{ background: 'var(--bg-deep)', color: 'var(--text-muted)', borderLeft: '1px solid var(--border-default)' }}
-          title="Show results"
+          title={t('common.show_results')}
         >
           {'\u25C0'}
         </button>
@@ -123,7 +125,7 @@ export function AppLayout() {
         onClick={toggleViewerRight}
         className="flex-shrink-0 w-6 flex items-center justify-center text-[10px]"
         style={{ background: 'var(--bg-deep)', color: 'var(--text-muted)', borderLeft: '1px solid var(--border-default)' }}
-        title="Show details"
+        title={t('common.show_details')}
       >
         {'\u25C0'}
       </button>

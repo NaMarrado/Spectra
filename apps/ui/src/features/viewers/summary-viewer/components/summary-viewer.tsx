@@ -31,10 +31,10 @@ export function SummaryViewer() {
             <MetricCard label={t('results.summary.vs_silicon')} value={metrics.vs_silicon ? `${metrics.vs_silicon}x` : '-'} />
           </MetricSection>
           <MetricSection title={t('results.summary.band_breakdown')}>
-            <MetricCard label="UV (300-400nm)" value={metrics.uv_absorption ? `${metrics.uv_absorption}%` : '-'} />
-            <MetricCard label="Visible (400-700nm)" value={metrics.vis_absorption ? `${metrics.vis_absorption}%` : '-'} />
-            <MetricCard label="NIR (700-1400nm)" value={metrics.nir_absorption ? `${metrics.nir_absorption}%` : '-'} />
-            <MetricCard label="IR (1400nm+)" value={metrics.ir_absorption ? `${metrics.ir_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_uv')} value={metrics.uv_absorption ? `${metrics.uv_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_visible')} value={metrics.vis_absorption ? `${metrics.vis_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_nir')} value={metrics.nir_absorption ? `${metrics.nir_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_ir')} value={metrics.ir_absorption ? `${metrics.ir_absorption}%` : '-'} />
           </MetricSection>
         </>
       )}
@@ -75,8 +75,8 @@ export function SummaryViewer() {
 
       {(domain === 'chemistry' || domain === 'mixed') && (
         <MetricSection title={t('results.summary.chemistry')}>
-          <MetricCard label="\u0394G (kJ/mol)" value={metrics.delta_G ? String(metrics.delta_G) : '-'} />
-          <MetricCard label="K\u2091\u2091" value={metrics.K_eq ? String(metrics.K_eq) : '-'} />
+          <MetricCard label={t('results.summary.delta_g')} value={metrics.delta_G ? String(metrics.delta_G) : '-'} />
+          <MetricCard label={t('results.summary.k_eq')} value={metrics.K_eq ? String(metrics.K_eq) : '-'} />
         </MetricSection>
       )}
     </div>

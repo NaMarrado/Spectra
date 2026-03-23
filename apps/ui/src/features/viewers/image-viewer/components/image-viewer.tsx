@@ -32,7 +32,7 @@ export function ImageViewer() {
         >
           <img
             src={imageData.src}
-            alt="Simulation result"
+            alt={t('common.simulation_result')}
             style={{ maxWidth: '90%', maxHeight: '90%' }}
             className="rounded"
           />

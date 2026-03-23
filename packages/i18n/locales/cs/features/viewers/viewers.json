@@ -1,0 +1,9 @@
+{
+  "viewers.chart.voltage": "Napětí (V)",
+  "viewers.chart.current": "Proud",
+  "viewers.chart.power": "Výkon",
+  "viewers.chart.current_unit": "J (mA/cm²)",
+  "viewers.chart.power_unit": "P (mW/cm²)",
+  "viewers.chart.cumulative": "Kumulativní",
+  "viewers.chart.year": "Rok"
+}

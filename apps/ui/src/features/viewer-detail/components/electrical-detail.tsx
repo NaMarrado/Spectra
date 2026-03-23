@@ -14,17 +14,17 @@ export function ElectricalDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
-        <SectionLabel text={t('viewer.detail.axis_range')} />
+        <SectionLabel text={t('viewer_detail.axis_range')} />
         <div className="grid grid-cols-2 gap-1.5">
-          <RangeInput label="V min" value={chartRange.xMin} placeholder="0" onChange={(v) => setChartRange({ xMin: v })} />
-          <RangeInput label="V max" value={chartRange.xMax} placeholder={String(data.Voc_V)} onChange={(v) => setChartRange({ xMax: v })} />
+          <RangeInput label={t('viewer_detail.v_min')} value={chartRange.xMin} placeholder="0" onChange={(v) => setChartRange({ xMin: v })} />
+          <RangeInput label={t('viewer_detail.v_max')} value={chartRange.xMax} placeholder={String(data.Voc_V)} onChange={(v) => setChartRange({ xMax: v })} />
         </div>
-        <RangeInput label={t('viewer.detail.step_unit_v')} value={chartRange.step} placeholder="auto" onChange={(v) => setChartRange({ step: v })} />
+        <RangeInput label={t('viewer_detail.step_unit_v')} value={chartRange.step} placeholder="auto" onChange={(v) => setChartRange({ step: v })} />
         <button className="w-full h-6 rounded text-[10px] font-medium" style={{ background: 'var(--bg-hover)', color: 'var(--text-muted)' }} onClick={resetChartRange}>
-          {t('viewer.detail.reset')}
+          {t('viewer_detail.reset')}
         </button>
 
-        <SectionLabel text={t('viewer.detail.iv_parameters')} />
+        <SectionLabel text={t('viewer_detail.iv_parameters')} />
         <DetailRow label={t('results.summary.efficiency')} value={`${data.efficiency_pct}%`} highlight />
         <DetailRow label={t('results.summary.power')} value={`${data.power_W_m2} W/m\u00B2`} highlight />
         <DetailRow label={t('results.summary.jsc')} value={`${data.Jsc_mA_cm2} mA/cm\u00B2`} />

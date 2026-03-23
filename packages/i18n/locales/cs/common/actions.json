@@ -8,5 +8,16 @@
   "common.cancel": "Zrušit",
   "common.ok": "OK",
   "common.search": "Hledat",
-  "common.export": "Exportovat"
+  "common.export": "Exportovat",
+  "common.switch_language": "Přepnout jazyk",
+  "common.cancelled": "Zrušeno uživatelem",
+  "common.show_palette": "Zobrazit paletu",
+  "common.show_runs": "Zobrazit běhy",
+  "common.show_results": "Zobrazit výsledky",
+  "common.show_details": "Zobrazit detaily",
+  "common.comment": "Komentář",
+  "common.simulation_result": "Výsledek simulace",
+  "common.layer_stack": "Struktura vrstev",
+  "common.error": "Chyba",
+  "common.input": "Vstup"
 }

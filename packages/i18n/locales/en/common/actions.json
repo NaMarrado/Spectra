@@ -8,5 +8,16 @@
   "common.cancel": "Cancel",
   "common.ok": "OK",
   "common.search": "Search",
-  "common.export": "Export"
+  "common.export": "Export",
+  "common.switch_language": "Switch language",
+  "common.cancelled": "Cancelled by user",
+  "common.show_palette": "Show palette",
+  "common.show_runs": "Show runs",
+  "common.show_results": "Show results",
+  "common.show_details": "Show details",
+  "common.comment": "Comment",
+  "common.simulation_result": "Simulation result",
+  "common.layer_stack": "Layer stack",
+  "common.error": "Error",
+  "common.input": "Input"
 }

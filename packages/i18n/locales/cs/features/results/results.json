@@ -55,5 +55,11 @@
   "results.table.absorption": "A (%)",
   "results.table.reflection": "R (%)",
   "results.run_log.empty": "Žádné běhy. Klikněte na Run pro spuštění simulace.",
-  "results.export_csv": "Exportovat CSV"
+  "results.summary.band_uv": "UV (300-400nm)",
+  "results.summary.band_visible": "Viditelné (400-700nm)",
+  "results.summary.band_nir": "NIR (700-1400nm)",
+  "results.summary.band_ir": "IR (1400nm+)",
+  "results.summary.delta_g": "\u0394G (kJ/mol)",
+  "results.summary.k_eq": "K\u2091\u2091",
+  "results.summary.input": "Vstup"
 }

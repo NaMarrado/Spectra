@@ -35,10 +35,10 @@ export function SummaryTab() {
           </div>
           <SectionTitle text={t('results.summary.band_breakdown')} />
           <div className="grid grid-cols-2 gap-2 mb-3">
-            <MetricCard label="UV (300-400nm)" value={metrics.uv_absorption ? `${metrics.uv_absorption}%` : '-'} />
-            <MetricCard label="Visible (400-700nm)" value={metrics.vis_absorption ? `${metrics.vis_absorption}%` : '-'} />
-            <MetricCard label="NIR (700-1400nm)" value={metrics.nir_absorption ? `${metrics.nir_absorption}%` : '-'} />
-            <MetricCard label="IR (1400nm+)" value={metrics.ir_absorption ? `${metrics.ir_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_uv')} value={metrics.uv_absorption ? `${metrics.uv_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_visible')} value={metrics.vis_absorption ? `${metrics.vis_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_nir')} value={metrics.nir_absorption ? `${metrics.nir_absorption}%` : '-'} />
+            <MetricCard label={t('results.summary.band_ir')} value={metrics.ir_absorption ? `${metrics.ir_absorption}%` : '-'} />
           </div>
         </>
       )}
@@ -97,8 +97,8 @@ export function SummaryTab() {
         <>
           <SectionTitle text={t('results.summary.chemistry')} />
           <div className="grid grid-cols-2 gap-2 mb-3">
-            <MetricCard label="\u0394G (kJ/mol)" value={metrics.delta_G ? String(metrics.delta_G) : '-'} />
-            <MetricCard label="K\u2091\u2091" value={metrics.K_eq ? String(metrics.K_eq) : '-'} />
+            <MetricCard label={t('results.summary.delta_g')} value={metrics.delta_G ? String(metrics.delta_G) : '-'} />
+            <MetricCard label={t('results.summary.k_eq')} value={metrics.K_eq ? String(metrics.K_eq) : '-'} />
           </div>
         </>
       )}

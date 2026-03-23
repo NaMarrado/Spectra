@@ -21,14 +21,14 @@ export function ImageDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
-        <SectionLabel text={t('viewer.detail.image_info')} />
-        <DetailRow label={t('viewer.detail.format')} value={imageData.mime} />
-        <DetailRow label={t('viewer.detail.size')} value={`${sizeKB} KB`} />
+        <SectionLabel text={t('viewer_detail.image_info')} />
+        <DetailRow label={t('viewer_detail.format')} value={imageData.mime} />
+        <DetailRow label={t('viewer_detail.size')} value={`${sizeKB} KB`} />
       </div>
 
       <div className="flex-shrink-0 p-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
         <button className="w-full text-left h-7 px-2 rounded text-[11px]" style={{ background: 'var(--bg-base)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }} onClick={handleDownload}>
-          {t('viewer.detail.download_png')}
+          {t('viewer_detail.download_png')}
         </button>
       </div>
     </div>

@@ -24,7 +24,7 @@ export function ImageToolbar({ onZoomIn, onZoomOut, onReset, onDownload }: Image
         style={{ background: 'var(--bg-hover)', color: 'var(--text-secondary)' }}
         onClick={onDownload}
       >
-        {t('viewer.detail.export')}
+        {t('viewer_detail.export')}
       </button>
     </div>
   )

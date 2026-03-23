@@ -52,14 +52,14 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
           type="number"
           domain={['dataMin', 'dataMax']}
           tickFormatter={(v: number) => v.toFixed(2)}
-          label={{ value: t('viewer.chart.voltage'), position: 'insideBottom', offset: -10, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
+          label={{ value: t('viewers.chart.voltage'), position: 'insideBottom', offset: -10, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
         />
         <YAxis
           yAxisId="current"
           stroke="var(--text-muted)"
           fontSize={11}
           fontFamily="JetBrains Mono"
-          label={{ value: t('viewer.chart.current_unit'), angle: -90, position: 'insideLeft', offset: 5, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
+          label={{ value: t('viewers.chart.current_unit'), angle: -90, position: 'insideLeft', offset: 5, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
         />
         <YAxis
           yAxisId="power"
@@ -67,7 +67,7 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
           stroke="var(--text-muted)"
           fontSize={11}
           fontFamily="JetBrains Mono"
-          label={{ value: t('viewer.chart.power_unit'), angle: 90, position: 'insideRight', offset: 5, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
+          label={{ value: t('viewers.chart.power_unit'), angle: 90, position: 'insideRight', offset: 5, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
         />
         <Tooltip
           contentStyle={{
@@ -78,14 +78,14 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
             fontFamily: 'JetBrains Mono',
           }}
           formatter={(value: number, name: string) => {
-            if (name === t('viewer.chart.current')) return [`${value.toFixed(3)} mA/cm\u00B2`, name]
+            if (name === t('viewers.chart.current')) return [`${value.toFixed(3)} mA/cm\u00B2`, name]
             return [`${value.toFixed(3)} mW/cm\u00B2`, name]
           }}
           labelFormatter={(v: number) => `${v.toFixed(4)} V`}
         />
         <ReferenceLine yAxisId="current" y={0} stroke="var(--border-default)" />
-        <Line yAxisId="current" type="monotone" dataKey="current" stroke="var(--node-solver)" strokeWidth={2} dot={false} name={t('viewer.chart.current')} activeDot={{ r: 3, strokeWidth: 0 }} />
-        <Line yAxisId="power" type="monotone" dataKey="power" stroke="var(--node-source)" strokeWidth={2} dot={false} name={t('viewer.chart.power')} activeDot={{ r: 3, strokeWidth: 0 }} />
+        <Line yAxisId="current" type="monotone" dataKey="current" stroke="var(--node-solver)" strokeWidth={2} dot={false} name={t('viewers.chart.current')} activeDot={{ r: 3, strokeWidth: 0 }} />
+        <Line yAxisId="power" type="monotone" dataKey="power" stroke="var(--node-source)" strokeWidth={2} dot={false} name={t('viewers.chart.power')} activeDot={{ r: 3, strokeWidth: 0 }} />
       </LineChart>
     </ResponsiveContainer>
   )

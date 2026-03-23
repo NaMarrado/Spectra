@@ -29,13 +29,13 @@ export function RunListPanel({ onCollapse }: RunListPanelProps) {
           <button onClick={onCollapse} className="text-[9px] px-1" style={{ color: 'var(--text-muted)' }}>{'\u25C0'}</button>
         )}
         <h3 className="text-[10.5px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
-          {t('viewer.run_list.title')}
+          {t('run_list.title')}
         </h3>
       </div>
       <div className="flex-1 overflow-y-auto p-1.5 space-y-1">
         {runs.length === 0 ? (
           <div className="flex items-center justify-center h-full">
-            <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{t('viewer.run_list.empty')}</p>
+            <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{t('run_list.empty')}</p>
           </div>
         ) : (
           runs.map((run) => (

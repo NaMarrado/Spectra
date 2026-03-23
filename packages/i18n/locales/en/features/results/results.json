@@ -54,5 +54,12 @@
   "results.export.json": "Download JSON",
   "results.export.json_desc": "Full results as JSON file",
   "results.export.clipboard": "Copy to Clipboard",
-  "results.export.clipboard_desc": "Copy JSON results to clipboard"
+  "results.export.clipboard_desc": "Copy JSON results to clipboard",
+  "results.summary.band_uv": "UV (300-400nm)",
+  "results.summary.band_visible": "Visible (400-700nm)",
+  "results.summary.band_nir": "NIR (700-1400nm)",
+  "results.summary.band_ir": "IR (1400nm+)",
+  "results.summary.delta_g": "\u0394G (kJ/mol)",
+  "results.summary.k_eq": "K\u2091\u2091",
+  "results.summary.input": "Input"
 }

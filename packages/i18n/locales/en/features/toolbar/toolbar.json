@@ -2,7 +2,5 @@
   "toolbar.brand": "Spectra",
   "toolbar.theme_switch_dark": "Switch to light theme",
   "toolbar.theme_switch_light": "Switch to dark theme",
-  "toolbar.zoom": "Zoom",
-  "workspace.rename": "Rename",
-  "workspace.close": "Close"
+  "toolbar.zoom": "Zoom"
 }

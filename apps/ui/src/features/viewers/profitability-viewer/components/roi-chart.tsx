@@ -22,14 +22,14 @@ export function ROIChart({ data, currency }: ROIChartProps) {
           stroke="var(--text-muted)"
           fontSize={11}
           fontFamily="JetBrains Mono"
-          label={{ value: t('viewer.chart.year'), position: 'insideBottom', offset: -10, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
+          label={{ value: t('viewers.chart.year'), position: 'insideBottom', offset: -10, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
         />
         <YAxis
           stroke="var(--text-muted)"
           fontSize={11}
           fontFamily="JetBrains Mono"
           tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`}
-          label={{ value: `${t('viewer.chart.cumulative')} (${currency})`, angle: -90, position: 'insideLeft', offset: 5, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
+          label={{ value: `${t('viewers.chart.cumulative')} (${currency})`, angle: -90, position: 'insideLeft', offset: 5, fill: 'var(--text-muted)', fontSize: 12, className: 'no-focus-label' }}
         />
         <Tooltip
           contentStyle={{
@@ -39,8 +39,8 @@ export function ROIChart({ data, currency }: ROIChartProps) {
             fontSize: 12,
             fontFamily: 'JetBrains Mono',
           }}
-          formatter={(value: number) => [`${value.toLocaleString()} ${currency}`, t('viewer.chart.cumulative')]}
-          labelFormatter={(v: number) => `${t('viewer.chart.year')} ${v}`}
+          formatter={(value: number) => [`${value.toLocaleString()} ${currency}`, t('viewers.chart.cumulative')]}
+          labelFormatter={(v: number) => `${t('viewers.chart.year')} ${v}`}
         />
         <ReferenceLine y={0} stroke="var(--text-muted)" strokeDasharray="3 3" />
         <defs>

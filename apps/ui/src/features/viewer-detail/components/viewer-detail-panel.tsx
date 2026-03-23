@@ -29,7 +29,7 @@ export function ViewerDetailPanel({ onCollapse }: ViewerDetailPanelProps) {
     <div className="h-full flex flex-col select-none" style={{ background: 'var(--bg-deep)' }}>
       <div className="flex items-center justify-between px-3 pt-2 pb-1" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
         <h3 className="text-[10.5px] font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
-          {t('viewer.detail.settings')}
+          {t('viewer_detail.settings')}
         </h3>
         {onCollapse && (
           <button onClick={onCollapse} className="text-[9px] px-1" style={{ color: 'var(--text-muted)' }}>{'\u25B6'}</button>

@@ -13,7 +13,7 @@ export function ViewSwitcher() {
   return (
     <div className="flex items-center gap-0.5 ml-2 pl-2" style={{ borderLeft: '1px solid var(--border-subtle)' }}>
       <ViewBtn
-        label={t('viewer.canvas')}
+        label={t('view_switcher.canvas')}
         active={activeView === 'canvas'}
         onClick={() => setActiveView('canvas')}
       />

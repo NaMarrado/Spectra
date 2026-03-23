@@ -35,9 +35,9 @@ export function DataDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
-        <SectionLabel text={t('viewer.detail.table_info')} />
-        <DetailRow label={t('viewer.detail.rows')} value={String(spectrum?.length ?? 0)} />
-        <DetailRow label={t('viewer.detail.columns')} value="3" />
+        <SectionLabel text={t('viewer_detail.table_info')} />
+        <DetailRow label={t('viewer_detail.rows')} value={String(spectrum?.length ?? 0)} />
+        <DetailRow label={t('viewer_detail.columns')} value="3" />
       </div>
 
       <div className="flex-shrink-0 p-3 space-y-1.5" style={{ borderTop: '1px solid var(--border-subtle)' }}>

@@ -175,7 +175,7 @@ export function ToolbarContainer() {
           color: simStatus === 'running' ? '#fff' : 'var(--bg-abyss)',
         }}
         onClick={simStatus === 'running' ? () => {
-          failRun('Cancelled by user')
+          failRun(t('common.cancelled'))
           window.location.reload()
         } : handleRun}
       >
@@ -198,7 +198,7 @@ export function ToolbarContainer() {
         onClick={() => setLocale(locale === 'en' ? 'cs' : 'en')}
         className="h-7 px-2 rounded text-[11px] font-semibold uppercase"
         style={{ background: 'var(--bg-hover)', color: 'var(--text-secondary)' }}
-        title="Switch language"
+        title={t('common.switch_language')}
       >
         {locale}
       </button>

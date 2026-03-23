@@ -20,7 +20,7 @@ export function LayerViewTab() {
     <div className="flex-1 overflow-auto p-2 flex items-center justify-center">
       <img
         src={`data:${image.mime ?? 'image/png'};base64,${image.base64}`}
-        alt="Layer stack"
+        alt={t('common.layer_stack')}
         className="max-w-full max-h-full rounded"
       />
     </div>

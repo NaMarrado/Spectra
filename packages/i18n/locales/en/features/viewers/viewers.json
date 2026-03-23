@@ -1,0 +1,9 @@
+{
+  "viewers.chart.voltage": "Voltage (V)",
+  "viewers.chart.current": "Current",
+  "viewers.chart.power": "Power",
+  "viewers.chart.current_unit": "J (mA/cm²)",
+  "viewers.chart.power_unit": "P (mW/cm²)",
+  "viewers.chart.cumulative": "Cumulative",
+  "viewers.chart.year": "Year"
+}

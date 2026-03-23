@@ -1,7 +1,9 @@
 import { useWorkspaceStore } from '../../../stores/workspace-store'
+import { useT } from '@spectra/i18n'
 import { WorkspaceTab } from './workspace-tab'
 
 export function TabBar() {
+  const { t } = useT()
   const workspaces = useWorkspaceStore((s) => s.workspaces)
   const activeId = useWorkspaceStore((s) => s.activeId)
   const setActive = useWorkspaceStore((s) => s.setActive)
@@ -31,7 +33,7 @@ export function TabBar() {
         onClick={() => addWorkspace()}
         className="flex items-center justify-center w-8 h-full text-[14px]"
         style={{ color: 'var(--text-muted)' }}
-        title="New workspace"
+        title={t('workspace.new')}
       >
         +
       </button>
