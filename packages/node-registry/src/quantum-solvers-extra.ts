@@ -15,6 +15,7 @@ const ssesolveDef: NodeTypeDefinition = {
     { name: 'num_trajectories', label: 'Trajectories', type: 'number', default: 100, min: 1, max: 10000, step: 10 },
   ],
   python_handler: 'ssesolve',
+  tags: ['quantum'],
 }
 
 const fmmesolveDef: NodeTypeDefinition = {
@@ -32,6 +33,7 @@ const fmmesolveDef: NodeTypeDefinition = {
     { name: 'w_th', label: 'Thermal \u03C9', type: 'number', default: 0, min: 0, max: 100, step: 0.1 },
   ],
   python_handler: 'fmmesolve',
+  tags: ['quantum'],
 }
 
 const nmMcsolveDef: NodeTypeDefinition = {
@@ -49,6 +51,7 @@ const nmMcsolveDef: NodeTypeDefinition = {
     { name: 'rate', label: 'Rate', type: 'number', default: 1.0, min: 0, max: 100, step: 0.1 },
   ],
   python_handler: 'nm_mcsolve',
+  tags: ['quantum'],
 }
 
 const propagatorDef: NodeTypeDefinition = {
@@ -62,6 +65,7 @@ const propagatorDef: NodeTypeDefinition = {
     { name: 'time', label: 'Time', type: 'number', default: 1.0, min: 0.01, max: 1000, step: 0.1 },
   ],
   python_handler: 'propagator',
+  tags: ['quantum'],
 }
 
 const propagatorSsDef: NodeTypeDefinition = {
@@ -70,6 +74,7 @@ const propagatorSsDef: NodeTypeDefinition = {
   outputs: [{ name: 'state', type: 'quantum-object', label: 'Steady State', required: false }],
   params: [],
   python_handler: 'propagator_steadystate',
+  tags: ['quantum'],
 }
 
 const ssFloquetDef: NodeTypeDefinition = {
@@ -85,6 +90,7 @@ const ssFloquetDef: NodeTypeDefinition = {
     { name: 'iterations', label: 'Iterations', type: 'number', default: 3, min: 1, max: 20, step: 1 },
   ],
   python_handler: 'steadystate_floquet',
+  tags: ['quantum'],
 }
 
 export function registerQuantumSolversExtra() {

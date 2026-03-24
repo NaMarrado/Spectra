@@ -23,6 +23,7 @@ const moleculeNode: NodeTypeDefinition = {
     ]},
   ],
   python_handler: 'molecule',
+  tags: ['chemistry'],
 }
 
 const reactionNode: NodeTypeDefinition = {
@@ -43,6 +44,7 @@ const reactionNode: NodeTypeDefinition = {
     { name: 'activation_energy', label: 'E\u2090 (kJ/mol)', type: 'number', default: 50, min: 0, max: 500, step: 1 },
   ],
   python_handler: 'reaction',
+  tags: ['chemistry'],
 }
 
 const kineticsSolver: NodeTypeDefinition = {
@@ -63,6 +65,7 @@ const kineticsSolver: NodeTypeDefinition = {
     { name: 'temperature', label: 'Temperature (K)', type: 'number', default: 298.15, min: 100, max: 1000, step: 5 },
   ],
   python_handler: 'kinetics_solver',
+  tags: ['chemistry'],
 }
 
 const thermodynamicsNode: NodeTypeDefinition = {
@@ -81,6 +84,7 @@ const thermodynamicsNode: NodeTypeDefinition = {
     { name: 'entropy_change', label: '\u0394S (kJ/K)', type: 'number', default: -0.1, min: -1, max: 1, step: 0.01 },
   ],
   python_handler: 'thermodynamics',
+  tags: ['chemistry'],
 }
 
 export function registerChemistryNodes() {

@@ -10,6 +10,7 @@ const entropyRelative: NodeTypeDefinition = {
   outputs: [{ name: 'entropy', type: 'number', label: 'S(\u03C1||\u03C3)', required: false }],
   params: [],
   python_handler: 'entropy_relative',
+  tags: ['quantum'],
 }
 
 const varianceDef: NodeTypeDefinition = {
@@ -21,6 +22,7 @@ const varianceDef: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Var', required: false }],
   params: [],
   python_handler: 'variance',
+  tags: ['quantum'],
 }
 
 const dnormDef: NodeTypeDefinition = {
@@ -32,6 +34,7 @@ const dnormDef: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'D\u25C7', required: false }],
   params: [],
   python_handler: 'dnorm',
+  tags: ['quantum'],
 }
 
 const avgGateFidelity: NodeTypeDefinition = {
@@ -43,6 +46,7 @@ const avgGateFidelity: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Fidelity', required: false }],
   params: [],
   python_handler: 'avg_gate_fidelity',
+  tags: ['quantum'],
 }
 
 const processFidelity: NodeTypeDefinition = {
@@ -54,6 +58,7 @@ const processFidelity: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Fidelity', required: false }],
   params: [],
   python_handler: 'process_fidelity',
+  tags: ['quantum'],
 }
 
 const unitarityDef: NodeTypeDefinition = {
@@ -62,6 +67,7 @@ const unitarityDef: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Unitarity', required: false }],
   params: [],
   python_handler: 'unitarity',
+  tags: ['quantum'],
 }
 
 const entanglingPower: NodeTypeDefinition = {
@@ -70,6 +76,7 @@ const entanglingPower: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Power', required: false }],
   params: [],
   python_handler: 'entangling_power',
+  tags: ['quantum'],
 }
 
 const buresAngle: NodeTypeDefinition = {
@@ -81,6 +88,7 @@ const buresAngle: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Angle', required: false }],
   params: [],
   python_handler: 'bures_angle',
+  tags: ['quantum'],
 }
 
 const buresDist: NodeTypeDefinition = {
@@ -92,6 +100,7 @@ const buresDist: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Distance', required: false }],
   params: [],
   python_handler: 'bures_dist',
+  tags: ['quantum'],
 }
 
 const hellingerDist: NodeTypeDefinition = {
@@ -103,6 +112,7 @@ const hellingerDist: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Distance', required: false }],
   params: [],
   python_handler: 'hellinger_dist',
+  tags: ['quantum'],
 }
 
 const hilbertDist: NodeTypeDefinition = {
@@ -114,6 +124,7 @@ const hilbertDist: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Distance', required: false }],
   params: [],
   python_handler: 'hilbert_dist',
+  tags: ['quantum'],
 }
 
 const logNegativity: NodeTypeDefinition = {
@@ -122,6 +133,7 @@ const logNegativity: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'E_N', required: false }],
   params: [],
   python_handler: 'log_negativity',
+  tags: ['quantum'],
 }
 
 const nThermal: NodeTypeDefinition = {
@@ -133,6 +145,7 @@ const nThermal: NodeTypeDefinition = {
     { name: 'thermal_frequency', label: '\u03C9_th', type: 'number', default: 1.0, min: 0.01, max: 1000, step: 0.1 },
   ],
   python_handler: 'n_thermal',
+  tags: ['quantum'],
 }
 
 export function registerQuantumMetrics() {

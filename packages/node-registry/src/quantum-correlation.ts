@@ -16,6 +16,7 @@ const corr2op1t: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 200, min: 10, max: 5000, step: 50 },
   ],
   python_handler: 'correlation_2op_1t',
+  tags: ['quantum'],
 }
 
 const corr2op2t: NodeTypeDefinition = {
@@ -35,6 +36,7 @@ const corr2op2t: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 50, min: 5, max: 500, step: 10 },
   ],
   python_handler: 'correlation_2op_2t',
+  tags: ['quantum'],
 }
 
 const corr3op: NodeTypeDefinition = {
@@ -54,6 +56,7 @@ const corr3op: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 50, min: 5, max: 500, step: 10 },
   ],
   python_handler: 'correlation_3op',
+  tags: ['quantum'],
 }
 
 const corr3op1t: NodeTypeDefinition = {
@@ -72,6 +75,7 @@ const corr3op1t: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 200, min: 10, max: 5000, step: 50 },
   ],
   python_handler: 'correlation_3op_1t',
+  tags: ['quantum'],
 }
 
 const corr3op2t: NodeTypeDefinition = {
@@ -92,6 +96,7 @@ const corr3op2t: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 50, min: 5, max: 500, step: 10 },
   ],
   python_handler: 'correlation_3op_2t',
+  tags: ['quantum'],
 }
 
 const spectrumDef: NodeTypeDefinition = {
@@ -109,6 +114,7 @@ const spectrumDef: NodeTypeDefinition = {
     { name: 'w_steps', label: '\u03C9 steps', type: 'number', default: 200, min: 10, max: 5000, step: 50 },
   ],
   python_handler: 'spectrum',
+  tags: ['quantum'],
 }
 
 const spectrumFft: NodeTypeDefinition = {
@@ -117,6 +123,7 @@ const spectrumFft: NodeTypeDefinition = {
   outputs: [{ name: 'spectrum_result', type: 'spectrum-result', label: 'Spectrum', required: false }],
   params: [],
   python_handler: 'spectrum_fft',
+  tags: ['quantum'],
 }
 
 const g1Def: NodeTypeDefinition = {
@@ -133,6 +140,7 @@ const g1Def: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 200, min: 10, max: 5000, step: 50 },
   ],
   python_handler: 'coherence_g1',
+  tags: ['quantum'],
 }
 
 const g2Def: NodeTypeDefinition = {
@@ -149,6 +157,7 @@ const g2Def: NodeTypeDefinition = {
     { name: 'tau_steps', label: '\u03C4 steps', type: 'number', default: 200, min: 10, max: 5000, step: 50 },
   ],
   python_handler: 'coherence_g2',
+  tags: ['quantum'],
 }
 
 export function registerQuantumCorrelation() {

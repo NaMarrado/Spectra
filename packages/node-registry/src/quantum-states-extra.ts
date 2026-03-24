@@ -12,6 +12,7 @@ const wState: NodeTypeDefinition = {
     { name: 'num_qubits', label: 'Qubits', type: 'number', default: 3, min: 2, max: 10, step: 1 },
   ],
   python_handler: 'w_state',
+  tags: ['quantum'],
 }
 
 const singletState: NodeTypeDefinition = {
@@ -23,6 +24,7 @@ const singletState: NodeTypeDefinition = {
   outputs: [{ name: 'state', type: 'quantum-object', label: 'State', required: false }],
   params: [],
   python_handler: 'singlet_state',
+  tags: ['quantum'],
 }
 
 const tripletStates: NodeTypeDefinition = {
@@ -34,6 +36,7 @@ const tripletStates: NodeTypeDefinition = {
   outputs: [{ name: 'states', type: 'quantum-dynamics', label: 'States', required: false }],
   params: [],
   python_handler: 'triplet_states',
+  tags: ['quantum'],
 }
 
 const phaseState: NodeTypeDefinition = {
@@ -48,6 +51,7 @@ const phaseState: NodeTypeDefinition = {
     { name: 'phi0', label: '\u03D5\u2080', type: 'number', default: 0, min: -6.28, max: 6.28, step: 0.1 },
   ],
   python_handler: 'phase_state',
+  tags: ['quantum'],
 }
 
 const phaseBasis: NodeTypeDefinition = {
@@ -63,6 +67,7 @@ const phaseBasis: NodeTypeDefinition = {
     { name: 'phi0', label: '\u03D5\u2080', type: 'number', default: 0, min: -6.28, max: 6.28, step: 0.1 },
   ],
   python_handler: 'phase_basis_state',
+  tags: ['quantum'],
 }
 
 const qstateDef: NodeTypeDefinition = {
@@ -76,6 +81,7 @@ const qstateDef: NodeTypeDefinition = {
     { name: 'state_string', label: 'State String', type: 'text', default: 'ud' },
   ],
   python_handler: 'qstate',
+  tags: ['quantum'],
 }
 
 const qutritBasis: NodeTypeDefinition = {
@@ -87,6 +93,7 @@ const qutritBasis: NodeTypeDefinition = {
   outputs: [{ name: 'states', type: 'quantum-dynamics', label: 'States', required: false }],
   params: [],
   python_handler: 'qutrit_basis',
+  tags: ['quantum'],
 }
 
 const randUnitary: NodeTypeDefinition = {
@@ -101,6 +108,7 @@ const randUnitary: NodeTypeDefinition = {
     { name: 'seed', label: 'Seed', type: 'number', default: 42, min: 0, max: 999999, step: 1 },
   ],
   python_handler: 'rand_unitary',
+  tags: ['quantum'],
 }
 
 const randHerm: NodeTypeDefinition = {
@@ -115,6 +123,7 @@ const randHerm: NodeTypeDefinition = {
     { name: 'seed', label: 'Seed', type: 'number', default: 42, min: 0, max: 999999, step: 1 },
   ],
   python_handler: 'rand_herm',
+  tags: ['quantum'],
 }
 
 const randStochastic: NodeTypeDefinition = {
@@ -132,6 +141,7 @@ const randStochastic: NodeTypeDefinition = {
     { name: 'seed', label: 'Seed', type: 'number', default: 42, min: 0, max: 999999, step: 1 },
   ],
   python_handler: 'rand_stochastic',
+  tags: ['quantum'],
 }
 
 const randSuper: NodeTypeDefinition = {
@@ -146,6 +156,7 @@ const randSuper: NodeTypeDefinition = {
     { name: 'seed', label: 'Seed', type: 'number', default: 42, min: 0, max: 999999, step: 1 },
   ],
   python_handler: 'rand_super',
+  tags: ['quantum'],
 }
 
 const randSuperBcsz: NodeTypeDefinition = {
@@ -160,6 +171,7 @@ const randSuperBcsz: NodeTypeDefinition = {
     { name: 'seed', label: 'Seed', type: 'number', default: 42, min: 0, max: 999999, step: 1 },
   ],
   python_handler: 'rand_super_bcsz',
+  tags: ['quantum'],
 }
 
 const randKrausMap: NodeTypeDefinition = {
@@ -174,6 +186,7 @@ const randKrausMap: NodeTypeDefinition = {
     { name: 'seed', label: 'Seed', type: 'number', default: 42, min: 0, max: 999999, step: 1 },
   ],
   python_handler: 'rand_kraus_map',
+  tags: ['quantum'],
 }
 
 export function registerQuantumStatesExtra() {

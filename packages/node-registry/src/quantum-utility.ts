@@ -14,6 +14,7 @@ const clebschDef: NodeTypeDefinition = {
     { name: 'm3', label: 'm\u2083', type: 'number', default: 1, min: -20, max: 20, step: 0.5 },
   ],
   python_handler: 'clebsch',
+  tags: ['quantum'],
 }
 
 const convertUnitDef: NodeTypeDefinition = {
@@ -32,6 +33,7 @@ const convertUnitDef: NodeTypeDefinition = {
     ] },
   ],
   python_handler: 'convert_unit',
+  tags: ['quantum'],
 }
 
 const simdiagDef: NodeTypeDefinition = {
@@ -43,6 +45,7 @@ const simdiagDef: NodeTypeDefinition = {
   outputs: [{ name: 'value', type: 'number', label: 'Eigenvalues', required: false }],
   params: [],
   python_handler: 'simdiag',
+  tags: ['quantum'],
 }
 
 const ket2dmDef: NodeTypeDefinition = {
@@ -51,6 +54,7 @@ const ket2dmDef: NodeTypeDefinition = {
   outputs: [{ name: 'state', type: 'quantum-object', label: 'DM', required: false }],
   params: [],
   python_handler: 'ket2dm',
+  tags: ['quantum'],
 }
 
 const qptDef: NodeTypeDefinition = {
@@ -59,6 +63,7 @@ const qptDef: NodeTypeDefinition = {
   outputs: [{ name: 'result', type: 'matrix-data', label: '\u03C7', required: false }],
   params: [],
   python_handler: 'qpt',
+  tags: ['quantum'],
 }
 
 const iteratedFitDef: NodeTypeDefinition = {
@@ -71,6 +76,7 @@ const iteratedFitDef: NodeTypeDefinition = {
     { name: 'n_max', label: 'N max', type: 'number', default: 10, min: 1, max: 50, step: 1 },
   ],
   python_handler: 'iterated_fit',
+  tags: ['quantum'],
 }
 
 const cliffordGroup: NodeTypeDefinition = {
@@ -79,6 +85,7 @@ const cliffordGroup: NodeTypeDefinition = {
   outputs: [{ name: 'operators', type: 'quantum-dynamics', label: 'Gates', required: false }],
   params: [],
   python_handler: 'clifford_group',
+  tags: ['quantum'],
 }
 
 export function registerQuantumUtility() {

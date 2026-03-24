@@ -12,6 +12,7 @@ const commutatorDef: NodeTypeDefinition = {
     { label: 'Commutator [A,B]', value: 'normal' }, { label: 'Anti-commutator {A,B}', value: 'anti' },
   ] }],
   python_handler: 'commutator',
+  tags: ['quantum'],
 }
 
 const projectionDef: NodeTypeDefinition = {
@@ -24,6 +25,7 @@ const projectionDef: NodeTypeDefinition = {
     { name: 'm', label: 'm', type: 'number', default: 0, min: 0, max: 99, step: 1 },
   ],
   python_handler: 'projection',
+  tags: ['quantum'],
 }
 
 const identityDef: NodeTypeDefinition = {
@@ -32,6 +34,7 @@ const identityDef: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Operator', required: false }],
   params: [{ name: 'dimensions', label: 'Dimensions', type: 'number', default: 2, min: 2, max: 100, step: 1 }],
   python_handler: 'identity',
+  tags: ['quantum'],
 }
 
 const qeyeLike: NodeTypeDefinition = {
@@ -40,6 +43,7 @@ const qeyeLike: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Identity', required: false }],
   params: [],
   python_handler: 'qeye_like',
+  tags: ['quantum'],
 }
 
 const qzeroLike: NodeTypeDefinition = {
@@ -48,6 +52,7 @@ const qzeroLike: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Zero', required: false }],
   params: [],
   python_handler: 'qzero_like',
+  tags: ['quantum'],
 }
 
 const qdiagsDef: NodeTypeDefinition = {
@@ -60,6 +65,7 @@ const qdiagsDef: NodeTypeDefinition = {
     { name: 'dimensions', label: 'Dimensions', type: 'number', default: 2, min: 2, max: 100, step: 1 },
   ],
   python_handler: 'qdiags',
+  tags: ['quantum'],
 }
 
 const expandOp: NodeTypeDefinition = {
@@ -71,6 +77,7 @@ const expandOp: NodeTypeDefinition = {
     { name: 'targets', label: 'Target', type: 'number', default: 0, min: 0, max: 10, step: 1 },
   ],
   python_handler: 'expand_operator',
+  tags: ['quantum'],
 }
 
 const qftDef: NodeTypeDefinition = {
@@ -79,6 +86,7 @@ const qftDef: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'QFT', required: false }],
   params: [{ name: 'dimensions', label: 'Dimensions', type: 'number', default: 2, min: 2, max: 100, step: 1 }],
   python_handler: 'qft',
+  tags: ['quantum'],
 }
 
 const qutritOps: NodeTypeDefinition = {
@@ -87,6 +95,7 @@ const qutritOps: NodeTypeDefinition = {
   outputs: [{ name: 'operators', type: 'quantum-dynamics', label: 'Operators', required: false }],
   params: [],
   python_handler: 'qutrit_ops',
+  tags: ['quantum'],
 }
 
 const compositeDef: NodeTypeDefinition = {
@@ -98,6 +107,7 @@ const compositeDef: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Result', required: false }],
   params: [],
   python_handler: 'composite',
+  tags: ['quantum'],
 }
 
 const spinJSet: NodeTypeDefinition = {
@@ -106,6 +116,7 @@ const spinJSet: NodeTypeDefinition = {
   outputs: [{ name: 'operators', type: 'quantum-dynamics', label: 'Jx,Jy,Jz', required: false }],
   params: [{ name: 'j', label: 'Spin j', type: 'number', default: 0.5, min: 0.5, max: 10, step: 0.5 }],
   python_handler: 'spin_j_set',
+  tags: ['quantum'],
 }
 
 const spinJx: NodeTypeDefinition = {
@@ -114,6 +125,7 @@ const spinJx: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Jx', required: false }],
   params: [{ name: 'j', label: 'Spin j', type: 'number', default: 0.5, min: 0.5, max: 10, step: 0.5 }],
   python_handler: 'spin_jx',
+  tags: ['quantum'],
 }
 
 const spinJy: NodeTypeDefinition = {
@@ -122,6 +134,7 @@ const spinJy: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Jy', required: false }],
   params: [{ name: 'j', label: 'Spin j', type: 'number', default: 0.5, min: 0.5, max: 10, step: 0.5 }],
   python_handler: 'spin_jy',
+  tags: ['quantum'],
 }
 
 const spinJz: NodeTypeDefinition = {
@@ -130,6 +143,7 @@ const spinJz: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'Jz', required: false }],
   params: [{ name: 'j', label: 'Spin j', type: 'number', default: 0.5, min: 0.5, max: 10, step: 0.5 }],
   python_handler: 'spin_jz',
+  tags: ['quantum'],
 }
 
 const spinJp: NodeTypeDefinition = {
@@ -138,6 +152,7 @@ const spinJp: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'J+', required: false }],
   params: [{ name: 'j', label: 'Spin j', type: 'number', default: 0.5, min: 0.5, max: 10, step: 0.5 }],
   python_handler: 'spin_jp',
+  tags: ['quantum'],
 }
 
 const spinJm: NodeTypeDefinition = {
@@ -146,6 +161,7 @@ const spinJm: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'J\u2212', required: false }],
   params: [{ name: 'j', label: 'Spin j', type: 'number', default: 0.5, min: 0.5, max: 10, step: 0.5 }],
   python_handler: 'spin_jm',
+  tags: ['quantum'],
 }
 
 const squeezingDef: NodeTypeDefinition = {
@@ -157,6 +173,7 @@ const squeezingDef: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'S(z)', required: false }],
   params: [{ name: 'z', label: 'z', type: 'number', default: 0.5, min: -5, max: 5, step: 0.1 }],
   python_handler: 'squeezing',
+  tags: ['quantum'],
 }
 
 const fcreateDef: NodeTypeDefinition = {
@@ -168,6 +185,7 @@ const fcreateDef: NodeTypeDefinition = {
     { name: 'site', label: 'Site', type: 'number', default: 0, min: 0, max: 19, step: 1 },
   ],
   python_handler: 'fcreate',
+  tags: ['quantum'],
 }
 
 const fdestroyDef: NodeTypeDefinition = {
@@ -179,6 +197,7 @@ const fdestroyDef: NodeTypeDefinition = {
     { name: 'site', label: 'Site', type: 'number', default: 0, min: 0, max: 19, step: 1 },
   ],
   python_handler: 'fdestroy',
+  tags: ['quantum'],
 }
 
 const swapOp: NodeTypeDefinition = {
@@ -187,6 +206,7 @@ const swapOp: NodeTypeDefinition = {
   outputs: [{ name: 'operator', type: 'quantum-object', label: 'SWAP', required: false }],
   params: [{ name: 'dimensions', label: 'Dimensions', type: 'number', default: 2, min: 2, max: 100, step: 1 }],
   python_handler: 'swap_operator',
+  tags: ['quantum'],
 }
 
 export function registerQuantumOperatorsExtra() {

@@ -2,15 +2,9 @@ import { useState, useMemo, useCallback } from 'react'
 import type { NodeTypeDefinition } from '@spectra/graph-engine'
 
 const ALL_DOMAINS = ['quantum', 'optics', 'chemistry', 'numpy'] as const
-type Domain = (typeof ALL_DOMAINS)[number]
 
-const ALWAYS_VISIBLE_PREFIXES = ['utility', '__']
-
-function getDomain(node: NodeTypeDefinition): string | null {
-  if (node.id.startsWith('__')) return null
-  const prefix = node.id.split('.')[0]
-  if (ALWAYS_VISIBLE_PREFIXES.includes(prefix)) return null
-  return prefix
+function getDomains(node: NodeTypeDefinition): string[] {
+  return node.tags ?? []
 }
 
 export function useDomainFilter(allNodes: NodeTypeDefinition[]) {
@@ -37,8 +31,9 @@ export function useDomainFilter(allNodes: NodeTypeDefinition[]) {
   const filtered = useMemo(() => {
     if (isAll) return allNodes
     return allNodes.filter((n) => {
-      const domain = getDomain(n)
-      return domain === null || active.has(domain)
+      const domains = getDomains(n)
+      if (domains.length === 0 || domains.includes('universal')) return true
+      return domains.some((d) => active.has(d))
     })
   }, [allNodes, active, isAll])
 
@@ -46,8 +41,11 @@ export function useDomainFilter(allNodes: NodeTypeDefinition[]) {
     const counts: Record<string, number> = {}
     for (const d of ALL_DOMAINS) counts[d] = 0
     for (const n of allNodes) {
-      const d = getDomain(n)
-      if (d && d in counts) counts[d]++
+      const tags = getDomains(n)
+      if (tags.includes('universal')) continue
+      for (const d of tags) {
+        if (d in counts) counts[d]++
+      }
     }
     return counts
   }, [allNodes])

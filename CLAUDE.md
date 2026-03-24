@@ -13,6 +13,7 @@
 11. **API FIRST.** Everything must be callable by API and fully controlable by you, Claude Code.
 12. **UI TEXT ALWAYS NEEDS TO HAVE I18N** All visible text needs to have i18n built in according to our 1:1 structure.
 13. **100% LIBRARY COVERAGE.** Every public function in every installed library MUST have a handler. If a function exists in QuTiP/numpy/scipy/Solcore and we don't cover it — it's a bug. Check `docs/SKIPPED_FUNCTIONS.md` for documented exceptions (internal utilities, plotting wrappers, duplicates covered as options). If a function is NOT in that file and NOT implemented — fix it immediately.
+14. **EVERY NODE MUST HAVE TAGS.** When creating a new node, always set `tags: string[]` with all domains where the node is useful. A quantum solver gets `['quantum']`. An FFT node gets `['numpy', 'quantum', 'optics']`. Utility nodes shared across all domains get no tags (always visible). Check existing similar nodes for tag patterns.
 ---
 
 # Justified Custom Code (NOT from libraries — documented reasons)
