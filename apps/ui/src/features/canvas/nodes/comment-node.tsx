@@ -2,13 +2,15 @@ import { useState, useCallback, useRef } from 'react'
 import type { NodeProps } from '@xyflow/react'
 import { NodeResizer } from '@xyflow/react'
 import { useGraphStore } from '../../../stores/graph-store'
+import { useT } from '@spectra/i18n'
 
 export function CommentNode({ id, data, selected }: NodeProps) {
   const [editing, setEditing] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const updateNodeParam = useGraphStore((s) => s.updateNodeParam)
+  const { t } = useT()
 
-  const label = (data.label as string) ?? 'Comment'
+  const label = (data.label as string) ?? t('common.comment')
   const color = (data.color as string) ?? '#06b6d4'
   const width = (data.width as number) ?? 300
   const height = (data.height as number) ?? 200

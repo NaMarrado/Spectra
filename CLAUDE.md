@@ -10,7 +10,8 @@
 8. **NO LAZY IMPLEMENTATIONS.** Do it right the first time. No "good enough for now". Endgame always.
 9. **Libraries are SOURCE OF TRUTH.** Our code adapts to the library API, not the other way around. Never override library results with custom calculations. The library authors know physics better than us.
 10. **ZERO custom ANYTHING when a library exists.** No hand-typed data, no custom calculations, no custom constants, no custom formulas. If a library does it — USE IT. This applies to everything: data, math, physics, chemistry. Even if our version "looks correct" — not acceptable.
-
+11. **API FIRST.** Everything must be callable by API and fully controlable by you, Claude Code.
+12. **UI TEXT ALWAYS NEEDS TO HAVE I18N** All visible text needs to have i18n built in according to our 1:1 structure.
 ---
 
 # Justified Custom Code (NOT from libraries — documented reasons)

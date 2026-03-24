@@ -1,4 +1,5 @@
 import type { RunRecord } from '@spectra/run-recorder'
+import { useT } from '@spectra/i18n'
 
 interface RunListItemProps {
   run: RunRecord
@@ -7,6 +8,7 @@ interface RunListItemProps {
 }
 
 export function RunListItem({ run, active, onClick }: RunListItemProps) {
+  const { t } = useT()
   const time = new Date(run.timestamp).toLocaleTimeString()
   const duration = (run.duration / 1000).toFixed(2)
 
@@ -29,7 +31,7 @@ export function RunListItem({ run, active, onClick }: RunListItemProps) {
       <div className="flex-1" />
       {run.status === 'failed' && (
         <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'rgba(239,68,68,0.15)', color: 'var(--error)' }}>
-          error
+          {t('common.error')}
         </span>
       )}
     </div>

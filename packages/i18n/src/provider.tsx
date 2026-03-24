@@ -14,6 +14,11 @@ import enViewerDetail from '../locales/en/features/viewer-detail/viewer-detail.j
 import enViewers from '../locales/en/features/viewers/viewers.json'
 import enRunList from '../locales/en/features/run-list/run-list.json'
 import enRunHistory from '../locales/en/features/run-history/run-history.json'
+import enNodesOptics from '../locales/en/features/nodes/optics.json'
+import enNodesQuantum from '../locales/en/features/nodes/quantum.json'
+import enNodesChemistry from '../locales/en/features/nodes/chemistry.json'
+import enNodesNumpy from '../locales/en/features/nodes/numpy.json'
+import enNodesUtility from '../locales/en/features/nodes/utility.json'
 
 import csCommon from '../locales/cs/common/actions.json'
 import csToolbar from '../locales/cs/features/toolbar/toolbar.json'
@@ -28,10 +33,15 @@ import csViewerDetail from '../locales/cs/features/viewer-detail/viewer-detail.j
 import csViewers from '../locales/cs/features/viewers/viewers.json'
 import csRunList from '../locales/cs/features/run-list/run-list.json'
 import csRunHistory from '../locales/cs/features/run-history/run-history.json'
+import csNodesOptics from '../locales/cs/features/nodes/optics.json'
+import csNodesQuantum from '../locales/cs/features/nodes/quantum.json'
+import csNodesChemistry from '../locales/cs/features/nodes/chemistry.json'
+import csNodesNumpy from '../locales/cs/features/nodes/numpy.json'
+import csNodesUtility from '../locales/cs/features/nodes/utility.json'
 
 const translations: Record<Locale, TranslationDict> = {
-  en: { ...enCommon, ...enToolbar, ...enCanvas, ...enPalette, ...enProperties, ...enResults, ...enStatusBar, ...enWorkspace, ...enViewSwitcher, ...enViewerDetail, ...enViewers, ...enRunList, ...enRunHistory },
-  cs: { ...csCommon, ...csToolbar, ...csCanvas, ...csPalette, ...csProperties, ...csResults, ...csStatusBar, ...csWorkspace, ...csViewSwitcher, ...csViewerDetail, ...csViewers, ...csRunList, ...csRunHistory },
+  en: { ...enCommon, ...enToolbar, ...enCanvas, ...enPalette, ...enProperties, ...enResults, ...enStatusBar, ...enWorkspace, ...enViewSwitcher, ...enViewerDetail, ...enViewers, ...enRunList, ...enRunHistory, ...enNodesOptics, ...enNodesQuantum, ...enNodesChemistry, ...enNodesNumpy, ...enNodesUtility },
+  cs: { ...csCommon, ...csToolbar, ...csCanvas, ...csPalette, ...csProperties, ...csResults, ...csStatusBar, ...csWorkspace, ...csViewSwitcher, ...csViewerDetail, ...csViewers, ...csRunList, ...csRunHistory, ...csNodesOptics, ...csNodesQuantum, ...csNodesChemistry, ...csNodesNumpy, ...csNodesUtility },
 }
 
 interface I18nContextValue {

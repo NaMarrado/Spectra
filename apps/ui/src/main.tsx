@@ -2,13 +2,25 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ReactFlowProvider } from '@xyflow/react'
 import { I18nProvider } from '@spectra/i18n'
-import { registerDummyNodes, registerQuantumNodes, registerChemistryNodes } from '@spectra/node-registry'
+import {
+  registerOpticsSources, registerOpticsStructures, registerUtilityNodes,
+  registerQuantumStates, registerQuantumOperators, registerQuantumSolvers,
+  registerQuantumAnalysis, registerQuantumViz,
+  registerChemistryNodes, registerNumpyNodes,
+} from '@spectra/node-registry'
 import { App } from './app/app'
 import './styles/tailwind.css'
 
-registerDummyNodes()
-registerQuantumNodes()
+registerOpticsSources()
+registerOpticsStructures()
+registerUtilityNodes()
+registerQuantumStates()
+registerQuantumOperators()
+registerQuantumSolvers()
+registerQuantumAnalysis()
+registerQuantumViz()
 registerChemistryNodes()
+registerNumpyNodes()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
