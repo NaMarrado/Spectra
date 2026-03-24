@@ -86,6 +86,18 @@ function registerSimulationChannels(mainWindow) {
   ipcMain.handle('simulation:status', () => {
     return isRunning()
   })
+
+  ipcMain.handle('simulation:load-domain', async (_event, domain) => {
+    if (!isRunning()) {
+      return { type: 'error', payload: { message: 'Python not connected' } }
+    }
+    const id = crypto.randomUUID()
+    try {
+      return await sendAndWait({ id, type: 'load_domain', payload: { domain } })
+    } catch (e) {
+      return { type: 'error', payload: { message: e.message } }
+    }
+  })
 }
 
 module.exports = { registerSimulationChannels }

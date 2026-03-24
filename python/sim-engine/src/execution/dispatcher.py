@@ -1,4 +1,5 @@
-from ..ipc.message_builder import send_pong, send_error
+from ..ipc.message_builder import send_pong, send_error, send_result
+from ..plugins.registry import preload_domain
 from .worker import execute_node
 
 
@@ -17,6 +18,12 @@ def dispatch(msg: dict):
             params=payload.get("params", {}),
             inputs=payload.get("inputs", {}),
         )
+
+    elif msg_type == "load_domain":
+        payload = msg.get("payload", {})
+        domain = payload.get("domain", "")
+        preload_domain(domain)
+        send_result(msg_id, {"domain": domain, "status": "loaded"})
 
     else:
         send_error(msg_id, f"Unknown message type: {msg_type}")

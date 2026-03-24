@@ -37,6 +37,7 @@ contextBridge.exposeInMainWorld('spectra', {
       progressListeners.push(cb)
       return () => { const i = progressListeners.indexOf(cb); if (i >= 0) progressListeners.splice(i, 1) }
     },
+    loadDomain: (domain) => ipcRenderer.invoke('simulation:load-domain', domain),
     onPythonReady: (cb) => {
       ipcRenderer.on('python:ready', cb)
       return () => ipcRenderer.removeListener('python:ready', cb)
