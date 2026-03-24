@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Plot } from '../../../../lib/plot-component'
-import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useViewerLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { ChartWrapper } from '../../utils/chart-toolbar'
 import { useT } from '@spectra/i18n'
 import type { ElectricalData } from '../hooks/use-electrical-data'
 import { useViewerStore } from '../../../../stores/viewer-store'
@@ -13,7 +14,7 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
   const { t } = useT()
   const chartRange = useViewerStore((s) => s.chartRange)
 
-  const layout = useStableLayout({
+  const layout = useViewerLayout({
     xaxis: { title: t('viewers.chart.voltage') },
     yaxis: { title: t('viewers.chart.current_unit'), side: 'left' },
     yaxis2: { title: t('viewers.chart.power_unit'), side: 'right', overlaying: 'y' },
@@ -49,12 +50,8 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
   }, [filtered, t])
 
   return (
-    <Plot
-      data={traces}
-      layout={layout as Partial<Plotly.Layout>}
-      config={PLOTLY_CONFIG}
-      useResizeHandler
-      style={{ width: '100%', height: '100%', minHeight: 300, background: 'var(--bg-base)' }}
-    />
+    <ChartWrapper>
+      <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+    </ChartWrapper>
   )
 }

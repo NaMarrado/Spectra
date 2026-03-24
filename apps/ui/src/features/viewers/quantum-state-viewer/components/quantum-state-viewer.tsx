@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useT } from '@spectra/i18n'
 import { Plot } from '../../../../lib/plot-component'
-import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useViewerLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { ChartWrapper } from '../../utils/chart-toolbar'
 import { useQuantumStateData } from '../hooks/use-quantum-state-data'
 
 export function QuantumStateViewer() {
@@ -9,7 +10,7 @@ export function QuantumStateViewer() {
   const data = useQuantumStateData()
   const [view, setView] = useState<'real' | 'imag' | 'magnitude'>('magnitude')
 
-  const layout = useStableLayout({ yaxis: { autorange: 'reversed' } })
+  const layout = useViewerLayout({ yaxis: { autorange: 'reversed' } })
 
   const traces = useMemo(() => {
     if (!data) return []
@@ -26,8 +27,10 @@ export function QuantumStateViewer() {
           <button key={v} onClick={() => setView(v)} className="h-6 px-2 rounded text-[10px] font-medium" style={{ background: view === v ? 'var(--bg-hover)' : 'transparent', color: view === v ? 'var(--text-primary)' : 'var(--text-muted)' }}>{v}</button>
         ))}
       </div>
-      <div className="flex-1 p-4" style={{ minHeight: 300, background: 'var(--bg-base)' }}>
-        <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+      <div className="flex-1 flex flex-col p-4">
+        <ChartWrapper>
+          <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+        </ChartWrapper>
       </div>
     </div>
   )

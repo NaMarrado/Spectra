@@ -15,7 +15,7 @@ export function ProfitabilityViewer() {
   }
 
   return (
-    <div className="flex-1 p-4">
+    <div className="flex-1 flex flex-col p-4">
       <ROIChart data={profData.cashflow} currency={profData.profit.currency} />
     </div>
   )

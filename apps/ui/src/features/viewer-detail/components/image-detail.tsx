@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { useT } from '@spectra/i18n'
 import { useImageData } from '../../viewers/image-viewer/hooks/use-image-data'
+import { SectionLabel, DetailRow, ExportBtn } from './detail-primitives'
 
 export function ImageDetail() {
   const { t } = useT()
@@ -27,17 +28,8 @@ export function ImageDetail() {
       </div>
 
       <div className="flex-shrink-0 p-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-        <button className="w-full text-left h-7 px-2 rounded text-[11px]" style={{ background: 'var(--bg-base)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }} onClick={handleDownload}>
-          {t('viewer_detail.download_png')}
-        </button>
+        <ExportBtn label={t('viewer_detail.download_png')} onClick={handleDownload} />
       </div>
     </div>
   )
-}
-
-function SectionLabel({ text }: { text: string }) {
-  return <div className="text-[10px] font-semibold uppercase tracking-widest pt-2" style={{ color: 'var(--text-muted)' }}>{text}</div>
-}
-function DetailRow({ label, value }: { label: string; value: string }) {
-  return <div className="flex justify-between text-[11px] font-mono"><span style={{ color: 'var(--text-muted)' }}>{label}</span><span style={{ color: 'var(--text-primary)' }}>{value}</span></div>
 }

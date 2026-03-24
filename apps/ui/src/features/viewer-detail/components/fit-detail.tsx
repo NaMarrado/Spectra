@@ -1,6 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { useFitData } from '../../viewers/fit-viewer/hooks/use-fit-data'
-import { SectionLabel, DetailRow, ExportFooter } from './detail-primitives'
+import { SectionLabel, DetailRow, ExportFooter, AxisRangeControls } from './detail-primitives'
 
 export function FitDetail() {
   const { t } = useT()
@@ -15,6 +15,7 @@ export function FitDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <AxisRangeControls precisionLabel={t('viewer_detail.increment_x')} />
         <SectionLabel text={t('viewer_detail.fit_summary')} />
         <DetailRow label={t('viewer_detail.r_squared')} value={r2Formatted} highlight={fitData.r_squared > 0.95} />
         <DetailRow label={t('viewer_detail.degree')} value={String(degree)} />

@@ -1,3 +1,3 @@
 udelat tam ty picoviny abychom mohli generovat ty research papers
 udelat tlacitko na compare
-v spectrum fixnout ty cisla ze tedka to jde treba po 5 nebo tak nejak
+presnost pro 2D viewery — q-function, matrix, quantum-state maji 2D grid, promyslet jestli tam 2D interpolace dava smysl nebo ne. Floquet (diskretni cary) presnost asi nepotrebuje.

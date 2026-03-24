@@ -1,5 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { useProfitabilityData } from '../../viewers/profitability-viewer/hooks/use-profitability-data'
+import { SectionLabel, DetailRow, ExportFooter, AxisRangeControls } from './detail-primitives'
 
 export function ProfitabilityDetail() {
   const { t } = useT()
@@ -12,6 +13,8 @@ export function ProfitabilityDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <AxisRangeControls precisionLabel={t('viewer_detail.increment_yr')} />
+
         <SectionLabel text={t('viewer_detail.financial_summary')} />
         <DetailRow label={t('results.summary.lifetime_profit')} value={`${profit.lifetime_profit.toLocaleString()} ${profit.currency}`} highlight={profit.profitable} />
         <DetailRow label={t('results.summary.real_roi')} value={`${profit.roi_years} ${t('results.summary.years')}`} />
@@ -26,19 +29,13 @@ export function ProfitabilityDetail() {
         {profit.cost_breakdown && profit.cost_breakdown.length > 0 && (
           <>
             <SectionLabel text={t('viewer_detail.cost_items')} />
-            {profit.cost_breakdown.map((item, i) => (
+            {profit.cost_breakdown.map((item: { name?: string; amount: number; frequency: string }, i: number) => (
               <DetailRow key={i} label={item.name || `${t('viewer_detail.item')} ${i + 1}`} value={`${item.amount.toLocaleString()} ${profit.currency} (${t(`viewer_detail.frequency.${item.frequency}`)})`} />
             ))}
           </>
         )}
       </div>
+      <ExportFooter dataKey="profitability" />
     </div>
   )
-}
-
-function SectionLabel({ text }: { text: string }) {
-  return <div className="text-[10px] font-semibold uppercase tracking-widest pt-2" style={{ color: 'var(--text-muted)' }}>{text}</div>
-}
-function DetailRow({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
-  return <div className="flex justify-between text-[11px] font-mono"><span style={{ color: 'var(--text-muted)' }}>{label}</span><span style={{ color: highlight ? 'var(--node-source)' : 'var(--text-primary)' }}>{value}</span></div>
 }

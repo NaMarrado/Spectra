@@ -1,13 +1,14 @@
 import { useT } from '@spectra/i18n'
 import { useMemo } from 'react'
 import { Plot } from '../../../../lib/plot-component'
-import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useViewerLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { ChartWrapper } from '../../utils/chart-toolbar'
 import { useHistogramData } from '../hooks/use-histogram-data'
 
 export function HistogramViewer() {
   const { t } = useT()
   const data = useHistogramData()
-  const layout = useStableLayout({ xaxis: { title: 'Value' }, yaxis: { title: 'Count' }, bargap: 0.05 })
+  const layout = useViewerLayout({ xaxis: { title: 'Value' }, yaxis: { title: 'Count' }, bargap: 0.05 })
 
   if (!data) return <div className="flex-1 flex items-center justify-center"><p className="text-sm" style={{ color: 'var(--text-muted)' }}>{t('results.empty')}</p></div>
 
@@ -17,8 +18,10 @@ export function HistogramViewer() {
   }, [data])
 
   return (
-    <div className="flex-1 p-4" style={{ minHeight: 300, background: 'var(--bg-base)' }}>
-      <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+    <div className="flex-1 flex flex-col p-4">
+      <ChartWrapper>
+        <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+      </ChartWrapper>
     </div>
   )
 }

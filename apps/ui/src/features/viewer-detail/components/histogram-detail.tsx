@@ -1,6 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { useHistogramData } from '../../viewers/histogram-viewer/hooks/use-histogram-data'
-import { SectionLabel, DetailRow, ExportFooter } from './detail-primitives'
+import { SectionLabel, DetailRow, ExportFooter, AxisRangeControls } from './detail-primitives'
 
 export function HistogramDetail() {
   const { t } = useT()
@@ -19,6 +19,7 @@ export function HistogramDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <AxisRangeControls hidePrecision />
         <SectionLabel text={t('viewer_detail.data')} />
         <DetailRow label={t('viewer_detail.bins')} value={String(bins)} />
         <DetailRow label={t('viewer_detail.total_count')} value={String(totalCount)} />

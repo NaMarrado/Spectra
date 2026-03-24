@@ -1,5 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { useSimulationStore } from '../../../stores/simulation-store'
+import { SectionLabel, DetailRow } from './detail-primitives'
 
 export function SummaryDetail() {
   const { t } = useT()
@@ -15,11 +16,4 @@ export function SummaryDetail() {
       <DetailRow label={t('results.summary.nodes_executed')} value={String(nodeTimings.length)} />
     </div>
   )
-}
-
-function SectionLabel({ text }: { text: string }) {
-  return <div className="text-[10px] font-semibold uppercase tracking-widest pt-2" style={{ color: 'var(--text-muted)' }}>{text}</div>
-}
-function DetailRow({ label, value }: { label: string; value: string }) {
-  return <div className="flex justify-between text-[11px] font-mono"><span style={{ color: 'var(--text-muted)' }}>{label}</span><span style={{ color: 'var(--text-primary)' }}>{value}</span></div>
 }

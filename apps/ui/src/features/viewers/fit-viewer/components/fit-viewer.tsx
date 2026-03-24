@@ -1,14 +1,17 @@
 import { useMemo } from 'react'
 import { useT } from '@spectra/i18n'
 import { Plot } from '../../../../lib/plot-component'
-import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useViewerLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { ChartWrapper } from '../../utils/chart-toolbar'
 import { useFitData } from '../hooks/use-fit-data'
+import { useViewerStore } from '../../../../stores/viewer-store'
+import { interpolate1D } from '../../utils/interpolate'
 
 export function FitViewer() {
   const { t } = useT()
   const data = useFitData()
 
-  const layout = useStableLayout(
+  const layout = useViewerLayout(
     data ? {
       grid: { rows: 2, columns: 1, pattern: 'independent', roworder: 'top to bottom' },
       xaxis: { title: 'x' }, yaxis: { title: 'y' },
@@ -17,19 +20,28 @@ export function FitViewer() {
     } : {}
   )
 
+  const step = useViewerStore((s) => s.chartRange.step)
+
   const traces = useMemo(() => {
     if (!data) return []
+    let x = data.x, fit = data.fitted_data, res = data.residuals
+    if (step && step > 0) {
+      const r = interpolate1D(x, [fit, res], step)
+      x = r.x; fit = r.ys[0]; res = r.ys[1]
+    }
     return [
-      { x: data.x, y: data.fitted_data, type: 'scatter', mode: 'lines', name: 'Fit', line: { color: '#4a90d9', width: 2 } },
-      { x: data.x, y: data.residuals, type: 'scatter', mode: 'markers', name: 'Residuals', marker: { color: '#d94a4a', size: 4 }, yaxis: 'y2' },
+      { x, y: fit, type: 'scatter', mode: 'lines', name: 'Fit', line: { color: '#4a90d9', width: 2 } },
+      { x, y: res, type: 'scatter', mode: 'markers', name: 'Residuals', marker: { color: '#d94a4a', size: 4 }, yaxis: 'y2' },
     ]
-  }, [data])
+  }, [data, step])
 
   if (!data) return <div className="flex-1 flex items-center justify-center"><p className="text-sm" style={{ color: 'var(--text-muted)' }}>{t('results.empty')}</p></div>
 
   return (
-    <div className="flex-1 p-4" style={{ minHeight: 300, background: 'var(--bg-base)' }}>
-      <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+    <div className="flex-1 flex flex-col p-4">
+      <ChartWrapper>
+        <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+      </ChartWrapper>
     </div>
   )
 }

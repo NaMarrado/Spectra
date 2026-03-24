@@ -1,6 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { useWignerData } from '../../viewers/wigner-viewer/hooks/use-wigner-data'
-import { SectionLabel, DetailRow, ExportFooter } from './detail-primitives'
+import { SectionLabel, DetailRow, ExportFooter, AxisRangeControls } from './detail-primitives'
 
 export function WignerDetail() {
   const { t } = useT()
@@ -25,6 +25,7 @@ export function WignerDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <AxisRangeControls hidePrecision />
         <SectionLabel text={t('viewer_detail.info')} />
         <DetailRow label={t('viewer_detail.grid_size')} value={`${gridSizeX} × ${gridSizeY}`} />
         {wMin !== null && <DetailRow label={t('viewer_detail.w_min')} value={wMin.toFixed(6)} />}

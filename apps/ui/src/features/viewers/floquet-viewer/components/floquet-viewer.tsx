@@ -1,14 +1,15 @@
 import { useMemo } from 'react'
 import { useT } from '@spectra/i18n'
 import { Plot } from '../../../../lib/plot-component'
-import { useStableLayout, PLOTLY_CONFIG, TRACE_COLORS } from '../../utils/plotly-theme'
+import { useViewerLayout, PLOTLY_CONFIG, TRACE_COLORS } from '../../utils/plotly-theme'
+import { ChartWrapper } from '../../utils/chart-toolbar'
 import { useFloquetData } from '../hooks/use-floquet-data'
 
 export function FloquetViewer() {
   const { t } = useT()
   const data = useFloquetData()
 
-  const layout = useStableLayout({ xaxis: { visible: false }, yaxis: { title: 'Quasienergy' }, showlegend: true })
+  const layout = useViewerLayout({ xaxis: { visible: false }, yaxis: { title: 'Quasienergy' }, showlegend: true })
 
   const traces = useMemo(() => {
     if (!data) return []
@@ -21,8 +22,10 @@ export function FloquetViewer() {
   if (!data) return <div className="flex-1 flex items-center justify-center"><p className="text-sm" style={{ color: 'var(--text-muted)' }}>{t('results.empty')}</p></div>
 
   return (
-    <div className="flex-1 p-4" style={{ minHeight: 300, background: 'var(--bg-base)' }}>
-      <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+    <div className="flex-1 flex flex-col p-4">
+      <ChartWrapper>
+        <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+      </ChartWrapper>
     </div>
   )
 }

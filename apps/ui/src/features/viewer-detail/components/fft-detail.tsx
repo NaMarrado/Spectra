@@ -1,6 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { useFFTData } from '../../viewers/fft-viewer/hooks/use-fft-data'
-import { SectionLabel, DetailRow, ExportFooter } from './detail-primitives'
+import { SectionLabel, DetailRow, ExportFooter, AxisRangeControls } from './detail-primitives'
 
 export function FFTDetail() {
   const { t } = useT()
@@ -19,6 +19,7 @@ export function FFTDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <AxisRangeControls precisionLabel={t('viewer_detail.increment_hz')} />
         <SectionLabel text={t('viewer_detail.data')} />
         <DetailRow label={t('viewer_detail.points')} value={String(points)} />
 

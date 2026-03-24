@@ -1,6 +1,6 @@
 import { useT } from '@spectra/i18n'
 import { usePowerSpectrumData } from '../../viewers/power-spectrum-viewer/hooks/use-power-spectrum-data'
-import { SectionLabel, DetailRow, ExportFooter } from './detail-primitives'
+import { SectionLabel, DetailRow, ExportFooter, AxisRangeControls } from './detail-primitives'
 
 export function PowerSpectrumDetail() {
   const { t } = useT()
@@ -19,6 +19,7 @@ export function PowerSpectrumDetail() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <AxisRangeControls precisionLabel={t('viewer_detail.increment_omega')} />
         <SectionLabel text={t('viewer_detail.data')} />
         <DetailRow label={t('viewer_detail.points')} value={String(points)} />
 

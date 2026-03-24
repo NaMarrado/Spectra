@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { useT } from '@spectra/i18n'
 import { Plot } from '../../../lib/plot-component'
-import { useStableLayout, PLOTLY_CONFIG } from '../../viewers/utils/plotly-theme'
+import { useViewerLayout, PLOTLY_CONFIG } from '../../viewers/utils/plotly-theme'
+import { ChartWrapper } from '../../viewers/utils/chart-toolbar'
 import { useSimulationStore } from '../../../stores/simulation-store'
 import { ResultsEmpty } from '../components/results-empty'
 
@@ -10,7 +11,7 @@ export function SpectrumChart() {
   const results = useSimulationStore((s) => s.results)
   const spectrumData = results?.spectrum as { wavelength: number; absorption: number; reflection: number }[] | undefined
 
-  const layout = useStableLayout({
+  const layout = useViewerLayout({
     xaxis: { title: t('results.chart.x_label') },
     yaxis: { title: t('results.chart.y_label'), range: [0, 100] },
     margin: { t: 10, r: 20, b: 45, l: 50 },
@@ -31,13 +32,15 @@ export function SpectrumChart() {
 
   return (
     <div className="flex-1 flex flex-col p-3 select-none">
-      <Plot
-        data={traces}
-        layout={layout as Partial<Plotly.Layout>}
-        config={{ ...PLOTLY_CONFIG, displayModeBar: false }}
-        useResizeHandler
-        style={{ width: '100%', height: '100%', minHeight: 300, background: 'var(--bg-base)' }}
-      />
+      <ChartWrapper>
+        <Plot
+          data={traces}
+          layout={layout as Partial<Plotly.Layout>}
+          config={{ ...PLOTLY_CONFIG, displayModeBar: false }}
+          useResizeHandler
+          style={{ width: '100%', height: '100%' }}
+        />
+      </ChartWrapper>
     </div>
   )
 }
