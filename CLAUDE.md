@@ -12,6 +12,7 @@
 10. **ZERO custom ANYTHING when a library exists.** No hand-typed data, no custom calculations, no custom constants, no custom formulas. If a library does it — USE IT. This applies to everything: data, math, physics, chemistry. Even if our version "looks correct" — not acceptable.
 11. **API FIRST.** Everything must be callable by API and fully controlable by you, Claude Code.
 12. **UI TEXT ALWAYS NEEDS TO HAVE I18N** All visible text needs to have i18n built in according to our 1:1 structure.
+13. **100% LIBRARY COVERAGE.** Every public function in every installed library MUST have a handler. If a function exists in QuTiP/numpy/scipy/Solcore and we don't cover it — it's a bug. Check `docs/SKIPPED_FUNCTIONS.md` for documented exceptions (internal utilities, plotting wrappers, duplicates covered as options). If a function is NOT in that file and NOT implemented — fix it immediately.
 ---
 
 # Justified Custom Code (NOT from libraries — documented reasons)

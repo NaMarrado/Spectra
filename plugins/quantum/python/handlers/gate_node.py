@@ -1,7 +1,7 @@
 from qutip import Qobj, sigmax, sigmay, sigmaz, qeye
 from qutip.core.gates import (hadamard_transform, rx, ry, rz, cnot, swap, toffoli, phasegate, snot,
     fredkin, cy_gate, cz_gate, cs_gate, ct_gate, s_gate, t_gate, iswap, sqrtiswap,
-    sqrtnot, sqrtswap, swapalpha, berkeley, molmer_sorensen, globalphase, qrot, cphase)
+    sqrtnot, sqrtswap, swapalpha, berkeley, molmer_sorensen, globalphase, qrot, cphase, csign)
 import numpy as np
 
 SINGLE_GATES = {
@@ -37,6 +37,7 @@ MULTI_GATES = {
     'cs_gate': lambda: cs_gate(),
     'ct_gate': lambda: ct_gate(),
     'cphase': lambda: cphase(np.pi / 4),
+    'csign': lambda: csign(),
 }
 
 PARAM_GATES = {

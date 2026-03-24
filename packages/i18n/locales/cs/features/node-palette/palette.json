@@ -15,5 +15,11 @@
   "palette.category.structures.desc": "Fyzické struktury (tenké vrstvy, zásobníky vrstev, nanočástice)",
   "palette.category.solvers.desc": "Simulační solvery počítající fyzikální výsledky",
   "palette.category.analysis.desc": "Post-processing a analýza simulačních dat",
-  "palette.category.output.desc": "Vizualizace a export výsledků"
+  "palette.category.output.desc": "Vizualizace a export výsledků",
+  "palette.domains": "Domény",
+  "palette.domains_all": "Vše",
+  "palette.domain.quantum": "Kvantová",
+  "palette.domain.optics": "Optika",
+  "palette.domain.chemistry": "Chemie",
+  "palette.domain.numpy": "NumPy"
 }

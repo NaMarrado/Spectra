@@ -4,7 +4,9 @@ import { getAllNodeTypes } from '@spectra/node-registry'
 import { useUIStore } from '../../../stores/ui-store'
 import { PaletteSearch } from './palette-search'
 import { PaletteCategory } from './palette-category'
+import { PaletteDomainFilter } from './palette-domain-filter'
 import { usePaletteSearch } from '../hooks/use-palette-search'
+import { useDomainFilter } from '../hooks/use-domain-filter'
 
 const CATEGORIES: { key: NodeCategory; translationKey: string; descKey: string }[] = [
   { key: 'sources', translationKey: 'palette.category.sources', descKey: 'palette.category.sources.desc' },
@@ -19,7 +21,8 @@ const CATEGORIES: { key: NodeCategory; translationKey: string; descKey: string }
 export function PaletteContainer() {
   const { t } = useT()
   const allNodes = getAllNodeTypes()
-  const { query, setQuery, filtered } = usePaletteSearch(allNodes)
+  const { active, isAll, toggleDomain, setAll, filtered: domainFiltered, domainCounts, domains } = useDomainFilter(allNodes)
+  const { query, setQuery, filtered } = usePaletteSearch(domainFiltered)
   const togglePalette = useUIStore((s) => s.togglePalette)
 
   return (
@@ -35,6 +38,14 @@ export function PaletteContainer() {
           </h3>
         </div>
         <PaletteSearch value={query} onChange={setQuery} />
+        <PaletteDomainFilter
+          domains={domains}
+          active={active}
+          isAll={isAll}
+          domainCounts={domainCounts}
+          onToggle={toggleDomain}
+          onAll={setAll}
+        />
       </div>
       <div className="flex-1 overflow-y-auto py-1.5">
         {CATEGORIES.map((cat) => (

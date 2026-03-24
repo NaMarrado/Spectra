@@ -6,6 +6,10 @@ import {
   registerOpticsSources, registerOpticsStructures, registerUtilityNodes,
   registerQuantumStates, registerQuantumOperators, registerQuantumSolvers,
   registerQuantumAnalysis, registerQuantumViz,
+  registerQuantumStatesExtra, registerQuantumOperatorsExtra, registerQuantumSolversExtra,
+  registerQuantumMetrics, registerQuantumCorrelation, registerQuantumSuperopsExtra,
+  registerQuantumFloquetExtra, registerQuantumEnr, registerQuantumScattering,
+  registerQuantumCv, registerQuantumSpinPhase, registerQuantumUtility,
   registerChemistryNodes, registerNumpyNodes,
 } from '@spectra/node-registry'
 import { App } from './app/app'
@@ -19,6 +23,18 @@ registerQuantumOperators()
 registerQuantumSolvers()
 registerQuantumAnalysis()
 registerQuantumViz()
+registerQuantumStatesExtra()
+registerQuantumOperatorsExtra()
+registerQuantumSolversExtra()
+registerQuantumMetrics()
+registerQuantumCorrelation()
+registerQuantumSuperopsExtra()
+registerQuantumFloquetExtra()
+registerQuantumEnr()
+registerQuantumScattering()
+registerQuantumCv()
+registerQuantumSpinPhase()
+registerQuantumUtility()
 registerChemistryNodes()
 registerNumpyNodes()
 

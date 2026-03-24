@@ -15,5 +15,11 @@
   "palette.category.structures.desc": "Physical structures (thin films, layer stacks, nanoparticles)",
   "palette.category.solvers.desc": "Simulation solvers that compute physical results",
   "palette.category.analysis.desc": "Post-processing and analysis of simulation data",
-  "palette.category.output.desc": "Visualization and export of results"
+  "palette.category.output.desc": "Visualization and export of results",
+  "palette.domains": "Domains",
+  "palette.domains_all": "All",
+  "palette.domain.quantum": "Quantum",
+  "palette.domain.optics": "Optics",
+  "palette.domain.chemistry": "Chemistry",
+  "palette.domain.numpy": "NumPy"
 }
