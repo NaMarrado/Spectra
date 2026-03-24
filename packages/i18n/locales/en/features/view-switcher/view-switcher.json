@@ -5,5 +5,16 @@
   "view_switcher.summary": "Summary",
   "view_switcher.electrical": "IV Curve",
   "view_switcher.profitability": "Profitability",
-  "view_switcher.data": "Data"
+  "view_switcher.data": "Data",
+  "view_switcher.dynamics": "Dynamics",
+  "view_switcher.quantum_state": "State",
+  "view_switcher.wigner": "Wigner",
+  "view_switcher.q_function": "Q Function",
+  "view_switcher.correlation": "Correlation",
+  "view_switcher.power_spectrum": "Power Spectrum",
+  "view_switcher.matrix": "Matrix",
+  "view_switcher.fft": "FFT",
+  "view_switcher.histogram": "Histogram",
+  "view_switcher.floquet": "Floquet",
+  "view_switcher.fit": "Fit"
 }

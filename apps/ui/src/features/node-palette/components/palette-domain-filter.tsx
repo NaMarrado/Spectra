@@ -35,7 +35,7 @@ export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onTo
     <div ref={ref} className="relative mt-1.5">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 w-full h-[28px] rounded-md px-2.5 text-[11px]"
+        className="flex items-center gap-1 w-full h-[30px] rounded-md px-2.5 text-[11px]"
         style={{
           background: 'var(--bg-base)',
           border: '1px solid var(--border-default)',

@@ -5,6 +5,9 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   base: './',
+  define: {
+    global: 'globalThis',
+  },
   resolve: {
     alias: {
       '@spectra/i18n': path.resolve(__dirname, '../../packages/i18n/src'),

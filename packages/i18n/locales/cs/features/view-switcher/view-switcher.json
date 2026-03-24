@@ -5,5 +5,16 @@
   "view_switcher.summary": "Přehled",
   "view_switcher.electrical": "IV křivka",
   "view_switcher.profitability": "Ziskovost",
-  "view_switcher.data": "Data"
+  "view_switcher.data": "Data",
+  "view_switcher.dynamics": "Dynamika",
+  "view_switcher.quantum_state": "Stav",
+  "view_switcher.wigner": "Wigner",
+  "view_switcher.q_function": "Q Funkce",
+  "view_switcher.correlation": "Korelace",
+  "view_switcher.power_spectrum": "Výkonové spektrum",
+  "view_switcher.matrix": "Matice",
+  "view_switcher.fft": "FFT",
+  "view_switcher.histogram": "Histogram",
+  "view_switcher.floquet": "Floquet",
+  "view_switcher.fit": "Fit"
 }
