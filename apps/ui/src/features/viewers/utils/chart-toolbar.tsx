@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import React, { useRef, useState, type ReactNode } from 'react'
 import { useT } from '@spectra/i18n'
 import Plotly from '../../../lib/plotly'
 
@@ -45,21 +45,21 @@ export function ChartWrapper({ children }: ChartWrapperProps) {
         className="absolute top-2 left-2 z-10 flex items-center gap-0.5 rounded-md px-1 py-0.5"
         style={{ background: 'var(--bg-deep)', backdropFilter: 'blur(6px)', border: '1px solid var(--border-subtle)' }}
       >
-        <ToolBtn tooltip={t('viewer_detail.toolbar_zoom_in')} onClick={() => scaleAxes(0.8)} icon={<IconZoomIn />} />
-        <ToolBtn tooltip={t('viewer_detail.toolbar_zoom_out')} onClick={() => scaleAxes(1.25)} icon={<IconZoomOut />} />
-        <ToolBtn tooltip={t('viewer_detail.toolbar_box_zoom')} onClick={() => { setDragMode('zoom'); relayout({ dragmode: 'zoom' }) }} active={dragMode === 'zoom'} icon={<IconBoxZoom />} />
-        <ToolBtn tooltip={t('viewer_detail.toolbar_pan')} onClick={() => { setDragMode('pan'); relayout({ dragmode: 'pan' }) }} active={dragMode === 'pan'} icon={<IconPan />} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_zoom_in')} onClick={() => scaleAxes(0.8)} icon={ICON_ZOOM_IN} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_zoom_out')} onClick={() => scaleAxes(1.25)} icon={ICON_ZOOM_OUT} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_box_zoom')} onClick={() => { setDragMode('zoom'); relayout({ dragmode: 'zoom' }) }} active={dragMode === 'zoom'} icon={ICON_BOX_ZOOM} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_pan')} onClick={() => { setDragMode('pan'); relayout({ dragmode: 'pan' }) }} active={dragMode === 'pan'} icon={ICON_PAN} />
         <Sep />
-        <ToolBtn tooltip={t('viewer_detail.toolbar_autoscale')} onClick={() => relayout({ 'xaxis.autorange': true, 'yaxis.autorange': true })} icon={<IconAutoScale />} />
-        <ToolBtn tooltip={t('viewer_detail.toolbar_reset')} onClick={() => relayout({ 'xaxis.autorange': true, 'yaxis.autorange': true, 'xaxis.range': undefined, 'yaxis.range': undefined })} icon={<IconReset />} />
-        <ToolBtn tooltip={t('viewer_detail.toolbar_spikes')} onClick={() => { const next = !spikes; setSpikes(next); relayout({ 'xaxis.showspikes': next, 'yaxis.showspikes': next }) }} active={spikes} icon={<IconSpikes />} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_autoscale')} onClick={() => relayout({ 'xaxis.autorange': true, 'yaxis.autorange': true })} icon={ICON_AUTO} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_reset')} onClick={() => relayout({ 'xaxis.autorange': true, 'yaxis.autorange': true, 'xaxis.range': undefined, 'yaxis.range': undefined })} icon={ICON_RESET} />
+        <ToolBtn tooltip={t('viewer_detail.toolbar_spikes')} onClick={() => { const next = !spikes; setSpikes(next); relayout({ 'xaxis.showspikes': next, 'yaxis.showspikes': next }) }} active={spikes} icon={ICON_SPIKES} />
       </div>
       {children}
     </div>
   )
 }
 
-function ToolBtn({ tooltip, onClick, active, icon }: { tooltip: string; onClick: () => void; active?: boolean; icon: ReactNode }) {
+const ToolBtn = React.memo(function ToolBtn({ tooltip, onClick, active, icon }: { tooltip: string; onClick: () => void; active?: boolean; icon: ReactNode }) {
   const [show, setShow] = useState(false)
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const timeout = useRef<ReturnType<typeof setTimeout>>(null)
@@ -102,7 +102,7 @@ function ToolBtn({ tooltip, onClick, active, icon }: { tooltip: string; onClick:
       )}
     </div>
   )
-}
+})
 
 function Sep() {
   return <div className="w-px h-4 mx-0.5" style={{ background: 'var(--border-subtle)' }} />
@@ -110,24 +110,10 @@ function Sep() {
 
 const S = { width: 14, height: 14, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
-function IconZoomIn() {
-  return <svg {...S}><circle cx="7" cy="7" r="4.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" /><line x1="5" y1="7" x2="9" y2="7" /><line x1="7" y1="5" x2="7" y2="9" /></svg>
-}
-function IconZoomOut() {
-  return <svg {...S}><circle cx="7" cy="7" r="4.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" /><line x1="5" y1="7" x2="9" y2="7" /></svg>
-}
-function IconBoxZoom() {
-  return <svg {...S}><rect x="2" y="2" width="12" height="12" rx="1" strokeDasharray="2 2" /><line x1="5" y1="5" x2="11" y2="11" /><polyline points="8,5 5,5 5,8" /></svg>
-}
-function IconPan() {
-  return <svg {...S}><line x1="8" y1="2" x2="8" y2="14" /><line x1="2" y1="8" x2="14" y2="8" /><polyline points="6,4 8,2 10,4" /><polyline points="6,12 8,14 10,12" /><polyline points="4,6 2,8 4,10" /><polyline points="12,6 14,8 12,10" /></svg>
-}
-function IconAutoScale() {
-  return <svg {...S}><polyline points="2,6 2,2 6,2" /><polyline points="10,2 14,2 14,6" /><polyline points="14,10 14,14 10,14" /><polyline points="6,14 2,14 2,10" /><rect x="5" y="5" width="6" height="6" rx="1" /></svg>
-}
-function IconReset() {
-  return <svg {...S}><path d="M3,8 A5,5 0 1,1 4.5,12" /><polyline points="1,6 3,8 5,6" /></svg>
-}
-function IconSpikes() {
-  return <svg {...S}><line x1="8" y1="1" x2="8" y2="15" strokeDasharray="2 2" /><line x1="1" y1="8" x2="15" y2="8" strokeDasharray="2 2" /><circle cx="8" cy="8" r="2" /></svg>
-}
+const ICON_ZOOM_IN = <svg {...S}><circle cx="7" cy="7" r="4.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" /><line x1="5" y1="7" x2="9" y2="7" /><line x1="7" y1="5" x2="7" y2="9" /></svg>
+const ICON_ZOOM_OUT = <svg {...S}><circle cx="7" cy="7" r="4.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" /><line x1="5" y1="7" x2="9" y2="7" /></svg>
+const ICON_BOX_ZOOM = <svg {...S}><rect x="2" y="2" width="12" height="12" rx="1" strokeDasharray="2 2" /><line x1="5" y1="5" x2="11" y2="11" /><polyline points="8,5 5,5 5,8" /></svg>
+const ICON_PAN = <svg {...S}><line x1="8" y1="2" x2="8" y2="14" /><line x1="2" y1="8" x2="14" y2="8" /><polyline points="6,4 8,2 10,4" /><polyline points="6,12 8,14 10,12" /><polyline points="4,6 2,8 4,10" /><polyline points="12,6 14,8 12,10" /></svg>
+const ICON_AUTO = <svg {...S}><polyline points="2,6 2,2 6,2" /><polyline points="10,2 14,2 14,6" /><polyline points="14,10 14,14 10,14" /><polyline points="6,14 2,14 2,10" /><rect x="5" y="5" width="6" height="6" rx="1" /></svg>
+const ICON_RESET = <svg {...S}><path d="M3,8 A5,5 0 1,1 4.5,12" /><polyline points="1,6 3,8 5,6" /></svg>
+const ICON_SPIKES = <svg {...S}><line x1="8" y1="1" x2="8" y2="15" strokeDasharray="2 2" /><line x1="1" y1="8" x2="15" y2="8" strokeDasharray="2 2" /><circle cx="8" cy="8" r="2" /></svg>

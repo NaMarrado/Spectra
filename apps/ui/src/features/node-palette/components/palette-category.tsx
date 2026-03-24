@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import type { NodeTypeDefinition } from '@spectra/graph-engine'
 import { PaletteItem } from './palette-item'
 import { PaletteTooltip } from './palette-tooltip'
@@ -10,7 +10,7 @@ interface PaletteCategoryProps {
   tooltip?: string
 }
 
-export function PaletteCategory({ name, color, nodes, tooltip }: PaletteCategoryProps) {
+export const PaletteCategory = React.memo(function PaletteCategory({ name, color, nodes, tooltip }: PaletteCategoryProps) {
   const [open, setOpen] = useState(true)
 
   if (nodes.length === 0) return null
@@ -42,4 +42,4 @@ export function PaletteCategory({ name, color, nodes, tooltip }: PaletteCategory
       )}
     </div>
   )
-}
+})

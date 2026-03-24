@@ -1,4 +1,4 @@
-import type { DragEvent } from 'react'
+import React, { type DragEvent } from 'react'
 import type { NodeTypeDefinition } from '@spectra/graph-engine'
 import { useT } from '@spectra/i18n'
 import { PaletteTooltip } from './palette-tooltip'
@@ -8,7 +8,7 @@ interface PaletteItemProps {
   color: string
 }
 
-export function PaletteItem({ node, color }: PaletteItemProps) {
+export const PaletteItem = React.memo(function PaletteItem({ node, color }: PaletteItemProps) {
   const { t } = useT()
   const onDragStart = (event: DragEvent) => {
     event.dataTransfer.setData('application/spectra-node-type', node.id)
@@ -38,4 +38,4 @@ export function PaletteItem({ node, color }: PaletteItemProps) {
       </div>
     </PaletteTooltip>
   )
-}
+})

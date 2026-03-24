@@ -70,13 +70,13 @@ export const useGraphStore = create<GraphState>((set, get) => ({
       style: { stroke: color, strokeWidth: 2.5 },
       animated: false,
     }
-    set({ edges: [...s.edges, edge], past: [...s.past, snapshot], future: [], canUndo: true, canRedo: false })
+    set({ edges: [...s.edges, edge], past: [...s.past, snapshot].slice(-50), future: [], canUndo: true, canRedo: false })
   },
 
   addNode: (node) => {
     const s = get()
     const snapshot = saveSnapshot(s)
-    set({ nodes: [...s.nodes, node], past: [...s.past, snapshot], future: [], canUndo: true, canRedo: false })
+    set({ nodes: [...s.nodes, node], past: [...s.past, snapshot].slice(-50), future: [], canUndo: true, canRedo: false })
   },
 
   removeNode: (id) => {
@@ -86,7 +86,7 @@ export const useGraphStore = create<GraphState>((set, get) => ({
       nodes: s.nodes.filter((n) => n.id !== id),
       edges: s.edges.filter((e) => e.source !== id && e.target !== id),
       selectedNodeId: s.selectedNodeId === id ? null : s.selectedNodeId,
-      past: [...s.past, snapshot],
+      past: [...s.past, snapshot].slice(-50),
       future: [],
       canUndo: true,
       canRedo: false,
@@ -106,7 +106,7 @@ export const useGraphStore = create<GraphState>((set, get) => ({
           ? { ...n, data: { ...n.data, paramValues: { ...(n.data.paramValues as Record<string, unknown>), [paramName]: value } } }
           : n
       ),
-      past: [...s.past, snapshot],
+      past: [...s.past, snapshot].slice(-50),
       future: [],
       canUndo: true,
       canRedo: false,
@@ -184,7 +184,7 @@ export const useGraphStore = create<GraphState>((set, get) => ({
       nodes: [...remainingNodes, groupNode],
       edges: [...remainingEdges, ...rewiredEdgesIn, ...rewiredEdgesOut],
       selectedNodeId: group.id,
-      past: [...s.past, snapshot],
+      past: [...s.past, snapshot].slice(-50),
       future: [],
       canUndo: true,
       canRedo: false,
@@ -231,7 +231,7 @@ export const useGraphStore = create<GraphState>((set, get) => ({
       nodes: [...otherNodes, ...restoredNodes],
       edges: [...otherEdges, ...restoredEdges, ...rewired],
       selectedNodeId: null,
-      past: [...s.past, snapshot],
+      past: [...s.past, snapshot].slice(-50),
       future: [],
       canUndo: true,
       canRedo: false,

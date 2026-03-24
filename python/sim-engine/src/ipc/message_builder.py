@@ -1,16 +1,31 @@
 import json
 import sys
 import os
+import struct
 
-# Open direct file descriptor to stdout fd (1) — bypasses sys.stdout redirect
-# This ensures NDJSON always goes to real stdout even if sys.stdout is redirected
-_ipc_out = os.fdopen(os.dup(1), 'w')
+try:
+    import msgpack
+    HAS_MSGPACK = True
+except ImportError:
+    HAS_MSGPACK = False
+
+_ipc_out = os.fdopen(os.dup(1), 'wb')
+
+BINARY_HEADER = b'\x00MSPK'
+SIZE_THRESHOLD = 4096
 
 
 def send(msg: dict):
-    line = json.dumps(msg, default=str)
-    _ipc_out.write(line + "\n")
-    _ipc_out.flush()
+    json_line = json.dumps(msg, default=str)
+    if HAS_MSGPACK and len(json_line) > SIZE_THRESHOLD:
+        packed = msgpack.packb(msg, default=str, use_bin_type=True)
+        _ipc_out.write(BINARY_HEADER)
+        _ipc_out.write(struct.pack('>I', len(packed)))
+        _ipc_out.write(packed)
+        _ipc_out.flush()
+    else:
+        _ipc_out.write((json_line + "\n").encode('utf-8'))
+        _ipc_out.flush()
 
 
 def send_pong(request_id: str):

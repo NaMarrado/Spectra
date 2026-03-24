@@ -8,6 +8,17 @@ export default defineConfig({
   define: {
     global: 'globalThis',
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-plotly': ['plotly.js/lib/core', 'plotly.js/lib/scatter', 'plotly.js/lib/bar', 'plotly.js/lib/heatmap', 'plotly.js/lib/contour', 'plotly.js/lib/scatter3d', 'plotly.js/lib/surface', 'plotly.js/lib/mesh3d', 'react-plotly.js/factory'],
+          'vendor-reactflow': ['@xyflow/react'],
+          'vendor-react': ['react', 'react-dom', 'zustand'],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@spectra/i18n': path.resolve(__dirname, '../../packages/i18n/src'),

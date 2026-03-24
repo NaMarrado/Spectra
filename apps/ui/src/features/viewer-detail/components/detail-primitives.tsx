@@ -1,21 +1,21 @@
-import { useCallback, useState, useRef, useEffect } from 'react'
+import React, { useCallback, useState, useRef, useEffect } from 'react'
 import { useT } from '@spectra/i18n'
 import { useSimulationStore } from '../../../stores/simulation-store'
 import { useViewerStore } from '../../../stores/viewer-store'
 import Plotly from '../../../lib/plotly'
 
-export function SectionLabel({ text }: { text: string }) {
+export const SectionLabel = React.memo(function SectionLabel({ text }: { text: string }) {
   return <div className="text-[11px] font-semibold uppercase tracking-widest pt-2" style={{ color: 'var(--text-muted)' }}>{text}</div>
-}
+})
 
-export function DetailRow({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
+export const DetailRow = React.memo(function DetailRow({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div className="flex justify-between text-[11px] font-mono">
       <span style={{ color: 'var(--text-muted)' }}>{label}</span>
       <span style={{ color: highlight ? 'var(--node-source)' : 'var(--text-primary)' }}>{value}</span>
     </div>
   )
-}
+})
 
 export function ExportBtn({ label, onClick }: { label: string; onClick: () => void }) {
   return (

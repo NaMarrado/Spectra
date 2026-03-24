@@ -1,40 +1,24 @@
+import { lazy, Suspense } from 'react'
 import { useViewerStore } from '../../../stores/viewer-store'
-import { SpectrumViewer } from '../spectrum-viewer/components/spectrum-viewer'
-import { ImageViewer } from '../image-viewer/components/image-viewer'
-import { SummaryViewer } from '../summary-viewer/components/summary-viewer'
-import { ElectricalViewer } from '../electrical-viewer/components/electrical-viewer'
-import { ProfitabilityViewer } from '../profitability-viewer/components/profitability-viewer'
-import { DataViewer } from '../data-viewer/components/data-viewer'
-import { DynamicsViewer } from '../dynamics-viewer/components/dynamics-viewer'
-import { QuantumStateViewer } from '../quantum-state-viewer/components/quantum-state-viewer'
-import { WignerViewer } from '../wigner-viewer/components/wigner-viewer'
-import { QFunctionViewer } from '../q-function-viewer/components/q-function-viewer'
-import { CorrelationViewer } from '../correlation-viewer/components/correlation-viewer'
-import { PowerSpectrumViewer } from '../power-spectrum-viewer/components/power-spectrum-viewer'
-import { MatrixViewer } from '../matrix-viewer/components/matrix-viewer'
-import { FFTViewer } from '../fft-viewer/components/fft-viewer'
-import { HistogramViewer } from '../histogram-viewer/components/histogram-viewer'
-import { FloquetViewer } from '../floquet-viewer/components/floquet-viewer'
-import { FitViewer } from '../fit-viewer/components/fit-viewer'
 
-const VIEWERS: Record<string, React.ComponentType> = {
-  spectrum: SpectrumViewer,
-  layers: ImageViewer,
-  summary: SummaryViewer,
-  electrical: ElectricalViewer,
-  profitability: ProfitabilityViewer,
-  data: DataViewer,
-  dynamics: DynamicsViewer,
-  'quantum-state': QuantumStateViewer,
-  wigner: WignerViewer,
-  'q-function': QFunctionViewer,
-  correlation: CorrelationViewer,
-  'power-spectrum': PowerSpectrumViewer,
-  matrix: MatrixViewer,
-  fft: FFTViewer,
-  histogram: HistogramViewer,
-  floquet: FloquetViewer,
-  fit: FitViewer,
+const VIEWERS: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
+  spectrum: lazy(() => import('../spectrum-viewer/components/spectrum-viewer').then((m) => ({ default: m.SpectrumViewer }))),
+  layers: lazy(() => import('../image-viewer/components/image-viewer').then((m) => ({ default: m.ImageViewer }))),
+  summary: lazy(() => import('../summary-viewer/components/summary-viewer').then((m) => ({ default: m.SummaryViewer }))),
+  electrical: lazy(() => import('../electrical-viewer/components/electrical-viewer').then((m) => ({ default: m.ElectricalViewer }))),
+  profitability: lazy(() => import('../profitability-viewer/components/profitability-viewer').then((m) => ({ default: m.ProfitabilityViewer }))),
+  data: lazy(() => import('../data-viewer/components/data-viewer').then((m) => ({ default: m.DataViewer }))),
+  dynamics: lazy(() => import('../dynamics-viewer/components/dynamics-viewer').then((m) => ({ default: m.DynamicsViewer }))),
+  'quantum-state': lazy(() => import('../quantum-state-viewer/components/quantum-state-viewer').then((m) => ({ default: m.QuantumStateViewer }))),
+  wigner: lazy(() => import('../wigner-viewer/components/wigner-viewer').then((m) => ({ default: m.WignerViewer }))),
+  'q-function': lazy(() => import('../q-function-viewer/components/q-function-viewer').then((m) => ({ default: m.QFunctionViewer }))),
+  correlation: lazy(() => import('../correlation-viewer/components/correlation-viewer').then((m) => ({ default: m.CorrelationViewer }))),
+  'power-spectrum': lazy(() => import('../power-spectrum-viewer/components/power-spectrum-viewer').then((m) => ({ default: m.PowerSpectrumViewer }))),
+  matrix: lazy(() => import('../matrix-viewer/components/matrix-viewer').then((m) => ({ default: m.MatrixViewer }))),
+  fft: lazy(() => import('../fft-viewer/components/fft-viewer').then((m) => ({ default: m.FFTViewer }))),
+  histogram: lazy(() => import('../histogram-viewer/components/histogram-viewer').then((m) => ({ default: m.HistogramViewer }))),
+  floquet: lazy(() => import('../floquet-viewer/components/floquet-viewer').then((m) => ({ default: m.FloquetViewer }))),
+  fit: lazy(() => import('../fit-viewer/components/fit-viewer').then((m) => ({ default: m.FitViewer }))),
 }
 
 export function ViewerContainer() {
@@ -45,7 +29,9 @@ export function ViewerContainer() {
 
   return (
     <div className="h-full w-full flex flex-col viewer-no-focus" style={{ background: 'var(--bg-base)' }}>
-      <Viewer />
+      <Suspense fallback={null}>
+        <Viewer />
+      </Suspense>
     </div>
   )
 }

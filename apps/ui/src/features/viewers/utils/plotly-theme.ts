@@ -1,14 +1,20 @@
 import { useMemo, useRef } from 'react'
 import { useViewerStore } from '../../../stores/viewer-store'
 
+let _themeCache: { bg: string; text: string; grid: string } | null = null
+
 function readThemeColors() {
+  if (_themeCache) return _themeCache
   const style = getComputedStyle(document.documentElement)
-  return {
+  _themeCache = {
     bg: style.getPropertyValue('--bg-base').trim() || '#141418',
     text: style.getPropertyValue('--text-secondary').trim() || '#a0a0a8',
     grid: style.getPropertyValue('--border-subtle').trim() || '#2a2a30',
   }
+  return _themeCache
 }
+
+export function invalidateThemeCache() { _themeCache = null }
 
 export function getPlotlyLayout(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   const { bg, text, grid } = readThemeColors()

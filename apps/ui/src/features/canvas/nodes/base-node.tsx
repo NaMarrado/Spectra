@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import React, { useMemo } from 'react'
 import type { NodeProps } from '@xyflow/react'
 import { NodeHeader } from './node-header'
 import { NodePort } from './node-port'
@@ -7,7 +7,7 @@ import { CATEGORY_COLORS } from '@spectra/graph-engine'
 import { useGraphStore } from '../../../stores/graph-store'
 import { useT } from '@spectra/i18n'
 
-export function BaseNode({ id, data, selected }: NodeProps) {
+export const BaseNode = React.memo(function BaseNode({ id, data, selected }: NodeProps) {
   const typeDef = getNodeType(data.typeId as string)
   const setSelectedNode = useGraphStore((s) => s.setSelectedNode)
   const edges = useGraphStore((s) => s.edges)
@@ -65,4 +65,4 @@ export function BaseNode({ id, data, selected }: NodeProps) {
       </div>
     </div>
   )
-}
+})
