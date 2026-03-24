@@ -120,15 +120,18 @@ These appear as "magic numbers" but are standard unit conversions:
 
 ## Libraries Used (source of truth)
 
-| Library | What it provides | Handler(s) |
-|---|---|---|
-| Solcore | Solar cell solver, AM1.5G spectrum, material database (SOPRA) | `electrical_output.py`, `solar_spectrum.py`, `material.py` |
-| tmm | Transfer Matrix Method (CPU) | `tmm_solver.py` (CPU path) |
-| CuPy + cuBLAS | GPU matrix operations | `tmm_solver.py` (GPU path), `dssc_solver.py` |
-| QuTiP | Lindblad master equation solver | `coherent_transport.py` |
-| scipy | ODE solver (solve_ivp), physical constants (R) | `kinetics_solver.py`, `thermodynamics.py` |
-| refidx | refractiveindex.info database (ITO, Bi2Te3) | `material.py` |
-| PubChemPy | PubChem molecular data (NIH) | `molecule.py` |
-| matplotlib | Plot/image generation | `layer_visualizer.py` |
-| S4 | RCWA solver for periodic nanostructures | Available, not yet used in handlers |
-| nvmath-python | NVIDIA GPU math library | Available for future optimization |
+| Library | What it provides | Handler(s) | Coverage |
+|---|---|---|---|
+| Solcore | Solar cell solver, AM1.5G spectrum, material database (SOPRA) | `electrical_output.py`, `solar_spectrum.py`, `material.py` | 30% |
+| tmm | Transfer Matrix Method (CPU) | `tmm_solver.py` (CPU path) | 100% |
+| CuPy + cuBLAS | GPU matrix operations | `tmm_solver.py` (GPU path), `dssc_solver.py` | 20% |
+| QuTiP 5.2 | Full quantum mechanics — 198 handlers covering states, operators, solvers, analysis, gates, optimal control, correlation, spectroscopy, Floquet, ENR, scattering, CV | 198 handlers in `plugins/quantum/python/handlers/` | 100% |
+| qutip-qtrl | GRAPE/CRAB optimal control | `grape_node.py`, `crab_node.py` | 100% |
+| numpy | Linear algebra, FFT, statistics, random, polynomial | 22 handlers in `plugins/numpy/python/handlers/` | 100% |
+| scipy | ODE solver (solve_ivp), physical constants (R) | `kinetics_solver.py`, `thermodynamics.py` | 10% |
+| refidx | refractiveindex.info database (ITO, Bi2Te3) | `material.py` | 100% |
+| PubChemPy | PubChem molecular data (NIH) | `molecule.py` | 30% |
+| matplotlib | Plot/image generation | `layer_visualizer.py`, `bloch_sphere_plot.py`, `wigner_plot.py`, `hinton_plot.py`, `population_plot.py`, `matrix_histogram.py` | 100% |
+| S4 | RCWA solver for periodic nanostructures | Available, not yet used in handlers | 0% |
+| pymatgen | Crystal structures, band diagrams | Available, not yet used in handlers | 0% |
+| nvmath-python | NVIDIA GPU math library | Available for future optimization | 0% |
