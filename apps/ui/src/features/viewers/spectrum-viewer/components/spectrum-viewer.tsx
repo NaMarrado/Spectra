@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { Plot } from '../../../../lib/plot-component'
-import { getPlotlyLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
 import { useT } from '@spectra/i18n'
 import { useSpectrumData, type SpectrumPoint } from '../hooks/use-spectrum-data'
 import { useViewerStore } from '../../../../stores/viewer-store'
@@ -36,6 +36,11 @@ export function SpectrumViewer() {
   const [showReflection, setShowReflection] = useState(true)
   const chartRange = useViewerStore((s) => s.chartRange)
 
+  const layout = useStableLayout({
+    xaxis: { title: t('results.chart.x_label') },
+    yaxis: { title: t('results.chart.y_label'), range: [chartRange.yMin ?? 0, chartRange.yMax ?? 100] },
+  })
+
   const processedData = useMemo(() => {
     if (!spectrumData) return null
     let data = spectrumData.data
@@ -45,6 +50,19 @@ export function SpectrumViewer() {
     return data
   }, [spectrumData, chartRange.xMin, chartRange.xMax, chartRange.step])
 
+  const traces = useMemo(() => {
+    if (!processedData) return []
+    const result: Plotly.Data[] = []
+    const wl = processedData.map((d) => d.wavelength)
+    if (showAbsorption) {
+      result.push({ x: wl, y: processedData.map((d) => d.absorption), type: 'scatter', mode: 'lines', name: t('results.chart.absorption'), line: { color: 'var(--node-solver)', width: 2 } })
+    }
+    if (showReflection) {
+      result.push({ x: wl, y: processedData.map((d) => d.reflection), type: 'scatter', mode: 'lines', name: t('results.chart.reflection'), line: { color: 'var(--node-material)', width: 2 } })
+    }
+    return result
+  }, [processedData, showAbsorption, showReflection, t])
+
   if (!spectrumData || !processedData) {
     return (
       <div className="flex-1 flex items-center justify-center">
@@ -52,21 +70,6 @@ export function SpectrumViewer() {
       </div>
     )
   }
-
-  const wl = processedData.map((d) => d.wavelength)
-  const traces: Plotly.Data[] = []
-
-  if (showAbsorption) {
-    traces.push({ x: wl, y: processedData.map((d) => d.absorption), type: 'scatter', mode: 'lines', name: t('results.chart.absorption'), line: { color: 'var(--node-solver)', width: 2 } })
-  }
-  if (showReflection) {
-    traces.push({ x: wl, y: processedData.map((d) => d.reflection), type: 'scatter', mode: 'lines', name: t('results.chart.reflection'), line: { color: 'var(--node-material)', width: 2 } })
-  }
-
-  const layout = getPlotlyLayout({
-    xaxis: { title: t('results.chart.x_label') },
-    yaxis: { title: t('results.chart.y_label'), range: [chartRange.yMin ?? 0, chartRange.yMax ?? 100] },
-  })
 
   return (
     <div className="flex-1 flex flex-col" tabIndex={-1} style={{ outline: 'none' }}>
@@ -80,7 +83,7 @@ export function SpectrumViewer() {
           layout={layout as Partial<Plotly.Layout>}
           config={PLOTLY_CONFIG}
           useResizeHandler
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: '100%', height: '100%', minHeight: 300, background: 'var(--bg-base)' }}
         />
       </div>
     </div>

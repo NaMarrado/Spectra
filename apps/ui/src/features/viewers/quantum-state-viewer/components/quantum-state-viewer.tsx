@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useT } from '@spectra/i18n'
 import { Plot } from '../../../../lib/plot-component'
-import { getPlotlyLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
 import { useQuantumStateData } from '../hooks/use-quantum-state-data'
 
 export function QuantumStateViewer() {
@@ -9,11 +9,15 @@ export function QuantumStateViewer() {
   const data = useQuantumStateData()
   const [view, setView] = useState<'real' | 'imag' | 'magnitude'>('magnitude')
 
+  const layout = useStableLayout({ yaxis: { autorange: 'reversed' } })
+
+  const traces = useMemo(() => {
+    if (!data) return []
+    const matrix = view === 'real' ? data.data_real : view === 'imag' ? data.data_imag : data.data_real.map((row, i) => row.map((v, j) => Math.sqrt(v * v + data.data_imag[i][j] * data.data_imag[i][j])))
+    return [{ z: matrix, type: 'heatmap', colorscale: 'RdBu', reversescale: true }]
+  }, [data, view])
+
   if (!data) return <div className="flex-1 flex items-center justify-center"><p className="text-sm" style={{ color: 'var(--text-muted)' }}>{t('results.empty')}</p></div>
-
-  const matrix = view === 'real' ? data.data_real : view === 'imag' ? data.data_imag : data.data_real.map((row, i) => row.map((v, j) => Math.sqrt(v * v + data.data_imag[i][j] * data.data_imag[i][j])))
-
-  const traces: Plotly.Data[] = [{ z: matrix, type: 'heatmap', colorscale: 'RdBu', reversescale: true }]
 
   return (
     <div className="flex-1 flex flex-col">
@@ -22,8 +26,8 @@ export function QuantumStateViewer() {
           <button key={v} onClick={() => setView(v)} className="h-6 px-2 rounded text-[10px] font-medium" style={{ background: view === v ? 'var(--bg-hover)' : 'transparent', color: view === v ? 'var(--text-primary)' : 'var(--text-muted)' }}>{v}</button>
         ))}
       </div>
-      <div className="flex-1 p-4">
-        <Plot data={traces} layout={getPlotlyLayout({ yaxis: { autorange: 'reversed' } }) as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
+      <div className="flex-1 p-4" style={{ minHeight: 300, background: 'var(--bg-base)' }}>
+        <Plot data={traces} layout={layout as Partial<Plotly.Layout>} config={PLOTLY_CONFIG} useResizeHandler style={{ width: '100%', height: '100%' }} />
       </div>
     </div>
   )

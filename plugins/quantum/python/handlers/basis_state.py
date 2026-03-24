@@ -13,7 +13,8 @@ def handle_basis_state(params, inputs, request_id):
             'type': 'ket',
             'dims': state.dims,
             'shape': list(state.shape),
-            'data': state.full().tolist(),
+            'data_real': np.real(state.full()).tolist(),
+            'data_imag': np.imag(state.full()).tolist(),
             'N': N,
             'n': n,
         }

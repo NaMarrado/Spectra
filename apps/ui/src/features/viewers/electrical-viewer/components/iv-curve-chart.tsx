@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Plot } from '../../../../lib/plot-component'
-import { getPlotlyLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
+import { useStableLayout, PLOTLY_CONFIG } from '../../utils/plotly-theme'
 import { useT } from '@spectra/i18n'
 import type { ElectricalData } from '../hooks/use-electrical-data'
 import { useViewerStore } from '../../../../stores/viewer-store'
@@ -12,6 +12,13 @@ interface IVCurveChartProps {
 export function IVCurveChart({ data }: IVCurveChartProps) {
   const { t } = useT()
   const chartRange = useViewerStore((s) => s.chartRange)
+
+  const layout = useStableLayout({
+    xaxis: { title: t('viewers.chart.voltage') },
+    yaxis: { title: t('viewers.chart.current_unit'), side: 'left' },
+    yaxis2: { title: t('viewers.chart.power_unit'), side: 'right', overlaying: 'y' },
+    shapes: [{ type: 'line', x0: 0, x1: 1, xref: 'paper', y0: 0, y1: 0, yref: 'y', line: { color: 'var(--border-default)', dash: 'dash' } }],
+  })
 
   const curveData = useMemo(() => {
     const points: { voltage: number; current: number; power: number }[] = []
@@ -33,19 +40,13 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
     return d
   }, [curveData, chartRange.xMin, chartRange.xMax])
 
-  const voltage = filtered.map((d) => d.voltage)
-
-  const traces: Plotly.Data[] = [
-    { x: voltage, y: filtered.map((d) => d.current), type: 'scatter', mode: 'lines', name: t('viewers.chart.current'), line: { color: 'var(--node-solver)', width: 2 }, yaxis: 'y' },
-    { x: voltage, y: filtered.map((d) => d.power), type: 'scatter', mode: 'lines', name: t('viewers.chart.power'), line: { color: 'var(--node-source)', width: 2 }, yaxis: 'y2' },
-  ]
-
-  const layout = getPlotlyLayout({
-    xaxis: { title: t('viewers.chart.voltage') },
-    yaxis: { title: t('viewers.chart.current_unit'), side: 'left' },
-    yaxis2: { title: t('viewers.chart.power_unit'), side: 'right', overlaying: 'y' },
-    shapes: [{ type: 'line', x0: 0, x1: 1, xref: 'paper', y0: 0, y1: 0, yref: 'y', line: { color: 'var(--border-default)', dash: 'dash' } }],
-  })
+  const traces = useMemo(() => {
+    const voltage = filtered.map((d) => d.voltage)
+    return [
+      { x: voltage, y: filtered.map((d) => d.current), type: 'scatter', mode: 'lines', name: t('viewers.chart.current'), line: { color: 'var(--node-solver)', width: 2 }, yaxis: 'y' },
+      { x: voltage, y: filtered.map((d) => d.power), type: 'scatter', mode: 'lines', name: t('viewers.chart.power'), line: { color: 'var(--node-source)', width: 2 }, yaxis: 'y2' },
+    ]
+  }, [filtered, t])
 
   return (
     <Plot
@@ -53,7 +54,7 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
       layout={layout as Partial<Plotly.Layout>}
       config={PLOTLY_CONFIG}
       useResizeHandler
-      style={{ width: '100%', height: '100%' }}
+      style={{ width: '100%', height: '100%', minHeight: 300, background: 'var(--bg-base)' }}
     />
   )
 }

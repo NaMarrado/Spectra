@@ -6,6 +6,17 @@ import { ElectricalDetail } from './electrical-detail'
 import { ProfitabilityDetail } from './profitability-detail'
 import { SummaryDetail } from './summary-detail'
 import { DataDetail } from './data-detail'
+import { DynamicsDetail } from './dynamics-detail'
+import { WignerDetail } from './wigner-detail'
+import { QFunctionDetail } from './q-function-detail'
+import { CorrelationDetail } from './correlation-detail'
+import { PowerSpectrumDetail } from './power-spectrum-detail'
+import { MatrixDetail } from './matrix-detail'
+import { FFTDetail } from './fft-detail'
+import { HistogramDetail } from './histogram-detail'
+import { FloquetDetail } from './floquet-detail'
+import { FitDetail } from './fit-detail'
+import { QuantumStateDetail } from './quantum-state-detail'
 
 const DETAILS: Record<string, React.ComponentType> = {
   spectrum: SpectrumDetail,
@@ -14,6 +25,17 @@ const DETAILS: Record<string, React.ComponentType> = {
   profitability: ProfitabilityDetail,
   summary: SummaryDetail,
   data: DataDetail,
+  dynamics: DynamicsDetail,
+  wigner: WignerDetail,
+  'q-function': QFunctionDetail,
+  correlation: CorrelationDetail,
+  'power-spectrum': PowerSpectrumDetail,
+  matrix: MatrixDetail,
+  fft: FFTDetail,
+  histogram: HistogramDetail,
+  floquet: FloquetDetail,
+  fit: FitDetail,
+  'quantum-state': QuantumStateDetail,
 }
 
 interface ViewerDetailPanelProps {
