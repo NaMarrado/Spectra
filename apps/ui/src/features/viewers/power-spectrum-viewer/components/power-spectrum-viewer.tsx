@@ -19,7 +19,7 @@ export function PowerSpectrumViewer() {
   const traces = useMemo<Plotly.Data[]>(() => {
     let w = data.wlist, s = data.spectrum
     if (step && step > 0) { const r = interpolate1D(w, [s], step); w = r.x; s = r.ys[0] }
-    return [{ x: w, y: s, type: 'scatter', mode: 'lines', name: 'S(\u03C9)', line: { color: '#4a90d9', width: 2 } }]
+    return [{ x: w, y: s, type: 'scattergl', mode: 'lines', name: 'S(\u03C9)', line: { color: '#4a90d9', width: 2 } }]
   }, [data, step])
 
   return (

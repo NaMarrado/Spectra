@@ -129,6 +129,7 @@ export function CanvasContainer() {
         panOnDrag={[0, 1]}
         selectionOnDrag={false}
         multiSelectionKeyCode="Shift"
+        onlyRenderVisibleElements
         proOptions={{ hideAttribution: true }}
         className="spectra-flow"
       >

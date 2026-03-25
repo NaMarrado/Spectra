@@ -29,8 +29,8 @@ export function FFTViewer() {
       freq = r.x; mag = r.ys[0]; ph = r.ys[1]
     }
     return [
-      { x: freq, y: mag, type: 'scatter', mode: 'lines', name: 'Magnitude', line: { color: '#4a90d9', width: 2 }, xaxis: 'x', yaxis: 'y' },
-      { x: freq, y: ph, type: 'scatter', mode: 'lines', name: 'Phase', line: { color: '#d94a4a', width: 2 }, xaxis: 'x2', yaxis: 'y2' },
+      { x: freq, y: mag, type: 'scattergl', mode: 'lines', name: 'Magnitude', line: { color: '#4a90d9', width: 2 }, xaxis: 'x', yaxis: 'y' },
+      { x: freq, y: ph, type: 'scattergl', mode: 'lines', name: 'Phase', line: { color: '#d94a4a', width: 2 }, xaxis: 'x2', yaxis: 'y2' },
     ]
   }, [data, step])
 

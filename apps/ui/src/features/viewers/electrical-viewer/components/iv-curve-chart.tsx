@@ -44,8 +44,8 @@ export function IVCurveChart({ data }: IVCurveChartProps) {
   const traces = useMemo(() => {
     const voltage = filtered.map((d) => d.voltage)
     return [
-      { x: voltage, y: filtered.map((d) => d.current), type: 'scatter', mode: 'lines', name: t('viewers.chart.current'), line: { color: 'var(--node-solver)', width: 2 }, yaxis: 'y' },
-      { x: voltage, y: filtered.map((d) => d.power), type: 'scatter', mode: 'lines', name: t('viewers.chart.power'), line: { color: 'var(--node-source)', width: 2 }, yaxis: 'y2' },
+      { x: voltage, y: filtered.map((d) => d.current), type: 'scattergl', mode: 'lines', name: t('viewers.chart.current'), line: { color: 'var(--node-solver)', width: 2 }, yaxis: 'y' },
+      { x: voltage, y: filtered.map((d) => d.power), type: 'scattergl', mode: 'lines', name: t('viewers.chart.power'), line: { color: 'var(--node-source)', width: 2 }, yaxis: 'y2' },
     ]
   }, [filtered, t])
 

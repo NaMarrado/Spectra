@@ -21,10 +21,10 @@ export function DynamicsViewer() {
 
     if (step && step > 0) {
       const { x, ys } = interpolate1D(times, stateArrays, step)
-      return ys.map((y, i) => ({ x, y, type: 'scatter' as const, mode: 'lines' as const, name: `|${i}\u27E9`, line: { color: TRACE_COLORS[i % TRACE_COLORS.length], width: 2 } }))
+      return ys.map((y, i) => ({ x, y, type: 'scattergl' as const, mode: 'lines' as const, name: `|${i}\u27E9`, line: { color: TRACE_COLORS[i % TRACE_COLORS.length], width: 2 } }))
     }
 
-    return stateArrays.map((y, i) => ({ x: times, y, type: 'scatter' as const, mode: 'lines' as const, name: `|${i}\u27E9`, line: { color: TRACE_COLORS[i % TRACE_COLORS.length], width: 2 } }))
+    return stateArrays.map((y, i) => ({ x: times, y, type: 'scattergl' as const, mode: 'lines' as const, name: `|${i}\u27E9`, line: { color: TRACE_COLORS[i % TRACE_COLORS.length], width: 2 } }))
   }, [data, step])
 
   if (!data) return <div className="flex-1 flex items-center justify-center"><p className="text-sm" style={{ color: 'var(--text-muted)' }}>{t('results.empty')}</p></div>

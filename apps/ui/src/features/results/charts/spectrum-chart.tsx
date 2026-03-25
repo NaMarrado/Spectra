@@ -21,8 +21,8 @@ export function SpectrumChart() {
     if (!spectrumData || spectrumData.length === 0) return []
     const wl = spectrumData.map((d) => d.wavelength)
     return [
-      { x: wl, y: spectrumData.map((d) => d.absorption), type: 'scatter', mode: 'lines', name: t('results.chart.absorption'), line: { color: 'var(--node-solver)', width: 2 } },
-      { x: wl, y: spectrumData.map((d) => d.reflection), type: 'scatter', mode: 'lines', name: t('results.chart.reflection'), line: { color: 'var(--node-material)', width: 2 } },
+      { x: wl, y: spectrumData.map((d) => d.absorption), type: 'scattergl', mode: 'lines', name: t('results.chart.absorption'), line: { color: 'var(--node-solver)', width: 2 } },
+      { x: wl, y: spectrumData.map((d) => d.reflection), type: 'scattergl', mode: 'lines', name: t('results.chart.reflection'), line: { color: 'var(--node-material)', width: 2 } },
     ]
   }, [spectrumData, t])
 

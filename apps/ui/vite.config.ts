@@ -12,7 +12,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-plotly': ['plotly.js/lib/core', 'plotly.js/lib/scatter', 'plotly.js/lib/bar', 'plotly.js/lib/heatmap', 'plotly.js/lib/contour', 'plotly.js/lib/scatter3d', 'plotly.js/lib/surface', 'plotly.js/lib/mesh3d', 'react-plotly.js/factory'],
+          'vendor-plotly': ['plotly.js/lib/core', 'plotly.js/lib/scatter', 'plotly.js/lib/bar', 'plotly.js/lib/heatmap', 'plotly.js/lib/contour', 'plotly.js/lib/scatter3d', 'plotly.js/lib/surface', 'plotly.js/lib/mesh3d', 'plotly.js/lib/scattergl', 'react-plotly.js/factory'],
           'vendor-reactflow': ['@xyflow/react'],
           'vendor-react': ['react', 'react-dom', 'zustand'],
         },

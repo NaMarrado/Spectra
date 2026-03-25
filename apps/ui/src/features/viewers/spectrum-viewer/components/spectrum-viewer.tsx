@@ -35,8 +35,8 @@ export function SpectrumViewer() {
       wl = r.x; abs = r.ys[0]; ref = r.ys[1]
     }
     return [
-      { x: wl, y: abs, type: 'scatter', mode: 'lines', name: t('results.chart.absorption'), line: { color: 'var(--node-solver)', width: 2 } },
-      { x: wl, y: ref, type: 'scatter', mode: 'lines', name: t('results.chart.reflection'), line: { color: 'var(--node-material)', width: 2 } },
+      { x: wl, y: abs, type: 'scattergl', mode: 'lines', name: t('results.chart.absorption'), line: { color: 'var(--node-solver)', width: 2 } },
+      { x: wl, y: ref, type: 'scattergl', mode: 'lines', name: t('results.chart.reflection'), line: { color: 'var(--node-material)', width: 2 } },
     ]
   }, [processedData, chartRange.step, t])
 

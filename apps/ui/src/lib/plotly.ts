@@ -18,7 +18,9 @@ import Scatter3d from 'plotly.js/lib/scatter3d'
 import Surface from 'plotly.js/lib/surface'
 // @ts-expect-error
 import Mesh3d from 'plotly.js/lib/mesh3d'
+// @ts-expect-error
+import Scattergl from 'plotly.js/lib/scattergl'
 
-Plotly.register([Scatter, Bar, Heatmap, Contour, Scatter3d, Surface, Mesh3d])
+Plotly.register([Scatter, Bar, Heatmap, Contour, Scatter3d, Surface, Mesh3d, Scattergl])
 
 export default Plotly

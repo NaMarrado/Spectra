@@ -23,8 +23,8 @@ export function CorrelationViewer() {
       tau = r.x; re = r.ys[0]; im = r.ys[1]
     }
     return [
-      { x: tau, y: re, type: 'scatter', mode: 'lines', name: 'Re', line: { color: '#4a90d9', width: 2 } },
-      { x: tau, y: im, type: 'scatter', mode: 'lines', name: 'Im', line: { color: '#d94a4a', width: 2 } },
+      { x: tau, y: re, type: 'scattergl', mode: 'lines', name: 'Re', line: { color: '#4a90d9', width: 2 } },
+      { x: tau, y: im, type: 'scattergl', mode: 'lines', name: 'Im', line: { color: '#d94a4a', width: 2 } },
     ]
   }, [data, step])
 

@@ -30,8 +30,8 @@ export function FitViewer() {
       x = r.x; fit = r.ys[0]; res = r.ys[1]
     }
     return [
-      { x, y: fit, type: 'scatter', mode: 'lines', name: 'Fit', line: { color: '#4a90d9', width: 2 } },
-      { x, y: res, type: 'scatter', mode: 'markers', name: 'Residuals', marker: { color: '#d94a4a', size: 4 }, yaxis: 'y2' },
+      { x, y: fit, type: 'scattergl', mode: 'lines', name: 'Fit', line: { color: '#4a90d9', width: 2 } },
+      { x, y: res, type: 'scattergl', mode: 'markers', name: 'Residuals', marker: { color: '#d94a4a', size: 4 }, yaxis: 'y2' },
     ]
   }, [data, step])
 
