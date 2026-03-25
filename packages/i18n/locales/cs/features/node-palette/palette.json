@@ -21,5 +21,6 @@
   "palette.domain.quantum": "Kvantová",
   "palette.domain.optics": "Optika",
   "palette.domain.chemistry": "Chemie",
-  "palette.domain.numpy": "Matematika"
+  "palette.domain.numpy": "Matematika",
+  "palette.domain.scipy": "Vědecké"
 }

@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react'
 import type { NodeTypeDefinition } from '@spectra/graph-engine'
 
-const ALL_DOMAINS = ['quantum', 'optics', 'chemistry', 'numpy'] as const
+const ALL_DOMAINS = ['quantum', 'optics', 'chemistry', 'numpy', 'scipy'] as const
 
 function getDomains(node: NodeTypeDefinition): string[] {
   return node.tags ?? []

@@ -21,5 +21,6 @@
   "palette.domain.quantum": "Quantum",
   "palette.domain.optics": "Optics",
   "palette.domain.chemistry": "Chemistry",
-  "palette.domain.numpy": "Math"
+  "palette.domain.numpy": "Math",
+  "palette.domain.scipy": "Scientific"
 }

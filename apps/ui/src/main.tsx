@@ -10,7 +10,7 @@ import {
   registerQuantumMetrics, registerQuantumCorrelation, registerQuantumSuperopsExtra,
   registerQuantumFloquetExtra, registerQuantumEnr, registerQuantumScattering,
   registerQuantumCv, registerQuantumSpinPhase, registerQuantumUtility,
-  registerChemistryNodes, registerNumpyNodes,
+  registerChemistryNodes, registerNumpyNodes, registerScipyNodes,
 } from '@spectra/node-registry'
 import { App } from './app/app'
 import './styles/tailwind.css'
@@ -37,6 +37,7 @@ registerQuantumSpinPhase()
 registerQuantumUtility()
 registerChemistryNodes()
 registerNumpyNodes()
+registerScipyNodes()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

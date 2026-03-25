@@ -15,6 +15,7 @@ const DOMAIN_COLORS: Record<string, string> = {
   optics: '#f59e0b',
   chemistry: '#10b981',
   numpy: '#3b82f6',
+  scipy: '#ec4899',
 }
 
 export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onToggle, onAll }: PaletteDomainFilterProps) {
