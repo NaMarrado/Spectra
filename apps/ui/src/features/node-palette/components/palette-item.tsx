@@ -23,13 +23,13 @@ export const PaletteItem = React.memo(function PaletteItem({ node, color }: Pale
       <div
         draggable
         onDragStart={onDragStart}
-        className="flex items-center gap-2 px-2 py-[5px] rounded cursor-grab text-xs"
+        className="flex items-center gap-2.5 px-2.5 py-[7px] rounded cursor-grab text-[13px]"
         style={{ color: 'var(--text-secondary)' }}
         onMouseOver={(e) => (e.currentTarget.style.background = 'var(--bg-hover)')}
         onMouseOut={(e) => (e.currentTarget.style.background = 'transparent')}
       >
         <span
-          className="w-4 h-4 rounded-[3px] flex items-center justify-center text-[9px] flex-shrink-0"
+          className="w-5 h-5 rounded flex items-center justify-center text-[10px] flex-shrink-0"
           style={{ background: `color-mix(in srgb, ${color} 12%, transparent)`, color }}
         >
           {node.icon}

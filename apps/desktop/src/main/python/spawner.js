@@ -104,7 +104,26 @@ function isRunning() {
   return pythonProcess !== null && !pythonProcess.killed
 }
 
+function restartPython() {
+  return new Promise((resolve) => {
+    if (pythonProcess && !pythonProcess.killed) {
+      pythonProcess.on('close', () => {
+        pythonProcess = null
+        messageCallbacks.clear()
+        const proc = spawnPython()
+        resolve(proc)
+      })
+      pythonProcess.kill()
+    } else {
+      pythonProcess = null
+      messageCallbacks.clear()
+      const proc = spawnPython()
+      resolve(proc)
+    }
+  })
+}
+
 function setOnReady(cb) { onReady = cb }
 function setOnMessage(cb) { onMessage = cb }
 
-module.exports = { spawnPython, sendMessage, sendAndWait, isRunning, setOnReady, setOnMessage }
+module.exports = { spawnPython, sendMessage, sendAndWait, isRunning, restartPython, setOnReady, setOnMessage }

@@ -2,5 +2,11 @@
   "toolbar.brand": "Spectra",
   "toolbar.theme_switch_dark": "Switch to light theme",
   "toolbar.theme_switch_light": "Switch to dark theme",
-  "toolbar.zoom": "Zoom"
+  "toolbar.zoom": "Zoom",
+  "toolbar.loading": "Running...",
+  "toolbar.free_memory": "Free memory",
+  "toolbar.free_memory_title": "Free engine memory?",
+  "toolbar.free_memory_desc": "Restarts the simulation engine. Loaded libraries will be freed from memory. First run after restart will be slower.",
+  "toolbar.confirm": "Confirm",
+  "toolbar.cancel": "Cancel"
 }

@@ -1,6 +1,6 @@
 const { ipcMain } = require('electron')
 const crypto = require('crypto')
-const { sendAndWait, isRunning, setOnMessage } = require('../python/spawner')
+const { sendAndWait, isRunning, restartPython, setOnMessage, setOnReady } = require('../python/spawner')
 
 function registerSimulationChannels(mainWindow) {
   setOnMessage((msg) => {
@@ -96,6 +96,20 @@ function registerSimulationChannels(mainWindow) {
       return await sendAndWait({ id, type: 'load_domain', payload: { domain } })
     } catch (e) {
       return { type: 'error', payload: { message: e.message } }
+    }
+  })
+
+  ipcMain.handle('simulation:restart', async () => {
+    try {
+      await restartPython()
+      return new Promise((resolve) => {
+        setOnReady(() => {
+          mainWindow.webContents.send('python:ready')
+          resolve({ restarted: true })
+        })
+      })
+    } catch (e) {
+      return { error: e.message }
     }
   })
 }

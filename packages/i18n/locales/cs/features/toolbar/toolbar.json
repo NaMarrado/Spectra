@@ -2,5 +2,11 @@
   "toolbar.brand": "Spectra",
   "toolbar.theme_switch_dark": "Přepnout na světlý motiv",
   "toolbar.theme_switch_light": "Přepnout na tmavý motiv",
-  "toolbar.zoom": "Přiblížení"
+  "toolbar.zoom": "Přiblížení",
+  "toolbar.loading": "Běží...",
+  "toolbar.free_memory": "Uvolnit paměť",
+  "toolbar.free_memory_title": "Uvolnit paměť enginu?",
+  "toolbar.free_memory_desc": "Restartuje simulační engine. Načtené knihovny se uvolní z paměti. První spuštění po restartu bude pomalejší.",
+  "toolbar.confirm": "Potvrdit",
+  "toolbar.cancel": "Zrušit"
 }

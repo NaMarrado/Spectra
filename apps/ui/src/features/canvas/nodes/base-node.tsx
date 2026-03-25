@@ -13,16 +13,10 @@ export const BaseNode = React.memo(function BaseNode({ id, data, selected }: Nod
   const edges = useGraphStore((s) => s.edges)
   const { t } = useT()
 
-  if (!typeDef) return null
-
-  const color = CATEGORY_COLORS[typeDef.category]
-  const translatedName = t(`node.${typeDef.id}`) !== `node.${typeDef.id}` ? t(`node.${typeDef.id}`) : typeDef.name
-  const description = t(`node.${typeDef.id}.desc`) !== `node.${typeDef.id}.desc` ? t(`node.${typeDef.id}.desc`) : undefined
-
-  const hasDynamicInputs = typeDef.inputs.length === 1 && typeDef.inputs[0].name === 'in_1'
+  const hasDynamicInputs = typeDef ? typeDef.inputs.length === 1 && typeDef.inputs[0].name === 'in_1' : false
 
   const dynamicInputs = useMemo(() => {
-    if (!hasDynamicInputs) return typeDef.inputs
+    if (!typeDef || !hasDynamicInputs) return typeDef?.inputs ?? []
 
     const basePort = typeDef.inputs[0]
     const connectedInputs = edges.filter((e) => e.target === id).map((e) => e.targetHandle)
@@ -38,7 +32,13 @@ export const BaseNode = React.memo(function BaseNode({ id, data, selected }: Nod
       label: `${t('common.input')} ${i + 1}`,
       required: false,
     }))
-  }, [hasDynamicInputs, typeDef.inputs, edges, id])
+  }, [hasDynamicInputs, typeDef, edges, id, t])
+
+  if (!typeDef) return null
+
+  const color = CATEGORY_COLORS[typeDef.category]
+  const translatedName = t(`node.${typeDef.id}`) !== `node.${typeDef.id}` ? t(`node.${typeDef.id}`) : typeDef.name
+  const description = t(`node.${typeDef.id}.desc`) !== `node.${typeDef.id}.desc` ? t(`node.${typeDef.id}.desc`) : undefined
 
   return (
     <div
