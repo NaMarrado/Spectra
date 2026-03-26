@@ -1,8 +1,11 @@
 const { spawn } = require('child_process')
 const path = require('path')
-const { decode } = require('@msgpack/msgpack')
+const { Decoder, Encoder } = require('cbor-x')
 
-const BINARY_HEADER = Buffer.from('\x00MSPK')
+const BINARY_HEADER = Buffer.from('\x00CBOR')
+
+const decoder = new Decoder()
+const encoder = new Encoder()
 
 let pythonProcess = null
 let messageCallbacks = new Map()
@@ -25,33 +28,21 @@ function spawnPython() {
   })
 
   function processBuffer() {
-    while (buffer.length > 0) {
-      // Check for binary msgpack message
-      if (buffer.length >= 9 && buffer.subarray(0, 5).equals(BINARY_HEADER)) {
-        const size = buffer.readUInt32BE(5)
-        if (buffer.length < 9 + size) return // wait for more data
-        const packed = buffer.subarray(9, 9 + size)
-        buffer = buffer.subarray(9 + size)
-        try {
-          const msg = decode(packed)
-          handleMessage(msg)
-        } catch (e) {
-          console.error('[Python IPC MsgPack Error]', e.message)
-        }
-        continue
+    while (buffer.length >= 9) {
+      if (!buffer.subarray(0, 5).equals(BINARY_HEADER)) {
+        console.error('[Python IPC] Invalid frame: expected CBOR header')
+        buffer = Buffer.alloc(0)
+        return
       }
-
-      // Check for JSON newline message
-      const nlIndex = buffer.indexOf(0x0a) // \n
-      if (nlIndex === -1) return // wait for newline
-      const line = buffer.subarray(0, nlIndex).toString('utf-8')
-      buffer = buffer.subarray(nlIndex + 1)
-      if (line.length === 0) continue
+      const size = buffer.readUInt32BE(5)
+      if (buffer.length < 9 + size) return
+      const packed = buffer.subarray(9, 9 + size)
+      buffer = buffer.subarray(9 + size)
       try {
-        const msg = JSON.parse(line)
+        const msg = decoder.decode(packed)
         handleMessage(msg)
       } catch (e) {
-        console.error('[Python IPC Parse Error]', e.message, line.substring(0, 200))
+        console.error('[Python IPC CBOR Error]', e.message)
       }
     }
   }
@@ -84,7 +75,12 @@ function spawnPython() {
 
 function sendMessage(msg) {
   if (!pythonProcess || !pythonProcess.stdin.writable) return
-  pythonProcess.stdin.write(JSON.stringify(msg) + '\n')
+  const packed = encoder.encode(msg)
+  const header = Buffer.alloc(9)
+  BINARY_HEADER.copy(header, 0)
+  header.writeUInt32BE(packed.length, 5)
+  pythonProcess.stdin.write(header)
+  pythonProcess.stdin.write(packed)
 }
 
 function sendAndWait(msg, onProgress) {
