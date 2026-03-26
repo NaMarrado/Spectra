@@ -1,5 +1,49 @@
 import type { NodeTypeDefinition } from '@spectra/graph-engine'
 import { registerNodeType } from './registry'
+import { registerScipyBatchAa } from './scipy-nodes-batch-aa'
+import { registerScipyBatchAb } from './scipy-nodes-batch-ab'
+import { registerScipyBatchAc } from './scipy-nodes-batch-ac'
+import { registerScipyBatchAd } from './scipy-nodes-batch-ad'
+import { registerScipyBatchAe } from './scipy-nodes-batch-ae'
+import { registerScipyBatchAf } from './scipy-nodes-batch-af'
+import { registerScipyBatchAg } from './scipy-nodes-batch-ag'
+import { registerScipyBatchAh } from './scipy-nodes-batch-ah'
+import { registerScipyBatchAi } from './scipy-nodes-batch-ai'
+import { registerScipyBatchAj } from './scipy-nodes-batch-aj'
+import { registerScipyBatchAk } from './scipy-nodes-batch-ak'
+import { registerScipyBatchAl } from './scipy-nodes-batch-al'
+import { registerScipyBatchAm } from './scipy-nodes-batch-am'
+import { registerScipyBatchAn } from './scipy-nodes-batch-an'
+import { registerScipyBatchAo } from './scipy-nodes-batch-ao'
+import { registerScipyBatchAp } from './scipy-nodes-batch-ap'
+import { registerScipyBatchAq } from './scipy-nodes-batch-aq'
+import { registerScipyBatchAr } from './scipy-nodes-batch-ar'
+import { registerScipyBatchAs } from './scipy-nodes-batch-as'
+import { registerScipyBatchAt } from './scipy-nodes-batch-at'
+import { registerScipyBatchAu } from './scipy-nodes-batch-au'
+import { registerScipyBatchAv } from './scipy-nodes-batch-av'
+import { registerScipyBatchAw } from './scipy-nodes-batch-aw'
+import { registerScipyBatchAx } from './scipy-nodes-batch-ax'
+import { registerScipyBatchAy } from './scipy-nodes-batch-ay'
+import { registerScipyBatchAz } from './scipy-nodes-batch-az'
+import { registerScipyBatchBa } from './scipy-nodes-batch-ba'
+import { registerScipyBatchBb } from './scipy-nodes-batch-bb'
+import { registerScipyBatchBc } from './scipy-nodes-batch-bc'
+import { registerScipyBatchBd } from './scipy-nodes-batch-bd'
+import { registerScipyBatchBe } from './scipy-nodes-batch-be'
+import { registerScipyBatchBf } from './scipy-nodes-batch-bf'
+import { registerScipyBatchBg } from './scipy-nodes-batch-bg'
+import { registerScipyBatchBh } from './scipy-nodes-batch-bh'
+import { registerScipyBatchBi } from './scipy-nodes-batch-bi'
+import { registerScipyBatchBj } from './scipy-nodes-batch-bj'
+import { registerScipyBatchBk } from './scipy-nodes-batch-bk'
+import { registerScipyBatchBl } from './scipy-nodes-batch-bl'
+import { registerScipyBatchBm } from './scipy-nodes-batch-bm'
+import { registerScipyBatchBn } from './scipy-nodes-batch-bn'
+import { registerScipyBatchBo } from './scipy-nodes-batch-bo'
+import { registerScipyBatchBp } from './scipy-nodes-batch-bp'
+import { registerScipyBatchBq } from './scipy-nodes-batch-bq'
+import { registerScipyBatchBr } from './scipy-nodes-batch-br'
 
 // ── optimize ──
 
@@ -138,4 +182,49 @@ export function registerScipyNodes() {
   registerNodeType(specialAiry)
   registerNodeType(specialErf)
   registerNodeType(specialBeta)
+
+  registerScipyBatchAa()
+  registerScipyBatchAb()
+  registerScipyBatchAc()
+  registerScipyBatchAd()
+  registerScipyBatchAe()
+  registerScipyBatchAf()
+  registerScipyBatchAg()
+  registerScipyBatchAh()
+  registerScipyBatchAi()
+  registerScipyBatchAj()
+  registerScipyBatchAk()
+  registerScipyBatchAl()
+  registerScipyBatchAm()
+  registerScipyBatchAn()
+  registerScipyBatchAo()
+  registerScipyBatchAp()
+  registerScipyBatchAq()
+  registerScipyBatchAr()
+  registerScipyBatchAs()
+  registerScipyBatchAt()
+  registerScipyBatchAu()
+  registerScipyBatchAv()
+  registerScipyBatchAw()
+  registerScipyBatchAx()
+  registerScipyBatchAy()
+  registerScipyBatchAz()
+  registerScipyBatchBa()
+  registerScipyBatchBb()
+  registerScipyBatchBc()
+  registerScipyBatchBd()
+  registerScipyBatchBe()
+  registerScipyBatchBf()
+  registerScipyBatchBg()
+  registerScipyBatchBh()
+  registerScipyBatchBi()
+  registerScipyBatchBj()
+  registerScipyBatchBk()
+  registerScipyBatchBl()
+  registerScipyBatchBm()
+  registerScipyBatchBn()
+  registerScipyBatchBo()
+  registerScipyBatchBp()
+  registerScipyBatchBq()
+  registerScipyBatchBr()
 }

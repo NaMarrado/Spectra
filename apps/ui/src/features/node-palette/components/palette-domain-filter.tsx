@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { useT } from '@spectra/i18n'
 
 interface PaletteDomainFilterProps {
-  domains: readonly string[]
+  domains: string[]
   active: Set<string>
   isAll: boolean
   domainCounts: Record<string, number>
@@ -16,6 +16,20 @@ const DOMAIN_COLORS: Record<string, string> = {
   chemistry: '#10b981',
   numpy: '#3b82f6',
   scipy: '#ec4899',
+  mathematics: '#6366f1',
+  physics: '#ef4444',
+  electrical: '#14b8a6',
+  thermal: '#f97316',
+  materials: '#84cc16',
+  ballistics: '#a855f7',
+  metamaterials: '#06b6d4',
+}
+
+function domainColor(domain: string): string {
+  if (DOMAIN_COLORS[domain]) return DOMAIN_COLORS[domain]
+  let hash = 0
+  for (let i = 0; i < domain.length; i++) hash = domain.charCodeAt(i) + ((hash << 5) - hash)
+  return `hsl(${Math.abs(hash) % 360}, 65%, 55%)`
 }
 
 export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onToggle, onAll }: PaletteDomainFilterProps) {
@@ -51,7 +65,7 @@ export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onTo
               <span
                 key={d}
                 className="px-1.5 py-0.5 rounded text-[9px] font-medium"
-                style={{ background: DOMAIN_COLORS[d] + '25', color: DOMAIN_COLORS[d] }}
+                style={{ background: domainColor(d) + '25', color: domainColor(d) }}
               >
                 {t(`palette.domain.${d}`)}
               </span>
@@ -94,7 +108,7 @@ export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onTo
                 onChange={() => onToggle(d)}
                 className="accent-[var(--text-primary)]"
               />
-              <span className="w-[6px] h-[6px] rounded-full" style={{ background: DOMAIN_COLORS[d] }} />
+              <span className="w-[6px] h-[6px] rounded-full" style={{ background: domainColor(d) }} />
               {t(`palette.domain.${d}`)}
               <span className="ml-auto font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
                 {domainCounts[d] ?? 0}

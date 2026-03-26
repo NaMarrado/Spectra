@@ -1,64 +1,65 @@
-import { registerNodeType, NodeTypeDefinition } from '@spectra/graph-engine';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const elliprf: NodeTypeDefinition = { id: 'scipy.special.elliprf', label: 'Elliptic integral RF', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'x', type: 'number', label: 'x', default: 0.5 }, { name: 'y', type: 'number', label: 'y', default: 1.0 }, { name: 'z', type: 'number', label: 'z', default: 2.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialElliprf: NodeTypeDefinition = { id: 'scipy.elliprf', name: 'Carlson RF', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }, { name: 'y', label: 'y', type: 'number', default: 1 }, { name: 'z', label: 'z', type: 'number', default: 2 }], python_handler: 'special_elliprf', tags: ['mathematics'] }
 
-const elliprg: NodeTypeDefinition = { id: 'scipy.special.elliprg', label: 'Elliptic integral RG', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'x', type: 'number', label: 'x', default: 0.5 }, { name: 'y', type: 'number', label: 'y', default: 1.0 }, { name: 'z', type: 'number', label: 'z', default: 2.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialElliprg: NodeTypeDefinition = { id: 'scipy.elliprg', name: 'Carlson RG', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }, { name: 'y', label: 'y', type: 'number', default: 1 }, { name: 'z', label: 'z', type: 'number', default: 2 }], python_handler: 'special_elliprg', tags: ['mathematics'] }
 
-const elliprj: NodeTypeDefinition = { id: 'scipy.special.elliprj', label: 'Elliptic integral RJ', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'x', type: 'number', label: 'x', default: 0.5 }, { name: 'y', type: 'number', label: 'y', default: 1.0 }, { name: 'z', type: 'number', label: 'z', default: 2.0 }, { name: 'p', type: 'number', label: 'p', default: 1.5 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialElliprj: NodeTypeDefinition = { id: 'scipy.elliprj', name: 'Carlson RJ', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }, { name: 'y', label: 'y', type: 'number', default: 1 }, { name: 'z', label: 'z', type: 'number', default: 2 }, { name: 'p', label: 'p', type: 'number', default: 1 }], python_handler: 'special_elliprj', tags: ['mathematics'] }
 
-const entr: NodeTypeDefinition = { id: 'scipy.special.entr', label: 'Entropy function', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'x', type: 'number', label: 'x', default: 0.5 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEntr: NodeTypeDefinition = { id: 'scipy.entr', name: 'Entropy Element', category: 'special-functions', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }], python_handler: 'special_entr', tags: ['mathematics'] }
 
-const erffull: NodeTypeDefinition = { id: 'scipy.special.erf', label: 'Error function', category: 'utility', tags: ['scipy'], inputs: [{ name: 'matrix', type: 'matrix', label: 'matrix', required: false }], parameters: [{ name: 'z', type: 'number', label: 'z', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialErfFull: NodeTypeDefinition = { id: 'scipy.erf-full', name: 'Error Function', category: 'special-functions', icon: 'E', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Data', required: false }], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'z', label: 'z', type: 'number', default: 0 }], python_handler: 'special_erf_full', tags: ['mathematics'] }
 
-const erfzeros: NodeTypeDefinition = { id: 'scipy.special.erf_zeros', label: 'Error function zeros', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'nt', type: 'number', label: 'nt', default: 5 }], outputs: [{ name: 'zeros_real', type: 'matrix', label: 'zeros_real' }, { name: 'zeros_imag', type: 'matrix', label: 'zeros_imag' }] };
+const specialErfZeros: NodeTypeDefinition = { id: 'scipy.erf-zeros', name: 'Error Function Zeros', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_erf_zeros', tags: ['mathematics'] }
 
-const erfc: NodeTypeDefinition = { id: 'scipy.special.erfc', label: 'Complementary error function', category: 'utility', tags: ['scipy'], inputs: [{ name: 'matrix', type: 'matrix', label: 'matrix', required: false }], parameters: [{ name: 'z', type: 'number', label: 'z', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialErfc: NodeTypeDefinition = { id: 'scipy.erfc', name: 'Complementary Erf', category: 'special-functions', icon: 'E', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Data', required: false }], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'z', label: 'z', type: 'number', default: 0 }], python_handler: 'special_erfc', tags: ['mathematics'] }
 
-const erfcinv: NodeTypeDefinition = { id: 'scipy.special.erfcinv', label: 'Inverse complementary error function', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'y', type: 'number', label: 'y', default: 0.5 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialErfcinv: NodeTypeDefinition = { id: 'scipy.erfcinv', name: 'Inverse Erfc', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_erfcinv', tags: ['mathematics'] }
 
-const erfcx: NodeTypeDefinition = { id: 'scipy.special.erfcx', label: 'Scaled complementary error function', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialErfcx: NodeTypeDefinition = { id: 'scipy.erfcx', name: 'Scaled Erfc', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_erfcx', tags: ['mathematics'] }
 
-const erfi: NodeTypeDefinition = { id: 'scipy.special.erfi', label: 'Imaginary error function', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'z', type: 'number', label: 'z', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialErfi: NodeTypeDefinition = { id: 'scipy.erfi', name: 'Imaginary Erf', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'z', label: 'z', type: 'number', default: 0 }], python_handler: 'special_erfi', tags: ['mathematics'] }
 
-const erfinv: NodeTypeDefinition = { id: 'scipy.special.erfinv', label: 'Inverse error function', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'y', type: 'number', label: 'y', default: 0.5 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialErfinv: NodeTypeDefinition = { id: 'scipy.erfinv', name: 'Inverse Erf', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_erfinv', tags: ['mathematics'] }
 
-const eulernums: NodeTypeDefinition = { id: 'scipy.special.euler', label: 'Euler numbers', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 5 }], outputs: [{ name: 'result', type: 'matrix', label: 'result' }] };
+const specialEulerNums: NodeTypeDefinition = { id: 'scipy.euler-nums', name: 'Euler Numbers', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Numbers', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 10 }], python_handler: 'special_euler_nums', tags: ['mathematics'] }
 
-const evalchebyc: NodeTypeDefinition = { id: 'scipy.special.eval_chebyc', label: 'Chebyshev C polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalChebyc: NodeTypeDefinition = { id: 'scipy.eval-chebyc', name: 'Eval Chebyshev C', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_chebyc', tags: ['mathematics'] }
 
-const evalchebys: NodeTypeDefinition = { id: 'scipy.special.eval_chebys', label: 'Chebyshev S polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalChebys: NodeTypeDefinition = { id: 'scipy.eval-chebys', name: 'Eval Chebyshev S', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_chebys', tags: ['mathematics'] }
 
-const evalchebyt: NodeTypeDefinition = { id: 'scipy.special.eval_chebyt', label: 'Chebyshev T polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalChebyt: NodeTypeDefinition = { id: 'scipy.eval-chebyt', name: 'Eval Chebyshev T', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_chebyt', tags: ['mathematics'] }
 
-const evalchebyu: NodeTypeDefinition = { id: 'scipy.special.eval_chebyu', label: 'Chebyshev U polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalChebyu: NodeTypeDefinition = { id: 'scipy.eval-chebyu', name: 'Eval Chebyshev U', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_chebyu', tags: ['mathematics'] }
 
-const evalgegenbauer: NodeTypeDefinition = { id: 'scipy.special.eval_gegenbauer', label: 'Gegenbauer polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'alpha', type: 'number', label: 'alpha', default: 1.0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalGegenbauer: NodeTypeDefinition = { id: 'scipy.eval-gegenbauer', name: 'Eval Gegenbauer', category: 'special-functions', icon: 'G', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'alpha', label: 'Alpha', type: 'number', default: 0.5 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_gegenbauer', tags: ['mathematics'] }
 
-const evalgenlaguerre: NodeTypeDefinition = { id: 'scipy.special.eval_genlaguerre', label: 'Generalized Laguerre polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'alpha', type: 'number', label: 'alpha', default: 1.0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalGenlaguerre: NodeTypeDefinition = { id: 'scipy.eval-genlaguerre', name: 'Eval Gen. Laguerre', category: 'special-functions', icon: 'L', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'alpha', label: 'Alpha', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_genlaguerre', tags: ['mathematics'] }
 
-const evalhermite: NodeTypeDefinition = { id: 'scipy.special.eval_hermite', label: 'Hermite polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalHermite: NodeTypeDefinition = { id: 'scipy.eval-hermite', name: 'Eval Hermite', category: 'special-functions', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_hermite', tags: ['mathematics'] }
 
-const evalhermitenorm: NodeTypeDefinition = { id: 'scipy.special.eval_hermitenorm', label: 'Normalized Hermite polynomial', category: 'utility', tags: ['scipy'], inputs: [], parameters: [{ name: 'n', type: 'number', label: 'n', default: 0 }, { name: 'x', type: 'number', label: 'x', default: 0.0 }], outputs: [{ name: 'result', type: 'number', label: 'result' }] };
+const specialEvalHermitenorm: NodeTypeDefinition = { id: 'scipy.eval-hermitenorm', name: 'Eval Hermite Norm', category: 'special-functions', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_eval_hermitenorm', tags: ['mathematics'] }
 
 export function registerScipyBatchBd() {
-  registerNodeType(elliprf);
-  registerNodeType(elliprg);
-  registerNodeType(elliprj);
-  registerNodeType(entr);
-  registerNodeType(erffull);
-  registerNodeType(erfzeros);
-  registerNodeType(erfc);
-  registerNodeType(erfcinv);
-  registerNodeType(erfcx);
-  registerNodeType(erfi);
-  registerNodeType(erfinv);
-  registerNodeType(eulernums);
-  registerNodeType(evalchebyc);
-  registerNodeType(evalchebys);
-  registerNodeType(evalchebyt);
-  registerNodeType(evalchebyu);
-  registerNodeType(evalgegenbauer);
-  registerNodeType(evalgenlaguerre);
-  registerNodeType(evalhermite);
-  registerNodeType(evalhermitenorm);
+  registerNodeType(specialElliprf)
+  registerNodeType(specialElliprg)
+  registerNodeType(specialElliprj)
+  registerNodeType(specialEntr)
+  registerNodeType(specialErfFull)
+  registerNodeType(specialErfZeros)
+  registerNodeType(specialErfc)
+  registerNodeType(specialErfcinv)
+  registerNodeType(specialErfcx)
+  registerNodeType(specialErfi)
+  registerNodeType(specialErfinv)
+  registerNodeType(specialEulerNums)
+  registerNodeType(specialEvalChebyc)
+  registerNodeType(specialEvalChebys)
+  registerNodeType(specialEvalChebyt)
+  registerNodeType(specialEvalChebyu)
+  registerNodeType(specialEvalGegenbauer)
+  registerNodeType(specialEvalGenlaguerre)
+  registerNodeType(specialEvalHermite)
+  registerNodeType(specialEvalHermitenorm)
 }

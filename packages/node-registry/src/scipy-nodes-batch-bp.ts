@@ -1,64 +1,65 @@
-import { NodeTypeDefinition, registerNodeType } from '@spectra/graph-engine';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-export const xlogyNode: NodeTypeDefinition = { id: 'scipy/special/xlogy', label: 'Xlogy', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'x', label: 'X', type: 'number', default: 1.0, required: true }, { id: 'y', label: 'Y', type: 'number', default: 1.0, required: true }] };
+const specialXlogy: NodeTypeDefinition = { id: 'scipy.xlogy', name: 'x*log(y)', category: 'special-functions', icon: 'x', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }, { name: 'y', label: 'y', type: 'number', default: 1 }], python_handler: 'special_xlogy', tags: ['mathematics'] }
 
-export const y0Node: NodeTypeDefinition = { id: 'scipy/special/y0', label: 'Bessel Y0', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'x', label: 'X', type: 'number', default: 1.0, required: true }] };
+const specialY0: NodeTypeDefinition = { id: 'scipy.y0', name: 'Bessel Y0', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_y0', tags: ['mathematics'] }
 
-export const y0ZerosNode: NodeTypeDefinition = { id: 'scipy/special/y0_zeros', label: 'Y0 Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Zeros', type: 'xy-data' }], params: [{ id: 'nt', label: 'Count', type: 'number', default: 10, required: true }] };
+const specialY0Zeros: NodeTypeDefinition = { id: 'scipy.y0-zeros', name: 'Bessel Y0 Zeros', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_y0_zeros', tags: ['mathematics'] }
 
-export const y1Node: NodeTypeDefinition = { id: 'scipy/special/y1', label: 'Bessel Y1', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'x', label: 'X', type: 'number', default: 1.0, required: true }] };
+const specialY1: NodeTypeDefinition = { id: 'scipy.y1', name: 'Bessel Y1', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_y1', tags: ['mathematics'] }
 
-export const y1ZerosNode: NodeTypeDefinition = { id: 'scipy/special/y1_zeros', label: 'Y1 Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Zeros', type: 'xy-data' }], params: [{ id: 'nt', label: 'Count', type: 'number', default: 10, required: true }] };
+const specialY1Zeros: NodeTypeDefinition = { id: 'scipy.y1-zeros', name: 'Bessel Y1 Zeros', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_y1_zeros', tags: ['mathematics'] }
 
-export const y1pZerosNode: NodeTypeDefinition = { id: 'scipy/special/y1p_zeros', label: "Y1' Zeros", category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Zeros', type: 'xy-data' }], params: [{ id: 'nt', label: 'Count', type: 'number', default: 10, required: true }] };
+const specialY1pZeros: NodeTypeDefinition = { id: 'scipy.y1p-zeros', name: 'Bessel Y1p Zeros', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_y1p_zeros', tags: ['mathematics'] }
 
-export const ynNode: NodeTypeDefinition = { id: 'scipy/special/yn', label: 'Bessel Yn', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'n', label: 'Order', type: 'number', default: 0, required: true }, { id: 'x', label: 'X', type: 'number', default: 1.0, required: true }] };
+const specialYn: NodeTypeDefinition = { id: 'scipy.yn', name: 'Bessel Yn', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_yn', tags: ['mathematics'] }
 
-export const ynZerosNode: NodeTypeDefinition = { id: 'scipy/special/yn_zeros', label: 'Yn Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Zeros', type: 'xy-data' }], params: [{ id: 'n', label: 'Order', type: 'number', default: 0, required: true }, { id: 'nt', label: 'Count', type: 'number', default: 10, required: true }] };
+const specialYnZeros: NodeTypeDefinition = { id: 'scipy.yn-zeros', name: 'Bessel Yn Zeros', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_yn_zeros', tags: ['mathematics'] }
 
-export const ynpZerosNode: NodeTypeDefinition = { id: 'scipy/special/ynp_zeros', label: "Yn' Zeros", category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Zeros', type: 'xy-data' }], params: [{ id: 'n', label: 'Order', type: 'number', default: 0, required: true }, { id: 'nt', label: 'Count', type: 'number', default: 10, required: true }] };
+const specialYnpZeros: NodeTypeDefinition = { id: 'scipy.ynp-zeros', name: 'Bessel Ynp Zeros', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_ynp_zeros', tags: ['mathematics'] }
 
-export const yvNode: NodeTypeDefinition = { id: 'scipy/special/yv', label: 'Bessel Yv', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'order', label: 'Order', type: 'number', default: 0, required: true }, { id: 'x', label: 'X', type: 'number', default: 1.0, required: true }] };
+const specialYv: NodeTypeDefinition = { id: 'scipy.yv', name: 'Bessel Yv', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'v', label: 'Order', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_yv', tags: ['mathematics'] }
 
-export const yveNode: NodeTypeDefinition = { id: 'scipy/special/yve', label: 'Bessel Yve', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'order', label: 'Order', type: 'number', default: 0, required: true }, { id: 'x', label: 'X', type: 'number', default: 1.0, required: true }] };
+const specialYve: NodeTypeDefinition = { id: 'scipy.yve', name: 'Bessel Yve (scaled)', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'v', label: 'Order', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_yve', tags: ['mathematics'] }
 
-export const yvpNode: NodeTypeDefinition = { id: 'scipy/special/yvp', label: "Yv'", category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'order', label: 'Order', type: 'number', default: 0, required: true }, { id: 'x', label: 'X', type: 'number', default: 1.0, required: true }, { id: 'n', label: 'Derivative Order', type: 'number', default: 1, required: true }] };
+const specialYvp: NodeTypeDefinition = { id: 'scipy.yvp', name: 'Bessel Yv Derivative', category: 'special-functions', icon: 'Y', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'v', label: 'Order', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }, { name: 'n', label: 'Deriv', type: 'number', default: 1 }], python_handler: 'special_yvp', tags: ['mathematics'] }
 
-export const zetaNode: NodeTypeDefinition = { id: 'scipy/special/zeta', label: 'Riemann Zeta', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'x', label: 'X', type: 'number', default: 2.0, required: true }, { id: 'q', label: 'Q', type: 'number', default: 1.0, required: true }] };
+const specialZeta: NodeTypeDefinition = { id: 'scipy.zeta', name: 'Riemann Zeta', category: 'special-functions', icon: 'Z', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 2 }, { name: 'q', label: 'q', type: 'number', default: 1 }], python_handler: 'special_zeta', tags: ['mathematics'] }
 
-export const zetacNode: NodeTypeDefinition = { id: 'scipy/special/zetac', label: 'Riemann Zetac', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number' }], params: [{ id: 'x', label: 'X', type: 'number', default: 2.0, required: true }] };
+const specialZetac: NodeTypeDefinition = { id: 'scipy.zetac', name: 'Riemann Zeta - 1', category: 'special-functions', icon: 'Z', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 2 }], python_handler: 'special_zetac', tags: ['mathematics'] }
 
-export const spectrogramNode: NodeTypeDefinition = { id: 'scipy/signal/spectrogram', label: 'Spectrogram', category: 'analysis', tags: ['scipy', 'numpy'], inputs: [{ id: 'data', label: 'Signal', type: 'xy-data', required: true }], outputs: [{ id: 'result', label: 'Spectrogram', type: 'spectrogram-data' }], params: [{ id: 'fs', label: 'Sampling Freq', type: 'number', default: 1.0, required: true }, { id: 'nperseg', label: 'Segment Length', type: 'number', default: 256, required: true }, { id: 'window', label: 'Window', type: 'select', options: ['hann', 'hamming', 'blackman', 'bartlett'], default: 'hann', required: true }] };
+const spectrogramNode: NodeTypeDefinition = { id: 'scipy.spectrogram', name: 'Spectrogram', category: 'signal-processing', icon: 'S', inputs: [{ name: 'data', type: 'matrix-data', label: 'Signal', required: true }], outputs: [{ name: 'result', type: 'spectrogram-data', label: 'Spectrogram', required: false }], params: [{ name: 'fs', label: 'Sample Rate', type: 'number', default: 1.0 }, { name: 'nperseg', label: 'Segment', type: 'number', default: 256 }, { name: 'window', label: 'Window', type: 'select', default: 'hann', options: [{ label: 'Hann', value: 'hann' }, { label: 'Hamming', value: 'hamming' }, { label: 'Blackman', value: 'blackman' }] }], python_handler: 'spectrogram_compute', tags: ['mathematics'] }
 
-export const sqrtmNode: NodeTypeDefinition = { id: 'scipy/linalg/sqrtm', label: 'Matrix Square Root', category: 'solvers', tags: ['scipy', 'numpy'], inputs: [{ id: 'matrix', label: 'Matrix', type: 'matrix-data', required: true }], outputs: [{ id: 'result', label: 'Result', type: 'matrix-data' }], params: [] };
+const sqrtmNode: NodeTypeDefinition = { id: 'scipy.sqrtm', name: 'Matrix Square Root', category: 'linear-algebra', icon: '√', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Result', required: false }], params: [], python_handler: 'matrix_sqrt', tags: ['mathematics', 'quantum'] }
 
-export const squareSignalNode: NodeTypeDefinition = { id: 'scipy/signal/square', label: 'Square Wave', category: 'analysis', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Signal', type: 'xy-data' }], params: [{ id: 'freq', label: 'Frequency', type: 'number', default: 1, required: true }, { id: 'duration', label: 'Duration', type: 'number', default: 1, required: true }, { id: 'num_points', label: 'Points', type: 'number', default: 1000, required: true }, { id: 'duty', label: 'Duty Cycle', type: 'number', default: 0.5, required: true }] };
+const squareSignalNode: NodeTypeDefinition = { id: 'scipy.square-signal', name: 'Square Wave', category: 'signal-processing', icon: '□', inputs: [], outputs: [{ name: 'result', type: 'xy-data', label: 'Signal', required: false }], params: [{ name: 'freq', label: 'Frequency', type: 'number', default: 1 }, { name: 'duration', label: 'Duration', type: 'number', default: 1 }, { name: 'num_points', label: 'Points', type: 'number', default: 1000 }, { name: 'duty', label: 'Duty', type: 'number', default: 0.5 }], python_handler: 'square_signal', tags: ['mathematics'] }
 
-export const stepResponseNode: NodeTypeDefinition = { id: 'scipy/signal/step', label: 'Step Response', category: 'analysis', tags: ['scipy', 'numpy'], inputs: [{ id: 'system_num', label: 'Numerator', type: 'xy-data', required: true }, { id: 'system_den', label: 'Denominator', type: 'xy-data', required: true }], outputs: [{ id: 'result', label: 'Response', type: 'xy-data' }], params: [{ id: 't_end', label: 'Time End', type: 'number', default: 1, required: true }, { id: 'num_points', label: 'Points', type: 'number', default: 200, required: true }] };
+const stepResponseNode: NodeTypeDefinition = { id: 'scipy.step-response', name: 'Step Response', category: 'signal-processing', icon: 'S', inputs: [{ name: 'system_num', type: 'matrix-data', label: 'Numerator', required: true }, { name: 'system_den', type: 'matrix-data', label: 'Denominator', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Response', required: false }], params: [{ name: 't_end', label: 'End Time', type: 'number', default: 1 }, { name: 'num_points', label: 'Points', type: 'number', default: 200 }], python_handler: 'step_response', tags: ['mathematics'] }
 
-export const stftSignalNode: NodeTypeDefinition = { id: 'scipy/signal/stft', label: 'STFT', category: 'analysis', tags: ['scipy', 'numpy'], inputs: [{ id: 'data', label: 'Signal', type: 'xy-data', required: true }], outputs: [{ id: 'result', label: 'STFT', type: 'spectrogram-data' }], params: [{ id: 'fs', label: 'Sampling Freq', type: 'number', default: 1.0, required: true }, { id: 'nperseg', label: 'Segment Length', type: 'number', default: 256, required: true }, { id: 'window', label: 'Window', type: 'select', options: ['hann', 'hamming', 'blackman', 'bartlett'], default: 'hann', required: true }] };
+const stftSignalNode: NodeTypeDefinition = { id: 'scipy.stft-signal', name: 'Short-Time FFT', category: 'signal-processing', icon: 'S', inputs: [{ name: 'data', type: 'matrix-data', label: 'Signal', required: true }], outputs: [{ name: 'result', type: 'spectrogram-data', label: 'STFT', required: false }], params: [{ name: 'fs', label: 'Sample Rate', type: 'number', default: 1.0 }, { name: 'nperseg', label: 'Segment', type: 'number', default: 256 }, { name: 'window', label: 'Window', type: 'select', default: 'hann', options: [{ label: 'Hann', value: 'hann' }, { label: 'Hamming', value: 'hamming' }, { label: 'Blackman', value: 'blackman' }] }], python_handler: 'stft_signal', tags: ['mathematics'] }
 
-export const subspaceAnglesNode: NodeTypeDefinition = { id: 'scipy/linalg/subspace_angles', label: 'Subspace Angles', category: 'solvers', tags: ['scipy', 'numpy'], inputs: [{ id: 'A', label: 'Matrix A', type: 'matrix-data', required: true }, { id: 'B', label: 'Matrix B', type: 'matrix-data', required: true }], outputs: [{ id: 'result', label: 'Angles', type: 'xy-data' }], params: [] };
+const subspaceAnglesNode: NodeTypeDefinition = { id: 'scipy.subspace-angles', name: 'Subspace Angles', category: 'linear-algebra', icon: 'A', inputs: [{ name: 'A', type: 'matrix-data', label: 'A', required: true }, { name: 'B', type: 'matrix-data', label: 'B', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Angles', required: false }], params: [], python_handler: 'subspace_angles', tags: ['mathematics'] }
 
 export function registerScipyBatchBp() {
-  registerNodeType(xlogyNode);
-  registerNodeType(y0Node);
-  registerNodeType(y0ZerosNode);
-  registerNodeType(y1Node);
-  registerNodeType(y1ZerosNode);
-  registerNodeType(y1pZerosNode);
-  registerNodeType(ynNode);
-  registerNodeType(ynZerosNode);
-  registerNodeType(ynpZerosNode);
-  registerNodeType(yvNode);
-  registerNodeType(yveNode);
-  registerNodeType(yvpNode);
-  registerNodeType(zetaNode);
-  registerNodeType(zetacNode);
-  registerNodeType(spectrogramNode);
-  registerNodeType(sqrtmNode);
-  registerNodeType(squareSignalNode);
-  registerNodeType(stepResponseNode);
-  registerNodeType(stftSignalNode);
-  registerNodeType(subspaceAnglesNode);
+  registerNodeType(specialXlogy)
+  registerNodeType(specialY0)
+  registerNodeType(specialY0Zeros)
+  registerNodeType(specialY1)
+  registerNodeType(specialY1Zeros)
+  registerNodeType(specialY1pZeros)
+  registerNodeType(specialYn)
+  registerNodeType(specialYnZeros)
+  registerNodeType(specialYnpZeros)
+  registerNodeType(specialYv)
+  registerNodeType(specialYve)
+  registerNodeType(specialYvp)
+  registerNodeType(specialZeta)
+  registerNodeType(specialZetac)
+  registerNodeType(spectrogramNode)
+  registerNodeType(sqrtmNode)
+  registerNodeType(squareSignalNode)
+  registerNodeType(stepResponseNode)
+  registerNodeType(stftSignalNode)
+  registerNodeType(subspaceAnglesNode)
 }

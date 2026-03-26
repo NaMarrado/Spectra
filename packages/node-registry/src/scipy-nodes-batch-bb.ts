@@ -1,45 +1,65 @@
-import { NodeTypeDefinition, registerNodeType } from '@spectra/node-registry';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const betainccinv: NodeTypeDefinition = { id: 'scipy.special.betainccinv', label: 'Beta Inc Inv', description: 'Inverse of regularized incomplete beta function', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'a', type: 'number', label: 'a', required: false, default: 1.0 }, { name: 'b', type: 'number', label: 'b', required: false, default: 1.0 }, { name: 'y', type: 'number', label: 'y', required: false, default: 0.5 }] };
-const betaincinv: NodeTypeDefinition = { id: 'scipy.special.betaincinv', label: 'Beta Inc Inv Reg', description: 'Inverse of regularized incomplete beta function (variant)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'a', type: 'number', label: 'a', required: false, default: 1.0 }, { name: 'b', type: 'number', label: 'b', required: false, default: 1.0 }, { name: 'y', type: 'number', label: 'y', required: false, default: 0.5 }] };
-const betaln: NodeTypeDefinition = { id: 'scipy.special.betaln', label: 'Beta Ln', description: 'Natural log of absolute beta function', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'a', type: 'number', label: 'a', required: false, default: 1.0 }, { name: 'b', type: 'number', label: 'b', required: false, default: 1.0 }] };
-const biZeros: NodeTypeDefinition = { id: 'scipy.special.bi_zeros', label: 'Airy Bi Zeros', description: 'Compute zeros of Airy function Bi and its derivative', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'bi_zeros', type: 'number', label: 'Zeros' }, { name: 'bi_zeros_prime', type: 'number', label: 'Derivative Zeros' }], params: [{ name: 'nt', type: 'number', label: 'Count', required: false, default: 10 }] };
-const binom: NodeTypeDefinition = { id: 'scipy.special.binom', label: 'Binomial Coefficient', description: 'Binomial coefficient C(n, k)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'n', type: 'number', label: 'n', required: false, default: 1.0 }, { name: 'k', type: 'number', label: 'k', required: false, default: 0.0 }] };
-const boxcox: NodeTypeDefinition = { id: 'scipy.special.boxcox', label: 'Box-Cox Transform', description: 'Box-Cox power transformation', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'x', type: 'number', label: 'x', required: false, default: 1.0 }, { name: 'lmbd', type: 'number', label: 'lambda', required: false, default: 0.0 }] };
-const boxcox1p: NodeTypeDefinition = { id: 'scipy.special.boxcox1p', label: 'Box-Cox 1p Transform', description: 'Box-Cox power transformation for 1+x', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'x', type: 'number', label: 'x', required: false, default: 0.0 }, { name: 'lmbd', type: 'number', label: 'lambda', required: false, default: 0.0 }] };
-const btdtria: NodeTypeDefinition = { id: 'scipy.special.btdtria', label: 'Beta CDF Param a', description: 'Beta CDF inverse with respect to a', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'p', type: 'number', label: 'p', required: false, default: 0.5 }, { name: 'b', type: 'number', label: 'b', required: false, default: 1.0 }, { name: 'x', type: 'number', label: 'x', required: false, default: 0.5 }] };
-const btdtrib: NodeTypeDefinition = { id: 'scipy.special.btdtrib', label: 'Beta CDF Param b', description: 'Beta CDF inverse with respect to b', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'a', type: 'number', label: 'a', required: false, default: 1.0 }, { name: 'p', type: 'number', label: 'p', required: false, default: 0.5 }, { name: 'x', type: 'number', label: 'x', required: false, default: 0.5 }] };
-const cbrt: NodeTypeDefinition = { id: 'scipy.special.cbrt', label: 'Cube Root', description: 'Cube root (preserves sign)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'x', type: 'number', label: 'x', required: false, default: 0.0 }] };
-const chdtr: NodeTypeDefinition = { id: 'scipy.special.chdtr', label: 'Chi2 CDF', description: 'Chi-squared cumulative distribution function', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'v', type: 'number', label: 'DoF', required: false, default: 5.0 }, { name: 'x', type: 'number', label: 'x', required: false, default: 2.0 }] };
-const chdtrc: NodeTypeDefinition = { id: 'scipy.special.chdtrc', label: 'Chi2 Survival', description: 'Chi-squared survival function (1 - CDF)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'v', type: 'number', label: 'DoF', required: false, default: 5.0 }, { name: 'x', type: 'number', label: 'x', required: false, default: 2.0 }] };
-const chdtri: NodeTypeDefinition = { id: 'scipy.special.chdtri', label: 'Chi2 CDF Inv', description: 'Chi-squared CDF inverse (quantile)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'v', type: 'number', label: 'DoF', required: false, default: 5.0 }, { name: 'p', type: 'number', label: 'p', required: false, default: 0.5 }] };
-const chdtriv: NodeTypeDefinition = { id: 'scipy.special.chdtriv', label: 'Chi2 DoF Inv', description: 'Chi-squared inverse with respect to DoF', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'p', type: 'number', label: 'p', required: false, default: 0.5 }, { name: 'x', type: 'number', label: 'x', required: false, default: 2.0 }] };
-const chebycPoly: NodeTypeDefinition = { id: 'scipy.special.chebyc_poly', label: 'Chebyshev Poly C', description: 'Chebyshev polynomial of first kind C_n', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'coefficients', type: 'number', label: 'Coefficients' }, { name: 'degree', type: 'number', label: 'Degree' }], params: [{ name: 'n', type: 'number', label: 'Degree n', required: false, default: 0 }] };
-const chebySPoly: NodeTypeDefinition = { id: 'scipy.special.chebys_poly', label: 'Chebyshev Poly S', description: 'Chebyshev polynomial of second kind S_n', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'coefficients', type: 'number', label: 'Coefficients' }, { name: 'degree', type: 'number', label: 'Degree' }], params: [{ name: 'n', type: 'number', label: 'Degree n', required: false, default: 0 }] };
-const chebytPoly: NodeTypeDefinition = { id: 'scipy.special.chebyt_poly', label: 'Chebyshev Poly T', description: 'Chebyshev polynomial of first kind T_n', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'coefficients', type: 'number', label: 'Coefficients' }, { name: 'degree', type: 'number', label: 'Degree' }], params: [{ name: 'n', type: 'number', label: 'Degree n', required: false, default: 0 }] };
-const chebuyPoly: NodeTypeDefinition = { id: 'scipy.special.chebyu_poly', label: 'Chebyshev Poly U', description: 'Chebyshev polynomial of second kind U_n', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'coefficients', type: 'number', label: 'Coefficients' }, { name: 'degree', type: 'number', label: 'Degree' }], params: [{ name: 'n', type: 'number', label: 'Degree n', required: false, default: 0 }] };
-const chndtr: NodeTypeDefinition = { id: 'scipy.special.chndtr', label: 'Non-central Chi2 CDF', description: 'Non-central chi-squared CDF', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'x', type: 'number', label: 'x', required: false, default: 2.0 }, { name: 'df', type: 'number', label: 'DoF', required: false, default: 5.0 }, { name: 'nc', type: 'number', label: 'Non-centrality', required: false, default: 1.0 }] };
-const chndtridf: NodeTypeDefinition = { id: 'scipy.special.chndtridf', label: 'Non-central Chi2 DoF Inv', description: 'Non-central chi-squared DoF inverse', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result' }], params: [{ name: 'x', type: 'number', label: 'x', required: false, default: 2.0 }, { name: 'p', type: 'number', label: 'p', required: false, default: 0.5 }, { name: 'nc', type: 'number', label: 'Non-centrality', required: false, default: 1.0 }] };
+const specialBetainccinv: NodeTypeDefinition = { id: 'scipy.betainccinv', name: 'Beta Inc Complement Inv', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'b', label: 'b', type: 'number', default: 1 }, { name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_betainccinv', tags: ['mathematics'] }
+
+const specialBetaincinv: NodeTypeDefinition = { id: 'scipy.betaincinv', name: 'Beta Inc Inverse', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'b', label: 'b', type: 'number', default: 1 }, { name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_betaincinv', tags: ['mathematics'] }
+
+const specialBetaln: NodeTypeDefinition = { id: 'scipy.betaln', name: 'Log Beta', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'b', label: 'b', type: 'number', default: 1 }], python_handler: 'special_betaln', tags: ['mathematics'] }
+
+const specialBiZeros: NodeTypeDefinition = { id: 'scipy.bi-zeros', name: 'Airy Bi Zeros', category: 'special-functions', icon: 'A', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_bi_zeros', tags: ['mathematics'] }
+
+const specialBinom: NodeTypeDefinition = { id: 'scipy.binom-coeff', name: 'Binomial Coefficient', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'k', label: 'k', type: 'number', default: 5 }], python_handler: 'special_binom', tags: ['mathematics'] }
+
+const specialBoxcox: NodeTypeDefinition = { id: 'scipy.boxcox-special', name: 'Box-Cox Transform', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }, { name: 'lmbd', label: 'Lambda', type: 'number', default: 0 }], python_handler: 'special_boxcox_special', tags: ['mathematics'] }
+
+const specialBoxcox1p: NodeTypeDefinition = { id: 'scipy.boxcox1p', name: 'Box-Cox 1+x', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0 }, { name: 'lmbd', label: 'Lambda', type: 'number', default: 0 }], python_handler: 'special_boxcox1p', tags: ['mathematics'] }
+
+const specialBtdtria: NodeTypeDefinition = { id: 'scipy.btdtria', name: 'Beta CDF Inv a', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'b', label: 'b', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 0.5 }], python_handler: 'special_btdtria', tags: ['mathematics'] }
+
+const specialBtdtrib: NodeTypeDefinition = { id: 'scipy.btdtrib', name: 'Beta CDF Inv b', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'x', label: 'x', type: 'number', default: 0.5 }], python_handler: 'special_btdtrib', tags: ['mathematics'] }
+
+const specialCbrt: NodeTypeDefinition = { id: 'scipy.cbrt', name: 'Cube Root', category: 'special-functions', icon: '∛', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 8 }], python_handler: 'special_cbrt', tags: ['mathematics'] }
+
+const specialChdtr: NodeTypeDefinition = { id: 'scipy.chdtr', name: 'Chi-Squared CDF', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'CDF', required: false }], params: [{ name: 'v', label: 'df', type: 'number', default: 5 }, { name: 'x', label: 'x', type: 'number', default: 2 }], python_handler: 'special_chdtr', tags: ['mathematics'] }
+
+const specialChdtrc: NodeTypeDefinition = { id: 'scipy.chdtrc', name: 'Chi-Squared Survival', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'v', label: 'df', type: 'number', default: 5 }, { name: 'x', label: 'x', type: 'number', default: 2 }], python_handler: 'special_chdtrc', tags: ['mathematics'] }
+
+const specialChdtri: NodeTypeDefinition = { id: 'scipy.chdtri', name: 'Chi-Squared Inverse', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'v', label: 'df', type: 'number', default: 5 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_chdtri', tags: ['mathematics'] }
+
+const specialChdtriv: NodeTypeDefinition = { id: 'scipy.chdtriv', name: 'Chi-Squared Inverse df', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'x', label: 'x', type: 'number', default: 2 }], python_handler: 'special_chdtriv', tags: ['mathematics'] }
+
+const specialChebycPoly: NodeTypeDefinition = { id: 'scipy.chebyc-poly', name: 'Chebyshev C Polynomial', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_chebyc_poly', tags: ['mathematics'] }
+
+const specialChebysPoly: NodeTypeDefinition = { id: 'scipy.chebys-poly', name: 'Chebyshev S Polynomial', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_chebys_poly', tags: ['mathematics'] }
+
+const specialChebytPoly: NodeTypeDefinition = { id: 'scipy.chebyt-poly', name: 'Chebyshev T Polynomial', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_chebyt_poly', tags: ['mathematics'] }
+
+const specialChebyuPoly: NodeTypeDefinition = { id: 'scipy.chebyu-poly', name: 'Chebyshev U Polynomial', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_chebyu_poly', tags: ['mathematics'] }
+
+const specialChndtr: NodeTypeDefinition = { id: 'scipy.chndtr', name: 'Non-central Chi2 CDF', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'CDF', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 2 }, { name: 'df', label: 'df', type: 'number', default: 5 }, { name: 'nc', label: 'nc', type: 'number', default: 1 }], python_handler: 'special_chndtr', tags: ['mathematics'] }
+
+const specialChndtridf: NodeTypeDefinition = { id: 'scipy.chndtridf', name: 'Non-central Chi2 Inv df', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 2 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'nc', label: 'nc', type: 'number', default: 1 }], python_handler: 'special_chndtridf', tags: ['mathematics'] }
 
 export function registerScipyBatchBb() {
-  registerNodeType(betainccinv);
-  registerNodeType(betaincinv);
-  registerNodeType(betaln);
-  registerNodeType(biZeros);
-  registerNodeType(binom);
-  registerNodeType(boxcox);
-  registerNodeType(boxcox1p);
-  registerNodeType(btdtria);
-  registerNodeType(btdtrib);
-  registerNodeType(cbrt);
-  registerNodeType(chdtr);
-  registerNodeType(chdtrc);
-  registerNodeType(chdtri);
-  registerNodeType(chdtriv);
-  registerNodeType(chebycPoly);
-  registerNodeType(chebySPoly);
-  registerNodeType(chebytPoly);
-  registerNodeType(chebuyPoly);
-  registerNodeType(chndtr);
-  registerNodeType(chndtridf);
+  registerNodeType(specialBetainccinv)
+  registerNodeType(specialBetaincinv)
+  registerNodeType(specialBetaln)
+  registerNodeType(specialBiZeros)
+  registerNodeType(specialBinom)
+  registerNodeType(specialBoxcox)
+  registerNodeType(specialBoxcox1p)
+  registerNodeType(specialBtdtria)
+  registerNodeType(specialBtdtrib)
+  registerNodeType(specialCbrt)
+  registerNodeType(specialChdtr)
+  registerNodeType(specialChdtrc)
+  registerNodeType(specialChdtri)
+  registerNodeType(specialChdtriv)
+  registerNodeType(specialChebycPoly)
+  registerNodeType(specialChebysPoly)
+  registerNodeType(specialChebytPoly)
+  registerNodeType(specialChebyuPoly)
+  registerNodeType(specialChndtr)
+  registerNodeType(specialChndtridf)
 }

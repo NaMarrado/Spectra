@@ -23,3 +23,11 @@ hele mozna bych tam dal nejaky gpu/cpu/memory tracker do toho popupu na ten rese
   - PubChemPy — nové nody (SMILES, 3D conformer, properties), potřebuje nový viewer
   - CuPy — rozšíření GPU akcelerace (FFT, sparse, linalg)
   - nvmath — GPU FFT, GPU solvers (doplní CuPy)
+
+SCIPY TS BATCH FIXY (44 souborů):
+  - aa-ah: DONE (kategorie + porty opraveny)
+  - ai-br: NEED FIX — ale NEFIXOVAT tagy dokud se nerozhodne doménový systém
+  - Problémy: chybějící required/label na portech, python_handler s handle_ prefixem, emoji ikony, špatné id formáty, tags jako 'signal'/'statistics' místo domén
+  - BLOCKER: musíme nejdřív rozhodnout hierarchický doménový systém (mathematics/quantum/optics/chemistry/physics/materials + subdomény) — viz CLAUDE.md
+  - Pak fixnout VŠECHNY batch soubory najednou se správnými tagy
+  - Pak fixnout i stávající quantum/optics/numpy/chemistry nody

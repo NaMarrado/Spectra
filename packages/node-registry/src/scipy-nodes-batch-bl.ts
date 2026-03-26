@@ -1,64 +1,65 @@
-import { NodeTypeDefinition, registerNodeType } from '@spectra/graph-engine';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const ncfdtrinc: NodeTypeDefinition = { id: 'scipy.special.ncfdtrinc', label: 'NC F Distribution (inc)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'dfn', label: 'dfn', type: 'number', required: true, default: 5.0 }, { id: 'dfd', label: 'dfd', type: 'number', required: true, default: 10.0 }, { id: 'p', label: 'p', type: 'number', required: true, default: 0.5 }, { id: 'f', label: 'f', type: 'number', required: true, default: 2.0 }] };
+const specialNcfdtrinc: NodeTypeDefinition = { id: 'scipy.ncfdtrinc', name: 'NC F Inv nc', category: 'special-functions', icon: 'F', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'dfn', label: 'dfn', type: 'number', default: 5 }, { name: 'dfd', label: 'dfd', type: 'number', default: 10 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'f', label: 'f', type: 'number', default: 2 }], python_handler: 'special_ncfdtrinc', tags: ['mathematics'] }
 
-const nctdtr: NodeTypeDefinition = { id: 'scipy.special.nctdtr', label: 'NC t Distribution', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'df', label: 'df', type: 'number', required: true, default: 5.0 }, { id: 'nc', label: 'nc', type: 'number', required: true, default: 1.0 }, { id: 't', label: 't', type: 'number', required: true, default: 2.0 }] };
+const specialNctdtr: NodeTypeDefinition = { id: 'scipy.nctdtr', name: 'NC t-Distribution CDF', category: 'special-functions', icon: 't', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'CDF', required: false }], params: [{ name: 'df', label: 'df', type: 'number', default: 5 }, { name: 'nc', label: 'nc', type: 'number', default: 1 }, { name: 't', label: 't', type: 'number', default: 2 }], python_handler: 'special_nctdtr', tags: ['mathematics'] }
 
-const nctdtridf: NodeTypeDefinition = { id: 'scipy.special.nctdtridf', label: 'NC t Distribution (inv df)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'p', label: 'p', type: 'number', required: true, default: 0.5 }, { id: 'nc', label: 'nc', type: 'number', required: true, default: 1.0 }, { id: 't', label: 't', type: 'number', required: true, default: 2.0 }] };
+const specialNctdtridf: NodeTypeDefinition = { id: 'scipy.nctdtridf', name: 'NC t Inv df', category: 'special-functions', icon: 't', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'nc', label: 'nc', type: 'number', default: 1 }, { name: 't', label: 't', type: 'number', default: 2 }], python_handler: 'special_nctdtridf', tags: ['mathematics'] }
 
-const nctdtrinc: NodeTypeDefinition = { id: 'scipy.special.nctdtrinc', label: 'NC t Distribution (inv nc)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'df', label: 'df', type: 'number', required: true, default: 5.0 }, { id: 'p', label: 'p', type: 'number', required: true, default: 0.5 }, { id: 't', label: 't', type: 'number', required: true, default: 2.0 }] };
+const specialNctdtrinc: NodeTypeDefinition = { id: 'scipy.nctdtrinc', name: 'NC t Inv nc', category: 'special-functions', icon: 't', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'df', label: 'df', type: 'number', default: 5 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 't', label: 't', type: 'number', default: 2 }], python_handler: 'special_nctdtrinc', tags: ['mathematics'] }
 
-const nctdtrit: NodeTypeDefinition = { id: 'scipy.special.nctdtrit', label: 'NC t Distribution (inv t)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'df', label: 'df', type: 'number', required: true, default: 5.0 }, { id: 'nc', label: 'nc', type: 'number', required: true, default: 1.0 }, { id: 'p', label: 'p', type: 'number', required: true, default: 0.5 }] };
+const specialNctdtrit: NodeTypeDefinition = { id: 'scipy.nctdtrit', name: 'NC t Inv t', category: 'special-functions', icon: 't', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'df', label: 'df', type: 'number', default: 5 }, { name: 'nc', label: 'nc', type: 'number', default: 1 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_nctdtrit', tags: ['mathematics'] }
 
-const ndtr: NodeTypeDefinition = { id: 'scipy.special.ndtr', label: 'Normal Distribution CDF', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialNdtr: NodeTypeDefinition = { id: 'scipy.ndtr', name: 'Normal CDF', category: 'special-functions', icon: 'N', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'CDF', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_ndtr', tags: ['mathematics'] }
 
-const ndtri: NodeTypeDefinition = { id: 'scipy.special.ndtri', label: 'Normal Distribution (inv)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'y', label: 'y', type: 'number', required: true, default: 0.5 }] };
+const specialNdtri: NodeTypeDefinition = { id: 'scipy.ndtri', name: 'Normal Inv CDF', category: 'special-functions', icon: 'N', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_ndtri', tags: ['mathematics'] }
 
-const ndtri_exp: NodeTypeDefinition = { id: 'scipy.special.ndtri_exp', label: 'Normal Distribution (inv exp)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'y', label: 'y', type: 'number', required: true, default: 0.5 }] };
+const specialNdtriExp: NodeTypeDefinition = { id: 'scipy.ndtri-exp', name: 'Normal Inv CDF (exp)', category: 'special-functions', icon: 'N', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'y', label: 'y', type: 'number', default: -1 }], python_handler: 'special_ndtri_exp', tags: ['mathematics'] }
 
-const nrdtrimn: NodeTypeDefinition = { id: 'scipy.special.nrdtrimn', label: 'Non-central t (inv mean)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'p', label: 'p', type: 'number', required: true, default: 0.5 }, { id: 'x', label: 'x', type: 'number', required: true, default: 1.0 }, { id: 'std', label: 'std', type: 'number', required: true, default: 1.0 }] };
+const specialNrdtrimn: NodeTypeDefinition = { id: 'scipy.nrdtrimn', name: 'Normal Inv Mean', category: 'special-functions', icon: 'N', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'x', label: 'x', type: 'number', default: 0 }, { name: 'std', label: 'std', type: 'number', default: 1 }], python_handler: 'special_nrdtrimn', tags: ['mathematics'] }
 
-const nrdtrisd: NodeTypeDefinition = { id: 'scipy.special.nrdtrisd', label: 'Non-central t (inv std)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'p', label: 'p', type: 'number', required: true, default: 0.5 }, { id: 'x', label: 'x', type: 'number', required: true, default: 1.0 }, { id: 'mn', label: 'mn', type: 'number', required: true, default: 0.0 }] };
+const specialNrdtrisd: NodeTypeDefinition = { id: 'scipy.nrdtrisd', name: 'Normal Inv Std', category: 'special-functions', icon: 'N', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'x', label: 'x', type: 'number', default: 0 }, { name: 'mn', label: 'mean', type: 'number', default: 0 }], python_handler: 'special_nrdtrisd', tags: ['mathematics'] }
 
-const obl_ang1: NodeTypeDefinition = { id: 'scipy.special.obl_ang1', label: 'Oblate Angular (1st)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }, { id: 'derivative', label: 'Derivative', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }, { id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialOblAng1: NodeTypeDefinition = { id: 'scipy.obl-ang1', name: 'Oblate Angular 1', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_obl_ang1', tags: ['mathematics'] }
 
-const obl_ang1_cv: NodeTypeDefinition = { id: 'scipy.special.obl_ang1_cv', label: 'Oblate Angular CV (1st)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }, { id: 'derivative', label: 'Derivative', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }, { id: 'cv', label: 'cv', type: 'number', required: true, default: 0.0 }, { id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialOblAng1Cv: NodeTypeDefinition = { id: 'scipy.obl-ang1-cv', name: 'Oblate Angular 1 CV', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'cv', label: 'cv', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_obl_ang1_cv', tags: ['mathematics'] }
 
-const obl_cv: NodeTypeDefinition = { id: 'scipy.special.obl_cv', label: 'Oblate Characteristic Value', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }] };
+const specialOblCv: NodeTypeDefinition = { id: 'scipy.obl-cv', name: 'Oblate Characteristic', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }], python_handler: 'special_obl_cv', tags: ['mathematics'] }
 
-const obl_cv_seq: NodeTypeDefinition = { id: 'scipy.special.obl_cv_seq', label: 'Oblate CV Sequence', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'values', label: 'Values', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }] };
+const specialOblCvSeq: NodeTypeDefinition = { id: 'scipy.obl-cv-seq', name: 'Oblate Char Sequence', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Values', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 5 }, { name: 'c', label: 'c', type: 'number', default: 1 }], python_handler: 'special_obl_cv_seq', tags: ['mathematics'] }
 
-const obl_rad1: NodeTypeDefinition = { id: 'scipy.special.obl_rad1', label: 'Oblate Radial (1st)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }, { id: 'derivative', label: 'Derivative', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }, { id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialOblRad1: NodeTypeDefinition = { id: 'scipy.obl-rad1', name: 'Oblate Radial 1', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_obl_rad1', tags: ['mathematics'] }
 
-const obl_rad1_cv: NodeTypeDefinition = { id: 'scipy.special.obl_rad1_cv', label: 'Oblate Radial CV (1st)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }, { id: 'derivative', label: 'Derivative', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }, { id: 'cv', label: 'cv', type: 'number', required: true, default: 0.0 }, { id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialOblRad1Cv: NodeTypeDefinition = { id: 'scipy.obl-rad1-cv', name: 'Oblate Radial 1 CV', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'cv', label: 'cv', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_obl_rad1_cv', tags: ['mathematics'] }
 
-const obl_rad2: NodeTypeDefinition = { id: 'scipy.special.obl_rad2', label: 'Oblate Radial (2nd)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }, { id: 'derivative', label: 'Derivative', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }, { id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialOblRad2: NodeTypeDefinition = { id: 'scipy.obl-rad2', name: 'Oblate Radial 2', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_obl_rad2', tags: ['mathematics'] }
 
-const obl_rad2_cv: NodeTypeDefinition = { id: 'scipy.special.obl_rad2_cv', label: 'Oblate Radial CV (2nd)', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'number', required: true }, { id: 'derivative', label: 'Derivative', type: 'number', required: true }], params: [{ id: 'm', label: 'm', type: 'number', required: true, default: 0 }, { id: 'n', label: 'n', type: 'number', required: true, default: 0 }, { id: 'c', label: 'c', type: 'number', required: true, default: 0.0 }, { id: 'cv', label: 'cv', type: 'number', required: true, default: 0.0 }, { id: 'x', label: 'x', type: 'number', required: true, default: 0.0 }] };
+const specialOblRad2Cv: NodeTypeDefinition = { id: 'scipy.obl-rad2-cv', name: 'Oblate Radial 2 CV', category: 'special-functions', icon: 'O', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'cv', label: 'cv', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_obl_rad2_cv', tags: ['mathematics'] }
 
-const special_ortho_group: NodeTypeDefinition = { id: 'scipy.stats.special_ortho_group', label: 'Special Orthogonal Group', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'data', label: 'Data', type: 'number', required: true }, { id: 'shape', label: 'Shape', type: 'number', required: true }], params: [{ id: 'dim', label: 'dim', type: 'number', required: true, default: 3 }, { id: 'size', label: 'size', type: 'number', required: true, default: 1 }] };
+const specialOrthoGroup: NodeTypeDefinition = { id: 'scipy.special-ortho-group', name: 'Special Orthogonal Group', category: 'statistics', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'dim', label: 'Dimension', type: 'number', default: 3 }, { name: 'size', label: 'Size', type: 'number', default: 1 }], python_handler: 'special_ortho_group', tags: ['mathematics'] }
 
-const owens_t: NodeTypeDefinition = { id: 'scipy.special.owens_t', label: "Owen's T Function", category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], params: [{ id: 'h', label: 'h', type: 'number', required: true, default: 0.0 }, { id: 'a', label: 'a', type: 'number', required: true, default: 0.0 }] };
+const specialOwensT: NodeTypeDefinition = { id: 'scipy.owens-t', name: "Owen's T Function", category: 'special-functions', icon: 'T', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'h', label: 'h', type: 'number', default: 0 }, { name: 'a', label: 'a', type: 'number', default: 0 }], python_handler: 'special_owens_t', tags: ['mathematics'] }
 
 export function registerScipyBatchBl() {
-  registerNodeType(ncfdtrinc);
-  registerNodeType(nctdtr);
-  registerNodeType(nctdtridf);
-  registerNodeType(nctdtrinc);
-  registerNodeType(nctdtrit);
-  registerNodeType(ndtr);
-  registerNodeType(ndtri);
-  registerNodeType(ndtri_exp);
-  registerNodeType(nrdtrimn);
-  registerNodeType(nrdtrisd);
-  registerNodeType(obl_ang1);
-  registerNodeType(obl_ang1_cv);
-  registerNodeType(obl_cv);
-  registerNodeType(obl_cv_seq);
-  registerNodeType(obl_rad1);
-  registerNodeType(obl_rad1_cv);
-  registerNodeType(obl_rad2);
-  registerNodeType(obl_rad2_cv);
-  registerNodeType(special_ortho_group);
-  registerNodeType(owens_t);
+  registerNodeType(specialNcfdtrinc)
+  registerNodeType(specialNctdtr)
+  registerNodeType(specialNctdtridf)
+  registerNodeType(specialNctdtrinc)
+  registerNodeType(specialNctdtrit)
+  registerNodeType(specialNdtr)
+  registerNodeType(specialNdtri)
+  registerNodeType(specialNdtriExp)
+  registerNodeType(specialNrdtrimn)
+  registerNodeType(specialNrdtrisd)
+  registerNodeType(specialOblAng1)
+  registerNodeType(specialOblAng1Cv)
+  registerNodeType(specialOblCv)
+  registerNodeType(specialOblCvSeq)
+  registerNodeType(specialOblRad1)
+  registerNodeType(specialOblRad1Cv)
+  registerNodeType(specialOblRad2)
+  registerNodeType(specialOblRad2Cv)
+  registerNodeType(specialOrthoGroup)
+  registerNodeType(specialOwensT)
 }

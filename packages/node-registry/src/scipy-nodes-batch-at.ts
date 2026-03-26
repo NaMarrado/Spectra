@@ -1,32 +1,65 @@
-import { NodeTypeDefinition } from '@spectra/types';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const nodes: NodeTypeDefinition[] = [
-  { id: 'scipy:hankel', label: 'Hankel Matrix', category: 'solvers', inputs: [{ name: 'c', type: 'matrix-data', label: 'First Column', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Hankel Matrix' }], params: [{ name: 'r_json', label: 'Last Row (JSON)', type: 'text', default: '' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:helmert', label: 'Helmert Matrix', category: 'solvers', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Helmert Matrix' }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:hessenberg', label: 'Hessenberg Decomposition', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'H', type: 'matrix-data', label: 'H (Hessenberg)' }, { name: 'Q', type: 'matrix-data', label: 'Q (Unitary)' }], params: [{ name: 'calc_q', label: 'Calculate Q', type: 'select', default: 'true' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:hilbert-matrix', label: 'Hilbert Matrix', category: 'solvers', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Hilbert Matrix' }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:inv', label: 'Matrix Inverse', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Inverse Matrix' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:invhilbert', label: 'Inverse Hilbert Matrix', category: 'solvers', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Inv Hilbert Matrix' }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:invpascal', label: 'Inverse Pascal Matrix', category: 'solvers', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Inv Pascal Matrix' }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }, { name: 'kind', label: 'Kind', type: 'select', default: 'symmetric' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:ishermitian', label: 'Is Hermitian', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'number', label: 'Is Hermitian (0/1)' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:issymmetric', label: 'Is Symmetric', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'number', label: 'Is Symmetric (0/1)' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:khatri-rao', label: 'Khatri-Rao Product', category: 'solvers', inputs: [{ name: 'A', type: 'matrix-data', label: 'Matrix A', required: true }, { name: 'B', type: 'matrix-data', label: 'Matrix B', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Khatri-Rao Product' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:ldl', label: 'LDL Decomposition', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'L', type: 'matrix-data', label: 'L (Lower)' }, { name: 'D', type: 'matrix-data', label: 'D (Diagonal)' }, { name: 'perm', type: 'matrix-data', label: 'Permutation' }], params: [{ name: 'lower', label: 'Lower Decomposition', type: 'select', default: 'true' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:leslie', label: 'Leslie Matrix', category: 'solvers', inputs: [{ name: 'f', type: 'matrix-data', label: 'Fecundity', required: true }, { name: 's', type: 'matrix-data', label: 'Survival', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Leslie Matrix' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:lstsq', label: 'Least Squares Solver', category: 'solvers', inputs: [{ name: 'a', type: 'matrix-data', label: 'Coefficient Matrix', required: true }, { name: 'b', type: 'matrix-data', label: 'Ordinate Values', required: true }], outputs: [{ name: 'x', type: 'matrix-data', label: 'Solution' }, { name: 'residues', type: 'matrix-data', label: 'Residues' }, { name: 'rank', type: 'number', label: 'Rank' }, { name: 'singular_values', type: 'matrix-data', label: 'Singular Values' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:norm-linalg', label: 'Matrix Norm', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'number', label: 'Norm Value' }], params: [{ name: 'ord', label: 'Norm Type', type: 'select', default: 'fro' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:ordqz', label: 'Ordered QZ Decomposition', category: 'solvers', inputs: [{ name: 'A', type: 'matrix-data', label: 'Matrix A', required: true }, { name: 'B', type: 'matrix-data', label: 'Matrix B', required: true }], outputs: [{ name: 'AA', type: 'matrix-data', label: 'AA (Upper Triangular)' }, { name: 'BB', type: 'matrix-data', label: 'BB (Upper Triangular)' }, { name: 'Q', type: 'matrix-data', label: 'Q (Unitary)' }, { name: 'Z', type: 'matrix-data', label: 'Z (Unitary)' }], params: [{ name: 'sort', label: 'Sort By', type: 'select', default: 'lhp' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:pascal', label: 'Pascal Matrix', category: 'solvers', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Pascal Matrix' }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }, { name: 'kind', label: 'Kind', type: 'select', default: 'symmetric' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:pinv', label: 'Pseudo-Inverse', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Pseudo-Inverse' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:pinvh', label: 'Pseudo-Inverse Hermitian', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Hermitian Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Pseudo-Inverse' }], params: [], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:qr', label: 'QR Decomposition', category: 'solvers', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'Q', type: 'matrix-data', label: 'Q (Orthogonal)' }, { name: 'R', type: 'matrix-data', label: 'R (Upper Triangular)' }, { name: 'P', type: 'matrix-data', label: 'P (Pivot)' }], params: [{ name: 'mode', label: 'Mode', type: 'select', default: 'full' }, { name: 'pivoting', label: 'Pivoting', type: 'select', default: 'false' }], tags: ['scipy', 'numpy'] },
-  { id: 'scipy:qz', label: 'QZ Decomposition', category: 'solvers', inputs: [{ name: 'A', type: 'matrix-data', label: 'Matrix A', required: true }, { name: 'B', type: 'matrix-data', label: 'Matrix B', required: true }], outputs: [{ name: 'AA', type: 'matrix-data', label: 'AA (Upper Triangular)' }, { name: 'BB', type: 'matrix-data', label: 'BB (Upper Triangular)' }, { name: 'Q', type: 'matrix-data', label: 'Q (Unitary)' }, { name: 'Z', type: 'matrix-data', label: 'Z (Unitary)' }], params: [{ name: 'output', label: 'Output Type', type: 'select', default: 'real' }], tags: ['scipy', 'numpy'] },
-];
+const scipyHankel: NodeTypeDefinition = { id: 'scipy.hankel', name: 'Hankel Matrix', category: 'linear-algebra', icon: 'H', inputs: [{ name: 'c', type: 'matrix-data', label: 'Column', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'r_json', label: 'Last Row', type: 'text', default: '' }], python_handler: 'scipy_hankel', tags: ['mathematics'] }
+
+const scipyHelmert: NodeTypeDefinition = { id: 'scipy.helmert', name: 'Helmert Matrix', category: 'linear-algebra', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }], python_handler: 'scipy_helmert', tags: ['mathematics'] }
+
+const scipyHessenberg: NodeTypeDefinition = { id: 'scipy.hessenberg', name: 'Hessenberg Decomposition', category: 'linear-algebra', icon: 'H', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'H, Q', required: false }], params: [{ name: 'calc_q', label: 'Calc Q', type: 'select', default: 'true', options: [{ label: 'Yes', value: 'true' }, { label: 'No', value: 'false' }] }], python_handler: 'scipy_hessenberg', tags: ['mathematics'] }
+
+const scipyHilbertMatrix: NodeTypeDefinition = { id: 'scipy.hilbert-matrix', name: 'Hilbert Matrix', category: 'linear-algebra', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }], python_handler: 'scipy_hilbert_matrix', tags: ['mathematics'] }
+
+const scipyInv: NodeTypeDefinition = { id: 'scipy.inv', name: 'Matrix Inverse', category: 'linear-algebra', icon: 'I', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Inverse', required: false }], params: [], python_handler: 'scipy_inv', tags: ['mathematics'] }
+
+const scipyInvhilbert: NodeTypeDefinition = { id: 'scipy.invhilbert', name: 'Inverse Hilbert Matrix', category: 'linear-algebra', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }], python_handler: 'scipy_invhilbert', tags: ['mathematics'] }
+
+const scipyInvpascal: NodeTypeDefinition = { id: 'scipy.invpascal', name: 'Inverse Pascal Matrix', category: 'linear-algebra', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }, { name: 'kind', label: 'Kind', type: 'select', default: 'symmetric', options: [{ label: 'Symmetric', value: 'symmetric' }, { label: 'Lower', value: 'lower' }, { label: 'Upper', value: 'upper' }] }], python_handler: 'scipy_invpascal', tags: ['mathematics'] }
+
+const scipyIshermitian: NodeTypeDefinition = { id: 'scipy.ishermitian', name: 'Is Hermitian', category: 'linear-algebra', icon: '?', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'number', label: 'Result', required: false }], params: [], python_handler: 'scipy_ishermitian', tags: ['mathematics'] }
+
+const scipyIssymmetric: NodeTypeDefinition = { id: 'scipy.issymmetric', name: 'Is Symmetric', category: 'linear-algebra', icon: '?', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'number', label: 'Result', required: false }], params: [], python_handler: 'scipy_issymmetric', tags: ['mathematics'] }
+
+const scipyKhatriRao: NodeTypeDefinition = { id: 'scipy.khatri-rao', name: 'Khatri-Rao Product', category: 'linear-algebra', icon: 'K', inputs: [{ name: 'A', type: 'matrix-data', label: 'A', required: true }, { name: 'B', type: 'matrix-data', label: 'B', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Product', required: false }], params: [], python_handler: 'scipy_khatri_rao', tags: ['mathematics'] }
+
+const scipyLdl: NodeTypeDefinition = { id: 'scipy.ldl', name: 'LDL Decomposition', category: 'linear-algebra', icon: 'L', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'L, D, perm', required: false }], params: [{ name: 'lower', label: 'Lower', type: 'select', default: 'true', options: [{ label: 'Yes', value: 'true' }, { label: 'No', value: 'false' }] }], python_handler: 'scipy_ldl', tags: ['mathematics'] }
+
+const scipyLeslie: NodeTypeDefinition = { id: 'scipy.leslie', name: 'Leslie Matrix', category: 'linear-algebra', icon: 'L', inputs: [{ name: 'f', type: 'matrix-data', label: 'Fecundity', required: true }, { name: 's', type: 'matrix-data', label: 'Survival', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [], python_handler: 'scipy_leslie', tags: ['mathematics'] }
+
+const scipyLstsq: NodeTypeDefinition = { id: 'scipy.lstsq', name: 'Least Squares Solver', category: 'linear-algebra', icon: 'L', inputs: [{ name: 'a', type: 'matrix-data', label: 'A', required: true }, { name: 'b', type: 'matrix-data', label: 'b', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Solution', required: false }], params: [], python_handler: 'scipy_lstsq', tags: ['mathematics'] }
+
+const scipyNormLinalg: NodeTypeDefinition = { id: 'scipy.norm-linalg', name: 'Matrix Norm', category: 'linear-algebra', icon: 'N', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'number', label: 'Norm', required: false }], params: [{ name: 'ord', label: 'Order', type: 'select', default: 'fro', options: [{ label: 'Frobenius', value: 'fro' }, { label: '1', value: '1' }, { label: '2', value: '2' }, { label: 'Inf', value: 'inf' }] }], python_handler: 'scipy_norm_linalg', tags: ['mathematics'] }
+
+const scipyOrdqz: NodeTypeDefinition = { id: 'scipy.ordqz', name: 'Ordered QZ', category: 'linear-algebra', icon: 'Q', inputs: [{ name: 'A', type: 'matrix-data', label: 'A', required: true }, { name: 'B', type: 'matrix-data', label: 'B', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Result', required: false }], params: [{ name: 'sort', label: 'Sort', type: 'select', default: 'lhp', options: [{ label: 'LHP', value: 'lhp' }, { label: 'RHP', value: 'rhp' }, { label: 'IUC', value: 'iuc' }, { label: 'OUC', value: 'ouc' }] }], python_handler: 'scipy_ordqz', tags: ['mathematics'] }
+
+const scipyPascal: NodeTypeDefinition = { id: 'scipy.pascal', name: 'Pascal Matrix', category: 'linear-algebra', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Matrix', required: false }], params: [{ name: 'n', label: 'Size', type: 'number', default: 4 }, { name: 'kind', label: 'Kind', type: 'select', default: 'symmetric', options: [{ label: 'Symmetric', value: 'symmetric' }, { label: 'Lower', value: 'lower' }, { label: 'Upper', value: 'upper' }] }], python_handler: 'scipy_pascal', tags: ['mathematics'] }
+
+const scipyPinv: NodeTypeDefinition = { id: 'scipy.pinv', name: 'Pseudo-Inverse', category: 'linear-algebra', icon: 'P', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Pseudo-Inverse', required: false }], params: [], python_handler: 'scipy_pinv', tags: ['mathematics'] }
+
+const scipyPinvh: NodeTypeDefinition = { id: 'scipy.pinvh', name: 'Hermitian Pseudo-Inverse', category: 'linear-algebra', icon: 'P', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Pseudo-Inverse', required: false }], params: [], python_handler: 'scipy_pinvh', tags: ['mathematics'] }
+
+const scipyQr: NodeTypeDefinition = { id: 'scipy.qr', name: 'QR Decomposition', category: 'linear-algebra', icon: 'Q', inputs: [{ name: 'matrix', type: 'matrix-data', label: 'Matrix', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Q, R', required: false }], params: [{ name: 'mode', label: 'Mode', type: 'select', default: 'full', options: [{ label: 'Full', value: 'full' }, { label: 'R only', value: 'r' }, { label: 'Economic', value: 'economic' }] }, { name: 'pivoting', label: 'Pivoting', type: 'select', default: 'false', options: [{ label: 'No', value: 'false' }, { label: 'Yes', value: 'true' }] }], python_handler: 'scipy_qr', tags: ['mathematics'] }
+
+const scipyQz: NodeTypeDefinition = { id: 'scipy.qz', name: 'QZ Decomposition', category: 'linear-algebra', icon: 'Q', inputs: [{ name: 'A', type: 'matrix-data', label: 'A', required: true }, { name: 'B', type: 'matrix-data', label: 'B', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Result', required: false }], params: [{ name: 'output', label: 'Output', type: 'select', default: 'real', options: [{ label: 'Real', value: 'real' }, { label: 'Complex', value: 'complex' }] }], python_handler: 'scipy_qz', tags: ['mathematics'] }
 
 export function registerScipyBatchAt() {
-  nodes.forEach(registerNodeType);
-}
-
-function registerNodeType(def: NodeTypeDefinition) {
-  // Node registration implementation
+  registerNodeType(scipyHankel)
+  registerNodeType(scipyHelmert)
+  registerNodeType(scipyHessenberg)
+  registerNodeType(scipyHilbertMatrix)
+  registerNodeType(scipyInv)
+  registerNodeType(scipyInvhilbert)
+  registerNodeType(scipyInvpascal)
+  registerNodeType(scipyIshermitian)
+  registerNodeType(scipyIssymmetric)
+  registerNodeType(scipyKhatriRao)
+  registerNodeType(scipyLdl)
+  registerNodeType(scipyLeslie)
+  registerNodeType(scipyLstsq)
+  registerNodeType(scipyNormLinalg)
+  registerNodeType(scipyOrdqz)
+  registerNodeType(scipyPascal)
+  registerNodeType(scipyPinv)
+  registerNodeType(scipyPinvh)
+  registerNodeType(scipyQr)
+  registerNodeType(scipyQz)
 }

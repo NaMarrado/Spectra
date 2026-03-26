@@ -43,6 +43,24 @@ Universal node-based simulation engine. Desktop app (Electron) where users visua
 - **Monorepo**: pnpm + Turborepo
 - **i18n**: 1:1 folder structure mirroring components, lazy-loaded per feature
 
+## Domains vs Categories (node palette organization)
+
+**Domains (tags on nodes + dropdown filter)** = scientific areas/fields. A user says "I'm working on quantum" and sees only quantum-relevant nodes. One node can belong to MULTIPLE domains — e.g. FFT is useful in quantum, optics, and signal processing. Domains answer: "In which fields is this node useful?"
+- Controlled by `tags: string[]` on each NodeTypeDefinition
+- Filtered via the domain dropdown in palette header
+- Examples: quantum, optics, chemistry, numpy, scipy (and future: physics, electrical, thermal, ballistics, metamaterials...)
+
+**Categories (palette sections with colors)** = what the node DOES functionally. Is it a source of data? A solver? An analysis tool? A filter? Categories answer: "What kind of operation is this?"
+- Controlled by `category: NodeCategory` on each NodeTypeDefinition
+- Displayed as collapsible sections in the palette with colored dots
+- Examples: sources, solvers, optimization, signal-processing, statistics, linear-algebra, transforms, special-functions, interpolation, integration, image-processing, spatial, clustering, utility, output
+
+**Rule: Tags are domains (fields of science), categories are function types (what the node does). Never confuse the two.**
+
+**Tags = domains (scientific fields).** Filtered via dropdown in palette header. One node can have MULTIPLE tags — e.g. FFT gets `['mathematics', 'quantum', 'optics']` because it's useful in all three. User selects a domain → sees only nodes with that tag. New domains are added as the engine grows (physics, materials, electrical, etc.).
+
+**Categories = palette sections (what the node does).** These serve as subdomains — when user selects a domain, nodes are organized into collapsible category sections. New categories are added as needed. Categories and tags are NOT hardcoded lists — they grow with the engine.
+
 ## Architecture Rules
 
 1. **Maximum granularity** — every component does ONE thing. Composed like LEGO.

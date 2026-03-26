@@ -1,64 +1,65 @@
-import { NodeTypeDefinition, registerNodeType } from './registry';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const specialAssocLegendreP: NodeTypeDefinition = { id: 'scipy/special/assoc_legendre_p', label: 'Assoc. Legendre P', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'n', label: 'n', type: 'number', default: 0 }, { id: 'm', label: 'm', type: 'number', default: 0 }, { id: 'z', label: 'z', type: 'number', default: 0 }] };
+const specialAssocLegendreP: NodeTypeDefinition = { id: 'scipy.assoc-legendre-p', name: 'Assoc. Legendre P', category: 'special-functions', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Result', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'z', label: 'z', type: 'number', default: 0 }], python_handler: 'special_assoc_legendre_p', tags: ['mathematics'] }
 
-const specialAssocLegendrePA ll: NodeTypeDefinition = { id: 'scipy/special/assoc_legendre_p_all', label: 'Assoc. Legendre P All', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'values', label: 'Values', type: 'array', required: true }, { id: 'n', label: 'n', type: 'number', required: true }], parameters: [{ id: 'n', label: 'n', type: 'number', default: 0 }, { id: 'z', label: 'z', type: 'number', default: 0 }] };
+const specialAssocLegendrePAll: NodeTypeDefinition = { id: 'scipy.assoc-legendre-p-all', name: 'Assoc. Legendre P All', category: 'special-functions', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Values', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'z', label: 'z', type: 'number', default: 0 }], python_handler: 'special_assoc_legendre_p_all', tags: ['mathematics'] }
 
-const specialBdtr: NodeTypeDefinition = { id: 'scipy/special/bdtr', label: 'Binomial CDF', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'k', label: 'k', type: 'number', default: 5 }, { id: 'n', label: 'n', type: 'number', default: 10 }, { id: 'p', label: 'p', type: 'number', default: 0.5 }] };
+const specialBdtr: NodeTypeDefinition = { id: 'scipy.bdtr', name: 'Binomial CDF', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'CDF', required: false }], params: [{ name: 'k', label: 'k', type: 'number', default: 5 }, { name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_bdtr', tags: ['mathematics'] }
 
-const specialBdtrc: NodeTypeDefinition = { id: 'scipy/special/bdtrc', label: 'Binomial Survival Function', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'k', label: 'k', type: 'number', default: 5 }, { id: 'n', label: 'n', type: 'number', default: 10 }, { id: 'p', label: 'p', type: 'number', default: 0.5 }] };
+const specialBdtrc: NodeTypeDefinition = { id: 'scipy.bdtrc', name: 'Binomial Survival', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'k', label: 'k', type: 'number', default: 5 }, { name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_bdtrc', tags: ['mathematics'] }
 
-const specialBdtri: NodeTypeDefinition = { id: 'scipy/special/bdtri', label: 'Binomial Inverse CDF', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'k', label: 'k', type: 'number', default: 5 }, { id: 'n', label: 'n', type: 'number', default: 10 }, { id: 'y', label: 'y', type: 'number', default: 0.5 }] };
+const specialBdtri: NodeTypeDefinition = { id: 'scipy.bdtri', name: 'Binomial Inverse CDF', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'k', label: 'k', type: 'number', default: 5 }, { name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_bdtri', tags: ['mathematics'] }
 
-const specialBdtrik: NodeTypeDefinition = { id: 'scipy/special/bdtrik', label: 'Binomial Inverse k', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'y', label: 'y', type: 'number', default: 0.5 }, { id: 'n', label: 'n', type: 'number', default: 10 }, { id: 'p', label: 'p', type: 'number', default: 0.5 }] };
+const specialBdtrik: NodeTypeDefinition = { id: 'scipy.bdtrik', name: 'Binomial Inverse k', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'y', label: 'y', type: 'number', default: 0.5 }, { name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_bdtrik', tags: ['mathematics'] }
 
-const specialBdtrin: NodeTypeDefinition = { id: 'scipy/special/bdtrin', label: 'Binomial Inverse n', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'k', label: 'k', type: 'number', default: 5 }, { id: 'y', label: 'y', type: 'number', default: 0.5 }, { id: 'p', label: 'p', type: 'number', default: 0.5 }] };
+const specialBdtrin: NodeTypeDefinition = { id: 'scipy.bdtrin', name: 'Binomial Inverse n', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'k', label: 'k', type: 'number', default: 5 }, { name: 'y', label: 'y', type: 'number', default: 0.5 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_bdtrin', tags: ['mathematics'] }
 
-const specialBei: NodeTypeDefinition = { id: 'scipy/special/bei', label: 'Kelvin bei', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'x', label: 'x', type: 'number', default: 0 }] };
+const specialBei: NodeTypeDefinition = { id: 'scipy.bei', name: 'Kelvin bei', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1.0 }], python_handler: 'special_bei', tags: ['mathematics'] }
 
-const specialBeiZeros: NodeTypeDefinition = { id: 'scipy/special/bei_zeros', label: 'Kelvin bei Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'zeros', label: 'Zeros', type: 'array', required: true }], parameters: [{ id: 'nt', label: 'nt', type: 'number', default: 1 }] };
+const specialBeiZeros: NodeTypeDefinition = { id: 'scipy.bei-zeros', name: 'Kelvin bei Zeros', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_bei_zeros', tags: ['mathematics'] }
 
-const specialBeip: NodeTypeDefinition = { id: 'scipy/special/beip', label: 'Kelvin beip', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'x', label: 'x', type: 'number', default: 0 }] };
+const specialBeip: NodeTypeDefinition = { id: 'scipy.beip', name: 'Kelvin beip', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1.0 }], python_handler: 'special_beip', tags: ['mathematics'] }
 
-const specialBeipZeros: NodeTypeDefinition = { id: 'scipy/special/beip_zeros', label: 'Kelvin beip Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'zeros', label: 'Zeros', type: 'array', required: true }], parameters: [{ id: 'nt', label: 'nt', type: 'number', default: 1 }] };
+const specialBeipZeros: NodeTypeDefinition = { id: 'scipy.beip-zeros', name: 'Kelvin beip Zeros', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_beip_zeros', tags: ['mathematics'] }
 
-const specialBer: NodeTypeDefinition = { id: 'scipy/special/ber', label: 'Kelvin ber', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'x', label: 'x', type: 'number', default: 0 }] };
+const specialBer: NodeTypeDefinition = { id: 'scipy.ber', name: 'Kelvin ber', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1.0 }], python_handler: 'special_ber', tags: ['mathematics'] }
 
-const specialBerZeros: NodeTypeDefinition = { id: 'scipy/special/ber_zeros', label: 'Kelvin ber Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'zeros', label: 'Zeros', type: 'array', required: true }], parameters: [{ id: 'nt', label: 'nt', type: 'number', default: 1 }] };
+const specialBerZeros: NodeTypeDefinition = { id: 'scipy.ber-zeros', name: 'Kelvin ber Zeros', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_ber_zeros', tags: ['mathematics'] }
 
-const specialBernoulliNums: NodeTypeDefinition = { id: 'scipy/special/bernoulli_nums', label: 'Bernoulli Numbers', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'value', label: 'Value', type: 'array', required: true }], parameters: [{ id: 'n', label: 'n', type: 'number', default: 5 }] };
+const specialBernoulliNums: NodeTypeDefinition = { id: 'scipy.bernoulli-nums', name: 'Bernoulli Numbers', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Numbers', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 10 }], python_handler: 'special_bernoulli_nums', tags: ['mathematics'] }
 
-const specialBerp: NodeTypeDefinition = { id: 'scipy/special/berp', label: 'Kelvin berp', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'x', label: 'x', type: 'number', default: 0 }] };
+const specialBerp: NodeTypeDefinition = { id: 'scipy.berp', name: 'Kelvin berp', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1.0 }], python_handler: 'special_berp', tags: ['mathematics'] }
 
-const specialBerpZeros: NodeTypeDefinition = { id: 'scipy/special/berp_zeros', label: 'Kelvin berp Zeros', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'zeros', label: 'Zeros', type: 'array', required: true }], parameters: [{ id: 'nt', label: 'nt', type: 'number', default: 1 }] };
+const specialBerpZeros: NodeTypeDefinition = { id: 'scipy.berp-zeros', name: 'Kelvin berp Zeros', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Zeros', required: false }], params: [{ name: 'nt', label: 'Count', type: 'number', default: 5 }], python_handler: 'special_berp_zeros', tags: ['mathematics'] }
 
-const specialBesselpoly: NodeTypeDefinition = { id: 'scipy/special/besselpoly', label: 'Bessel Polynomial', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'a', label: 'a', type: 'number', default: 1 }, { id: 'lmb', label: 'lambda', type: 'number', default: 1 }, { id: 'nu', label: 'nu', type: 'number', default: 0 }] };
+const specialBesselpoly: NodeTypeDefinition = { id: 'scipy.besselpoly', name: 'Bessel Polynomial', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'lmb', label: 'lambda', type: 'number', default: 1 }, { name: 'nu', label: 'nu', type: 'number', default: 1 }], python_handler: 'special_besselpoly', tags: ['mathematics'] }
 
-const specialBetaFull: NodeTypeDefinition = { id: 'scipy/special/beta_full', label: 'Beta Function', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'a', label: 'a', type: 'number', default: 1 }, { id: 'b', label: 'b', type: 'number', default: 1 }] };
+const specialBetaFull: NodeTypeDefinition = { id: 'scipy.beta-full', name: 'Beta Function', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'b', label: 'b', type: 'number', default: 1 }], python_handler: 'special_beta_full', tags: ['mathematics'] }
 
-const specialBetaincFull: NodeTypeDefinition = { id: 'scipy/special/betainc_full', label: 'Incomplete Beta Function', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'a', label: 'a', type: 'number', default: 1 }, { id: 'b', label: 'b', type: 'number', default: 1 }, { id: 'x', label: 'x', type: 'number', default: 0.5 }] };
+const specialBetaincFull: NodeTypeDefinition = { id: 'scipy.betainc-full', name: 'Incomplete Beta', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'b', label: 'b', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 0.5 }], python_handler: 'special_betainc_full', tags: ['mathematics'] }
 
-const specialBetaincc: NodeTypeDefinition = { id: 'scipy/special/betaincc', label: 'Incomplete Beta Complement', category: 'utility', tags: ['scipy', 'numpy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'number', required: true }], parameters: [{ id: 'a', label: 'a', type: 'number', default: 1 }, { id: 'b', label: 'b', type: 'number', default: 1 }, { id: 'x', label: 'x', type: 'number', default: 0.5 }] };
+const specialBetaincc: NodeTypeDefinition = { id: 'scipy.betaincc', name: 'Incomplete Beta Complement', category: 'special-functions', icon: 'B', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'a', label: 'a', type: 'number', default: 1 }, { name: 'b', label: 'b', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 0.5 }], python_handler: 'special_betaincc', tags: ['mathematics'] }
 
 export function registerScipyBatchBa() {
-  registerNodeType(specialAssocLegendreP);
-  registerNodeType(specialAssocLegendrePA ll);
-  registerNodeType(specialBdtr);
-  registerNodeType(specialBdtrc);
-  registerNodeType(specialBdtri);
-  registerNodeType(specialBdtrik);
-  registerNodeType(specialBdtrin);
-  registerNodeType(specialBei);
-  registerNodeType(specialBeiZeros);
-  registerNodeType(specialBeip);
-  registerNodeType(specialBeipZeros);
-  registerNodeType(specialBer);
-  registerNodeType(specialBerZeros);
-  registerNodeType(specialBernoulliNums);
-  registerNodeType(specialBerp);
-  registerNodeType(specialBerpZeros);
-  registerNodeType(specialBesselpoly);
-  registerNodeType(specialBetaFull);
-  registerNodeType(specialBetaincFull);
-  registerNodeType(specialBetaincc);
+  registerNodeType(specialAssocLegendreP)
+  registerNodeType(specialAssocLegendrePAll)
+  registerNodeType(specialBdtr)
+  registerNodeType(specialBdtrc)
+  registerNodeType(specialBdtri)
+  registerNodeType(specialBdtrik)
+  registerNodeType(specialBdtrin)
+  registerNodeType(specialBei)
+  registerNodeType(specialBeiZeros)
+  registerNodeType(specialBeip)
+  registerNodeType(specialBeipZeros)
+  registerNodeType(specialBer)
+  registerNodeType(specialBerZeros)
+  registerNodeType(specialBernoulliNums)
+  registerNodeType(specialBerp)
+  registerNodeType(specialBerpZeros)
+  registerNodeType(specialBesselpoly)
+  registerNodeType(specialBetaFull)
+  registerNodeType(specialBetaincFull)
+  registerNodeType(specialBetaincc)
 }

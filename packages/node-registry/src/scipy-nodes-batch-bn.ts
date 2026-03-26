@@ -1,64 +1,65 @@
-import { NodeTypeDefinition, registerNodeType } from './registry';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const proRad2: NodeTypeDefinition = { id: 'scipy.special.pro_rad2', name: 'Prolate Radial 2', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'm', label: 'Order m', type: 'number', required: true }, { id: 'n', label: 'Index n', type: 'number', required: true }, { id: 'c', label: 'Parameter c', type: 'number', required: true }, { id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialProRad2: NodeTypeDefinition = { id: 'scipy.pro-rad2', name: 'Prolate Radial 2', category: 'special-functions', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_pro_rad2', tags: ['mathematics'] }
 
-const proRad2Cv: NodeTypeDefinition = { id: 'scipy.special.pro_rad2_cv', name: 'Prolate Radial 2 CV', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'm', label: 'Order m', type: 'number', required: true }, { id: 'n', label: 'Index n', type: 'number', required: true }, { id: 'c', label: 'Parameter c', type: 'number', required: true }, { id: 'cv', label: 'Characteristic Value', type: 'number', required: true }, { id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialProRad2Cv: NodeTypeDefinition = { id: 'scipy.pro-rad2-cv', name: 'Prolate Radial 2 CV', category: 'special-functions', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'c', label: 'c', type: 'number', default: 1 }, { name: 'cv', label: 'cv', type: 'number', default: 0 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_pro_rad2_cv', tags: ['mathematics'] }
 
-const pseudoHuber: NodeTypeDefinition = { id: 'scipy.special.pseudo_huber', name: 'Pseudo-Huber', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'delta', label: 'Delta', type: 'number', required: true }, { id: 'r', label: 'Value r', type: 'number', required: true }] };
+const specialPseudoHuber: NodeTypeDefinition = { id: 'scipy.pseudo-huber', name: 'Pseudo Huber Loss', category: 'special-functions', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'delta', label: 'Delta', type: 'number', default: 1 }, { name: 'r', label: 'r', type: 'number', default: 0 }], python_handler: 'special_pseudo_huber', tags: ['mathematics'] }
 
-const radian: NodeTypeDefinition = { id: 'scipy.special.radian', name: 'Radian', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'd', label: 'Degrees', type: 'number', required: true }, { id: 'm', label: 'Minutes', type: 'number', required: true }, { id: 's', label: 'Seconds', type: 'number', required: true }] };
+const specialRadian: NodeTypeDefinition = { id: 'scipy.radian', name: 'Degrees to Radians', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Radians', required: false }], params: [{ name: 'd', label: 'Degrees', type: 'number', default: 0 }, { name: 'm', label: 'Minutes', type: 'number', default: 0 }, { name: 's', label: 'Seconds', type: 'number', default: 0 }], python_handler: 'special_radian', tags: ['mathematics'] }
 
-const relEntr: NodeTypeDefinition = { id: 'scipy.special.rel_entr', name: 'Relative Entropy', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Value x', type: 'number', required: true }, { id: 'y', label: 'Value y', type: 'number', required: true }] };
+const specialRelEntr: NodeTypeDefinition = { id: 'scipy.rel-entr', name: 'Relative Entropy', category: 'special-functions', icon: 'H', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }, { name: 'y', label: 'y', type: 'number', default: 0.5 }], python_handler: 'special_rel_entr', tags: ['mathematics'] }
 
-const rgamma: NodeTypeDefinition = { id: 'scipy.special.rgamma', name: 'Reciprocal Gamma', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialRgamma: NodeTypeDefinition = { id: 'scipy.rgamma', name: 'Reciprocal Gamma', category: 'special-functions', icon: 'Γ', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_rgamma', tags: ['mathematics'] }
 
-const riccatiJn: NodeTypeDefinition = { id: 'scipy.special.riccati_jn', name: 'Riccati Bessel Jn', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Order n', type: 'number', required: true }, { id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialRiccatiJn: NodeTypeDefinition = { id: 'scipy.riccati-jn', name: 'Riccati-Bessel Jn', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Values', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 5 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_riccati_jn', tags: ['mathematics'] }
 
-const riccatiYn: NodeTypeDefinition = { id: 'scipy.special.riccati_yn', name: 'Riccati Bessel Yn', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Order n', type: 'number', required: true }, { id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialRiccatiYn: NodeTypeDefinition = { id: 'scipy.riccati-yn', name: 'Riccati-Bessel Yn', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Values', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 5 }, { name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_riccati_yn', tags: ['mathematics'] }
 
-const roundSpecial: NodeTypeDefinition = { id: 'scipy.special.round', name: 'Round', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialRound: NodeTypeDefinition = { id: 'scipy.round-special', name: 'Round', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1.5 }], python_handler: 'special_round_special', tags: ['mathematics'] }
 
-const shChebytPoly: NodeTypeDefinition = { id: 'scipy.special.sh_chebyt', name: 'Shifted Chebyshev T Polynomial', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Degree n', type: 'number', required: true }] };
+const specialShChebytPoly: NodeTypeDefinition = { id: 'scipy.sh-chebyt-poly', name: 'Shifted Chebyshev T Poly', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_sh_chebyt_poly', tags: ['mathematics'] }
 
-const shChebyuPoly: NodeTypeDefinition = { id: 'scipy.special.sh_chebyu', name: 'Shifted Chebyshev U Polynomial', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Degree n', type: 'number', required: true }] };
+const specialShChebyuPoly: NodeTypeDefinition = { id: 'scipy.sh-chebyu-poly', name: 'Shifted Chebyshev U Poly', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_sh_chebyu_poly', tags: ['mathematics'] }
 
-const shJacobiPoly: NodeTypeDefinition = { id: 'scipy.special.sh_jacobi', name: 'Shifted Jacobi Polynomial', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Degree n', type: 'number', required: true }, { id: 'p', label: 'Parameter p', type: 'number', required: true }, { id: 'q', label: 'Parameter q', type: 'number', required: true }] };
+const specialShJacobiPoly: NodeTypeDefinition = { id: 'scipy.sh-jacobi-poly', name: 'Shifted Jacobi Poly', category: 'special-functions', icon: 'J', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }, { name: 'p', label: 'p', type: 'number', default: 0 }, { name: 'q', label: 'q', type: 'number', default: 0 }], python_handler: 'special_sh_jacobi_poly', tags: ['mathematics'] }
 
-const shLegrendrePoly: NodeTypeDefinition = { id: 'scipy.special.sh_legendre', name: 'Shifted Legendre Polynomial', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Degree n', type: 'number', required: true }] };
+const specialShLegendrePoly: NodeTypeDefinition = { id: 'scipy.sh-legendre-poly', name: 'Shifted Legendre Poly', category: 'special-functions', icon: 'P', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'Coefficients', required: false }], params: [{ name: 'n', label: 'Degree', type: 'number', default: 5 }], python_handler: 'special_sh_legendre_poly', tags: ['mathematics'] }
 
-const sinc: NodeTypeDefinition = { id: 'scipy.special.sinc', name: 'Sinc', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialSinc: NodeTypeDefinition = { id: 'scipy.sinc', name: 'Sinc', category: 'special-functions', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_sinc', tags: ['mathematics'] }
 
-const sindg: NodeTypeDefinition = { id: 'scipy.special.sindg', name: 'Sine Degrees', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialSindg: NodeTypeDefinition = { id: 'scipy.sindg', name: 'Sine (degrees)', category: 'special-functions', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'Degrees', type: 'number', default: 45 }], python_handler: 'special_sindg', tags: ['mathematics'] }
 
-const smirnov: NodeTypeDefinition = { id: 'scipy.special.smirnov', name: 'Smirnov', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Sample size n', type: 'number', required: true }, { id: 'd', label: 'Supremum d', type: 'number', required: true }] };
+const specialSmirnov: NodeTypeDefinition = { id: 'scipy.smirnov', name: 'Smirnov Distribution', category: 'special-functions', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'd', label: 'd', type: 'number', default: 0.5 }], python_handler: 'special_smirnov', tags: ['mathematics'] }
 
-const smirnovi: NodeTypeDefinition = { id: 'scipy.special.smirnovi', name: 'Smirnov Inverse', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'n', label: 'Sample size n', type: 'number', required: true }, { id: 'p', label: 'Probability p', type: 'number', required: true }] };
+const specialSmirnovi: NodeTypeDefinition = { id: 'scipy.smirnovi', name: 'Smirnov Inverse', category: 'special-functions', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'n', label: 'n', type: 'number', default: 10 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_smirnovi', tags: ['mathematics'] }
 
-const softmax: NodeTypeDefinition = { id: 'scipy.special.softmax', name: 'Softmax', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Array x', type: 'text', required: true }] };
+const specialSoftmax: NodeTypeDefinition = { id: 'scipy.softmax-special', name: 'Softmax', category: 'special-functions', icon: 'S', inputs: [{ name: 'data', type: 'matrix-data', label: 'Data', required: true }], outputs: [{ name: 'result', type: 'matrix-data', label: 'Result', required: false }], params: [], python_handler: 'special_softmax_special', tags: ['mathematics'] }
 
-const softplus: NodeTypeDefinition = { id: 'scipy.special.softplus', name: 'Softplus', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'x', label: 'Value x', type: 'number', required: true }] };
+const specialSoftplus: NodeTypeDefinition = { id: 'scipy.softplus', name: 'Softplus', category: 'special-functions', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0 }], python_handler: 'special_softplus', tags: ['mathematics'] }
 
-const spence: NodeTypeDefinition = { id: 'scipy.special.spence', name: 'Spence Function', category: 'utility', tags: ['scipy'], inputs: [], outputs: [{ id: 'result', label: 'Result', type: 'object', required: true }], params: [{ id: 'z', label: 'Complex z', type: 'text', required: true }] };
+const specialSpence: NodeTypeDefinition = { id: 'scipy.spence', name: 'Spence Function', category: 'special-functions', icon: 'S', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'z', label: 'z', type: 'number', default: 1 }], python_handler: 'special_spence', tags: ['mathematics'] }
 
 export function registerScipyBatchBn() {
-  registerNodeType(proRad2);
-  registerNodeType(proRad2Cv);
-  registerNodeType(pseudoHuber);
-  registerNodeType(radian);
-  registerNodeType(relEntr);
-  registerNodeType(rgamma);
-  registerNodeType(riccatiJn);
-  registerNodeType(riccatiYn);
-  registerNodeType(roundSpecial);
-  registerNodeType(shChebytPoly);
-  registerNodeType(shChebyuPoly);
-  registerNodeType(shJacobiPoly);
-  registerNodeType(shLegrendrePoly);
-  registerNodeType(sinc);
-  registerNodeType(sindg);
-  registerNodeType(smirnov);
-  registerNodeType(smirnovi);
-  registerNodeType(softmax);
-  registerNodeType(softplus);
-  registerNodeType(spence);
+  registerNodeType(specialProRad2)
+  registerNodeType(specialProRad2Cv)
+  registerNodeType(specialPseudoHuber)
+  registerNodeType(specialRadian)
+  registerNodeType(specialRelEntr)
+  registerNodeType(specialRgamma)
+  registerNodeType(specialRiccatiJn)
+  registerNodeType(specialRiccatiYn)
+  registerNodeType(specialRound)
+  registerNodeType(specialShChebytPoly)
+  registerNodeType(specialShChebyuPoly)
+  registerNodeType(specialShJacobiPoly)
+  registerNodeType(specialShLegendrePoly)
+  registerNodeType(specialSinc)
+  registerNodeType(specialSindg)
+  registerNodeType(specialSmirnov)
+  registerNodeType(specialSmirnovi)
+  registerNodeType(specialSoftmax)
+  registerNodeType(specialSoftplus)
+  registerNodeType(specialSpence)
 }

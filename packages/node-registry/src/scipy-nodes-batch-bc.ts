@@ -1,65 +1,65 @@
-import { registerNodeType } from './index';
-import type { NodeTypeDefinition } from '@spectra/graph-engine';
+import type { NodeTypeDefinition } from '@spectra/graph-engine'
+import { registerNodeType } from './registry'
 
-const chndtrinc: NodeTypeDefinition = { id: 'special_chndtrinc', label: 'chndtrinc', category: 'utility', description: 'Non-central chi squared quantile', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 2.0 }, df: { type: 'number', label: 'df', required: false, defaultValue: 5.0 }, p: { type: 'number', label: 'p', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialChndtrinc: NodeTypeDefinition = { id: 'scipy.chndtrinc', name: 'Non-central Chi2 Inv nc', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 2 }, { name: 'df', label: 'df', type: 'number', default: 5 }, { name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_chndtrinc', tags: ['mathematics'] }
 
-const chndtrix: NodeTypeDefinition = { id: 'special_chndtrix', label: 'chndtrix', category: 'utility', description: 'Non-central chi squared random variable', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { p: { type: 'number', label: 'p', required: false, defaultValue: 0.5 }, df: { type: 'number', label: 'df', required: false, defaultValue: 5.0 }, nc: { type: 'number', label: 'nc', required: false, defaultValue: 1.0 } }, tags: ['scipy', 'numpy'] };
+const specialChndtrix: NodeTypeDefinition = { id: 'scipy.chndtrix', name: 'Non-central Chi2 Inv x', category: 'special-functions', icon: 'X', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }, { name: 'df', label: 'df', type: 'number', default: 5 }, { name: 'nc', label: 'nc', type: 'number', default: 1 }], python_handler: 'special_chndtrix', tags: ['mathematics'] }
 
-const comb: NodeTypeDefinition = { id: 'special_comb', label: 'comb', category: 'utility', description: 'Binomial coefficient', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { N: { type: 'number', label: 'N', required: false, defaultValue: 10 }, k: { type: 'number', label: 'k', required: false, defaultValue: 3 }, exact: { type: 'select', label: 'exact', required: false, defaultValue: 'false', options: [{ label: 'false', value: 'false' }, { label: 'true', value: 'true' }] } }, tags: ['scipy', 'numpy'] };
+const specialComb: NodeTypeDefinition = { id: 'scipy.comb', name: 'Combination', category: 'special-functions', icon: 'C', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'N', label: 'N', type: 'number', default: 10 }, { name: 'k', label: 'k', type: 'number', default: 5 }], python_handler: 'special_comb', tags: ['mathematics'] }
 
-const cosdg: NodeTypeDefinition = { id: 'special_cosdg', label: 'cosdg', category: 'utility', description: 'Cosine of angle in degrees', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 0.0 } }, tags: ['scipy', 'numpy'] };
+const specialCosdg: NodeTypeDefinition = { id: 'scipy.cosdg', name: 'Cosine (degrees)', category: 'special-functions', icon: 'c', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'Degrees', type: 'number', default: 45 }], python_handler: 'special_cosdg', tags: ['mathematics'] }
 
-const cosm1: NodeTypeDefinition = { id: 'special_cosm1', label: 'cosm1', category: 'utility', description: 'cos(x) - 1', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 0.0 } }, tags: ['scipy', 'numpy'] };
+const specialCosm1: NodeTypeDefinition = { id: 'scipy.cosm1', name: 'cos(x) - 1', category: 'special-functions', icon: 'c', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.01 }], python_handler: 'special_cosm1', tags: ['mathematics'] }
 
-const cotdg: NodeTypeDefinition = { id: 'special_cotdg', label: 'cotdg', category: 'utility', description: 'Cotangent of angle in degrees', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 45.0 } }, tags: ['scipy', 'numpy'] };
+const specialCotdg: NodeTypeDefinition = { id: 'scipy.cotdg', name: 'Cotangent (degrees)', category: 'special-functions', icon: 'c', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'Degrees', type: 'number', default: 45 }], python_handler: 'special_cotdg', tags: ['mathematics'] }
 
-const dawsn: NodeTypeDefinition = { id: 'special_dawsn', label: 'dawsn', category: 'utility', description: 'Dawson integral', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 0.0 } }, tags: ['scipy', 'numpy'] };
+const specialDawsn: NodeTypeDefinition = { id: 'scipy.dawsn', name: 'Dawson Function', category: 'special-functions', icon: 'D', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }], python_handler: 'special_dawsn', tags: ['mathematics'] }
 
-const digamma: NodeTypeDefinition = { id: 'special_digamma', label: 'digamma', category: 'utility', description: 'Digamma function (derivative of logarithm of Gamma)', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { z: { type: 'number', label: 'z', required: false, defaultValue: 1.0 } }, tags: ['scipy', 'numpy'] };
+const specialDigamma: NodeTypeDefinition = { id: 'scipy.digamma', name: 'Digamma Function', category: 'special-functions', icon: 'ψ', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'z', label: 'z', type: 'number', default: 1 }], python_handler: 'special_digamma', tags: ['mathematics'] }
 
-const diric: NodeTypeDefinition = { id: 'special_diric', label: 'diric', category: 'utility', description: 'Dirichlet kernel', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 0.0 }, n: { type: 'number', label: 'n', required: false, defaultValue: 1 } }, tags: ['scipy', 'numpy'] };
+const specialDiric: NodeTypeDefinition = { id: 'scipy.diric', name: 'Dirichlet Function', category: 'special-functions', icon: 'D', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 1 }, { name: 'n', label: 'n', type: 'number', default: 5 }], python_handler: 'special_diric', tags: ['mathematics'] }
 
-const ellip_harm: NodeTypeDefinition = { id: 'special_ellip_harm', label: 'ellip_harm', category: 'utility', description: 'Ellipsoidal harmonic function', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { h2: { type: 'number', label: 'h2', required: false, defaultValue: 0.5 }, k2: { type: 'number', label: 'k2', required: false, defaultValue: 0.5 }, n: { type: 'number', label: 'n', required: false, defaultValue: 1 }, p: { type: 'number', label: 'p', required: false, defaultValue: 1 }, s: { type: 'number', label: 's', required: false, defaultValue: 0 } }, tags: ['scipy', 'numpy'] };
+const specialEllipHarm: NodeTypeDefinition = { id: 'scipy.ellip-harm', name: 'Ellipsoidal Harmonic', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'h2', label: 'h2', type: 'number', default: 1 }, { name: 'k2', label: 'k2', type: 'number', default: 1 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'p', label: 'p', type: 'number', default: 0 }, { name: 's', label: 's', type: 'number', default: 1 }], python_handler: 'special_ellip_harm', tags: ['mathematics'] }
 
-const ellip_harm_2: NodeTypeDefinition = { id: 'special_ellip_harm_2', label: 'ellip_harm_2', category: 'utility', description: 'Second kind ellipsoidal harmonic function', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { h2: { type: 'number', label: 'h2', required: false, defaultValue: 0.5 }, k2: { type: 'number', label: 'k2', required: false, defaultValue: 0.5 }, n: { type: 'number', label: 'n', required: false, defaultValue: 1 }, p: { type: 'number', label: 'p', required: false, defaultValue: 1 }, s: { type: 'number', label: 's', required: false, defaultValue: 0 } }, tags: ['scipy', 'numpy'] };
+const specialEllipHarm2: NodeTypeDefinition = { id: 'scipy.ellip-harm-2', name: 'Ellipsoidal Harmonic 2', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'h2', label: 'h2', type: 'number', default: 1 }, { name: 'k2', label: 'k2', type: 'number', default: 1 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'p', label: 'p', type: 'number', default: 0 }, { name: 's', label: 's', type: 'number', default: 1 }], python_handler: 'special_ellip_harm_2', tags: ['mathematics'] }
 
-const ellip_normal: NodeTypeDefinition = { id: 'special_ellip_normal', label: 'ellip_normal', category: 'utility', description: 'Ellipsoidal harmonic normalization constant', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { m1: { type: 'number', label: 'm1', required: false, defaultValue: 1 }, m2: { type: 'number', label: 'm2', required: false, defaultValue: 1 }, m3: { type: 'number', label: 'm3', required: false, defaultValue: 1 }, q: { type: 'number', label: 'q', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipNormal: NodeTypeDefinition = { id: 'scipy.ellip-normal', name: 'Ellipsoidal Normal', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'h2', label: 'h2', type: 'number', default: 1 }, { name: 'k2', label: 'k2', type: 'number', default: 1 }, { name: 'n', label: 'n', type: 'number', default: 0 }, { name: 'p', label: 'p', type: 'number', default: 0 }], python_handler: 'special_ellip_normal', tags: ['mathematics'] }
 
-const ellipe: NodeTypeDefinition = { id: 'special_ellipe', label: 'ellipe', category: 'utility', description: 'Complete elliptic integral of the second kind', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { m: { type: 'number', label: 'm', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipe: NodeTypeDefinition = { id: 'scipy.ellipe', name: 'Complete Elliptic E', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0.5 }], python_handler: 'special_ellipe', tags: ['mathematics', 'optics'] }
 
-const ellipeinc: NodeTypeDefinition = { id: 'special_ellipeinc', label: 'ellipeinc', category: 'utility', description: 'Incomplete elliptic integral of the second kind', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { phi: { type: 'number', label: 'phi', required: false, defaultValue: 0.5 }, m: { type: 'number', label: 'm', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipeinc: NodeTypeDefinition = { id: 'scipy.ellipeinc', name: 'Incomplete Elliptic E', category: 'special-functions', icon: 'E', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'phi', label: 'phi', type: 'number', default: 1 }, { name: 'm', label: 'm', type: 'number', default: 0.5 }], python_handler: 'special_ellipeinc', tags: ['mathematics', 'optics'] }
 
-const ellipj: NodeTypeDefinition = { id: 'special_ellipj', label: 'ellipj', category: 'utility', description: 'Jacobi elliptic functions', inputs: [], outputs: [{ name: 'sn', type: 'number', label: 'sn' }, { name: 'cn', type: 'number', label: 'cn' }, { name: 'dn', type: 'number', label: 'dn' }, { name: 'ph', type: 'number', label: 'ph' }], properties: { u: { type: 'number', label: 'u', required: false, defaultValue: 0.5 }, m: { type: 'number', label: 'm', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipj: NodeTypeDefinition = { id: 'scipy.ellipj', name: 'Jacobi Elliptic', category: 'special-functions', icon: 'J', inputs: [], outputs: [{ name: 'result', type: 'matrix-data', label: 'sn,cn,dn,ph', required: false }], params: [{ name: 'u', label: 'u', type: 'number', default: 1 }, { name: 'm', label: 'm', type: 'number', default: 0.5 }], python_handler: 'special_ellipj', tags: ['mathematics', 'optics'] }
 
-const ellipk: NodeTypeDefinition = { id: 'special_ellipk', label: 'ellipk', category: 'utility', description: 'Complete elliptic integral of the first kind', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { m: { type: 'number', label: 'm', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipk: NodeTypeDefinition = { id: 'scipy.ellipk', name: 'Complete Elliptic K', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'm', label: 'm', type: 'number', default: 0.5 }], python_handler: 'special_ellipk', tags: ['mathematics', 'optics'] }
 
-const ellipkinc: NodeTypeDefinition = { id: 'special_ellipkinc', label: 'ellipkinc', category: 'utility', description: 'Incomplete elliptic integral of the first kind', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { phi: { type: 'number', label: 'phi', required: false, defaultValue: 0.5 }, m: { type: 'number', label: 'm', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipkinc: NodeTypeDefinition = { id: 'scipy.ellipkinc', name: 'Incomplete Elliptic K', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'phi', label: 'phi', type: 'number', default: 1 }, { name: 'm', label: 'm', type: 'number', default: 0.5 }], python_handler: 'special_ellipkinc', tags: ['mathematics', 'optics'] }
 
-const ellipkm1: NodeTypeDefinition = { id: 'special_ellipkm1', label: 'ellipkm1', category: 'utility', description: 'Complete elliptic integral of the first kind minus 1', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { p: { type: 'number', label: 'p', required: false, defaultValue: 0.5 } }, tags: ['scipy', 'numpy'] };
+const specialEllipkm1: NodeTypeDefinition = { id: 'scipy.ellipkm1', name: 'Complete Elliptic K (1-m)', category: 'special-functions', icon: 'K', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'p', label: 'p', type: 'number', default: 0.5 }], python_handler: 'special_ellipkm1', tags: ['mathematics'] }
 
-const elliprc: NodeTypeDefinition = { id: 'special_elliprc', label: 'elliprc', category: 'utility', description: 'Degenerate elliptic integral of the first kind', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 0.5 }, y: { type: 'number', label: 'y', required: false, defaultValue: 1.0 } }, tags: ['scipy', 'numpy'] };
+const specialElliprc: NodeTypeDefinition = { id: 'scipy.elliprc', name: 'Carlson RC', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }, { name: 'y', label: 'y', type: 'number', default: 1 }], python_handler: 'special_elliprc', tags: ['mathematics'] }
 
-const elliprd: NodeTypeDefinition = { id: 'special_elliprd', label: 'elliprd', category: 'utility', description: 'Symmetric elliptic integral of the third kind', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'result' }], properties: { x: { type: 'number', label: 'x', required: false, defaultValue: 0.5 }, y: { type: 'number', label: 'y', required: false, defaultValue: 1.0 }, z: { type: 'number', label: 'z', required: false, defaultValue: 2.0 } }, tags: ['scipy', 'numpy'] };
+const specialElliprd: NodeTypeDefinition = { id: 'scipy.elliprd', name: 'Carlson RD', category: 'special-functions', icon: 'R', inputs: [], outputs: [{ name: 'result', type: 'number', label: 'Value', required: false }], params: [{ name: 'x', label: 'x', type: 'number', default: 0.5 }, { name: 'y', label: 'y', type: 'number', default: 1 }, { name: 'z', label: 'z', type: 'number', default: 2 }], python_handler: 'special_elliprd', tags: ['mathematics'] }
 
 export function registerScipyBatchBc() {
-  registerNodeType(chndtrinc);
-  registerNodeType(chndtrix);
-  registerNodeType(comb);
-  registerNodeType(cosdg);
-  registerNodeType(cosm1);
-  registerNodeType(cotdg);
-  registerNodeType(dawsn);
-  registerNodeType(digamma);
-  registerNodeType(diric);
-  registerNodeType(ellip_harm);
-  registerNodeType(ellip_harm_2);
-  registerNodeType(ellip_normal);
-  registerNodeType(ellipe);
-  registerNodeType(ellipeinc);
-  registerNodeType(ellipj);
-  registerNodeType(ellipk);
-  registerNodeType(ellipkinc);
-  registerNodeType(ellipkm1);
-  registerNodeType(elliprc);
-  registerNodeType(elliprd);
+  registerNodeType(specialChndtrinc)
+  registerNodeType(specialChndtrix)
+  registerNodeType(specialComb)
+  registerNodeType(specialCosdg)
+  registerNodeType(specialCosm1)
+  registerNodeType(specialCotdg)
+  registerNodeType(specialDawsn)
+  registerNodeType(specialDigamma)
+  registerNodeType(specialDiric)
+  registerNodeType(specialEllipHarm)
+  registerNodeType(specialEllipHarm2)
+  registerNodeType(specialEllipNormal)
+  registerNodeType(specialEllipe)
+  registerNodeType(specialEllipeinc)
+  registerNodeType(specialEllipj)
+  registerNodeType(specialEllipk)
+  registerNodeType(specialEllipkinc)
+  registerNodeType(specialEllipkm1)
+  registerNodeType(specialElliprc)
+  registerNodeType(specialElliprd)
 }
