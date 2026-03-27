@@ -70,7 +70,7 @@ function startAPIServer(window, port = 3777) {
 
       if (req.method === 'POST' && url === '/api/graph') {
         const data = JSON.parse(body)
-        mainWindow.webContents.send('graph:load-data', data)
+        mainWindow.webContents.send('graph:load-data', normalizeGraph(data))
         return respond(res, 200, { loaded: true, nodes: data.nodes?.length ?? 0 })
       }
 
@@ -90,7 +90,8 @@ function startAPIServer(window, port = 3777) {
           return respond(res, 503, { error: 'Python not connected' })
         }
 
-        mainWindow.webContents.send('graph:load-data', data.graph)
+        const normalizedGraph = normalizeGraph(data.graph)
+        mainWindow.webContents.send('graph:load-data', normalizedGraph)
 
         const steps = data.steps || buildStepsFromGraph(data.graph)
         const nodeOutputs = {}
@@ -157,11 +158,23 @@ function readBody(req) {
   })
 }
 
+function normalizeGraph(graph) {
+  if (!graph || !graph.nodes) return graph
+  return {
+    ...graph,
+    nodes: graph.nodes.map((n) => ({
+      ...n,
+      x: n.x ?? n.position?.x ?? 0,
+      y: n.y ?? n.position?.y ?? 0,
+    })),
+  }
+}
+
 function buildStepsFromGraph(graph) {
   if (!graph || !graph.nodes) return []
   return graph.nodes.map((n) => ({
     nodeId: n.id,
-    handler: n.handler || n.typeId?.split('.').pop() || '',
+    handler: n.handler || (n.typeId?.split('.').pop() || '').replace(/-/g, '_'),
     params: n.params || {},
     inputMappings: (graph.edges || [])
       .filter((e) => e.target === n.id)

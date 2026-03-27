@@ -1,6 +1,6 @@
 import sys
 import os
-import io
+import select
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -20,15 +20,15 @@ def main():
 
     send({"id": "startup", "type": "ready"})
 
-    stdin = sys.stdin.buffer
-    buffer = b''
+    fd = sys.stdin.buffer.fileno()
+    buf = b''
 
     while True:
-        chunk = stdin.read1(65536) if hasattr(stdin, 'read1') else stdin.read(65536)
+        chunk = os.read(fd, 65536)
         if not chunk:
             break
-        buffer += chunk
-        messages, buffer = parse_from_buffer(buffer)
+        buf += chunk
+        messages, buf = parse_from_buffer(buf)
         for msg in messages:
             dispatch(msg)
 

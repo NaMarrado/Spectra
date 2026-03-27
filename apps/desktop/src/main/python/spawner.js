@@ -1,11 +1,8 @@
 const { spawn } = require('child_process')
 const path = require('path')
-const { Decoder, Encoder } = require('cbor-x')
+const cbor = require('cbor-x')
 
 const BINARY_HEADER = Buffer.from('\x00CBOR')
-
-const decoder = new Decoder()
-const encoder = new Encoder()
 
 let pythonProcess = null
 let messageCallbacks = new Map()
@@ -39,7 +36,7 @@ function spawnPython() {
       const packed = buffer.subarray(9, 9 + size)
       buffer = buffer.subarray(9 + size)
       try {
-        const msg = decoder.decode(packed)
+        const msg = cbor.decode(packed)
         handleMessage(msg)
       } catch (e) {
         console.error('[Python IPC CBOR Error]', e.message)
@@ -75,7 +72,7 @@ function spawnPython() {
 
 function sendMessage(msg) {
   if (!pythonProcess || !pythonProcess.stdin.writable) return
-  const packed = encoder.encode(msg)
+  const packed = cbor.encode(msg)
   const header = Buffer.alloc(9)
   BINARY_HEADER.copy(header, 0)
   header.writeUInt32BE(packed.length, 5)
