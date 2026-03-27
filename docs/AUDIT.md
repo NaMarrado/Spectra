@@ -175,15 +175,15 @@ See CLAUDE.md "Domains vs Categories" section — that is the source of truth.
 
 ## Scope
 
-| Plugin | Python handlers | TS files | Est. batches (@20) |
-|---|---|---|---|
-| chemistry | 4 | 1 | 1 |
-| optics | 18 | 2 | 1 |
-| numpy | 22 | 1 | 2 |
-| quantum | 178 | 12 | 9 |
-| scipy | 920 | 44+1 | 46 |
-| utility | 0 | 1 | 1 |
-| **Total** | **1142** | **62** | **~60 batches** |
+| Plugin      | Python handlers | TS files | Est. batches (@20) |
+|-------------|-----------------|----------|---------------------|
+| chemistry   | 4               | 1        | 1                   |
+| optics      | 18              | 2        | 1                   |
+| numpy       | 22              | 1        | 2                   |
+| quantum     | 178             | 12       | 9                   |
+| scipy       | 920             | 44+1     | 46                  |
+| utility     | 0               | 1        | 1                   |
+| **Total**   | **1142**        | **62**   | **~60 batches**     |
 
 ---
 
