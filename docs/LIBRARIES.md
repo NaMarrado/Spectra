@@ -2046,6 +2046,1637 @@ Viewers needed: neuron morphology 3D, spike raster plot, membrane potential trac
 |----------|--------------------------------------------------------------------------------------------------|-----------|
 | Py-Feat  | Facial Action Coding System: AU detection (17 action units), emotion recognition (7 categories), face detection, landmark extraction, head pose, identity features, batch video/image processing | NEED      |
 
+### Welding Data
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| WelDX    | Weld experiment documentation: coordinate systems, measurement chains, groove geometry, ISO 9692, time-series welding data, quality assurance, ASDF format | NEED      |
+
+### Agrifood Systems
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| AgriFoodPy   | Agrifood system modeling: supply chain optimization, food waste prediction, xarray accessor, nutritional analysis, environmental impact of food production | NEED      |
+
+### Mine Planning
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| MiningPy  | Mine planning: block models (Pandas-compatible), resource estimation, pit optimization, scheduling, grade-tonnage curves, mine design visualization | NEED      |
+
+### Cosmological N-Body (Modified Gravity)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PySCo    | Cosmological N-body: particle-mesh, modified gravity (f(R), MOND, DGP, w0waCDM), Numba-accelerated, dark energy models, power spectrum, halo mass function. March 2025 | NEED      |
+
+### GPU Quantum Dynamics
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Dynamiqs  | Quantum dynamics on GPU: Schrödinger, Lindblad, stochastic master equation, JAX backend, autodiff through quantum evolution, batched simulations, Alice & Bob | NEED      |
+
+### Galactic Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| galpy    | Galactic orbits: orbit integration in arbitrary potentials (NFW, Miyamoto-Nagai, logarithmic), action-angle coordinates, distribution functions, tidal streams, bar/spiral perturbations, Milky Way models | NEED      |
+
+### Stellar Nucleosynthesis
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| NuPyCEE   | Chemical enrichment: stellar yields (AGB, massive, SNIa), galactic chemical evolution (OMEGA), single stellar populations (SYGMA), NuGrid yields, isotopic abundances | NEED      |
+
+### MHD Solver (GPU)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| AGATE    | Magnetohydrodynamics: ideal/Hall/CGL MHD, NumPy/CuPy/CUDA backends, 40-60x GPU speedup, Riemann solvers, constrained transport, astrophysical flows | NEED      |
+
+### Electromagnetic PIC (General)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| ZPIC     | 1D/2D particle-in-cell: electromagnetic + electrostatic modes, Weibel instability, two-stream, Landau damping, laser-plasma, relativistic particles, educational + research | NEED      |
+
+### Fusion Ion Transport
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Aurora   | Tokamak impurity transport: heavy-ion species (W, C, N, Ne, Ar), radial profiles, radiation modeling, AURORA transport solver, ADAS atomic data, charge state distributions | NEED      |
+
+### Planetary Dynamo MHD
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| MagIC    | MHD in rotating spheres: geodynamo, planetary magnetic fields, stellar interiors, spectral method (Chebyshev/spherical harmonics), convection, zonal flows, torsional oscillations, MPI parallel | NEED      |
+
+### Electrical Impedance Tomography
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyEIT    | EIT imaging: forward problem (FEM), inverse reconstruction (Gauss-Newton, GREIT, JAC, BP), 2D/3D meshes, electrode models, conductivity mapping, lung ventilation monitoring | NEED      |
+
+### Ultrasound Imaging
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PyMUST   | Medical ultrasound simulator: RF signal generation, B-mode imaging, Doppler (color/pulsed/continuous), 2D/3D, transducer models (linear/convex/phased), tissue scattering | NEED      |
+
+### MRI Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Sycomore  | MRI pulse sequences: Extended Phase Graph (EPG), isochromat simulation, Bloch equations, T1/T2 relaxation, diffusion, flow, spin echo/gradient echo/SSFP, k-space trajectories | NEED      |
+
+### CT Reconstruction
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Algotom  | CT image reconstruction: sinogram processing, ring artifact removal, phase retrieval, flat-field correction, Fourier-based/iterative reconstruction, distortion correction, stitching | NEED      |
+
+### Hearing Loss Simulation
+
+| Library               | Covers                                                                                | Status    |
+|-----------------------|----------------------------------------------------------------------------------------|-----------|
+| HearingLossSimulator  | Real-time hearing loss: compressive gammachirp filter, outer/inner hair cell damage, frequency-specific hearing loss profiles, audiogram-based simulation | NEED      |
+
+### Hearing Aid Modeling
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| pyClarity  | Hearing aid algorithms: CAMFIT/NAL-R fitting prescriptions, speech intelligibility (HASPI/HASQI), hearing aid amplification, noise reduction, scene classification, Clarity Challenge | NEED      |
+
+### Whole-Heart Electrophysiology
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| openCARP  | Cardiac EP at organ scale: monodomain/bidomain equations, reaction-diffusion, fiber orientation, reentry/arrhythmia, defibrillation, cardiac resynchronization, patient-specific models | NEED      |
+
+### Patient-Specific Hemodynamics
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| SimVascular  | Cardiovascular simulation: patient-specific geometry (from medical images), blood flow CFD, fluid-structure interaction, coronary/cerebral/aortic models, surgical planning | NEED      |
+
+### Prosthetic Shape Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| ampscan  | Prosthetics/orthotics: 3D shape analysis, alignment, comparison, registration, residual limb assessment, socket fit optimization, STL mesh processing | NEED      |
+
+### Soil Classification & Liquefaction
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| Geolysis   | Soil classification (USCS/AASHTO), bearing capacity (Terzaghi/Meyerhof/Hansen), settlement, SPT/CPT correlation, consistency limits | NEED      |
+| LiqueQpy   | Soil liquefaction: triggering analysis (Boulanger & Idriss 2014), settlement prediction (Ishihara & Yoshimine), CSR/CRR, SPT/CPT-based assessment | NEED      |
+
+### Timber Engineering
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Timberas  | Australian timber design: material properties (hardwood/softwood grades), cross-section capacity, member design to AS1720, connection design, characteristic strengths | NEED      |
+
+### Fatigue Crack Detection
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| CrackPy  | Automated crack analysis: DIC (digital image correlation) data processing, crack tip detection, SIF (stress intensity factor) calculation, crack path tracking, fatigue life. DLR | NEED      |
+
+### Piezoelectric FEM
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Plutho   | Coupled thermo-piezoelectric: nonlinear FEM, time/frequency domain, ferroelectric hysteresis, pyroelectric effects, actuator/sensor design, thermal coupling | NEED      |
+
+### Creep Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PyCreep  | High-temperature creep: Larson-Miller, Omega method, time-temperature parametric models, stress rupture prediction, deformation correlation. Argonne National Lab | NEED      |
+
+### Motor Drive Control
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| motulator  | AC/DC motor drives: induction motor, PMSM, SynRM, observer-based control (flux, speed), PWM, space vector modulation, torque-speed curves. Aalto University | NEED      |
+
+### VLSI Verification
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| cocotb   | Hardware verification: Python testbenches for SystemVerilog/VHDL, co-simulation, signal monitoring, regression testing, coroutine-based stimulus generation, industry standard | NEED      |
+
+### Gate-Level Logic Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| KyuPy    | VLSI gate simulation: 2/4/8-valued logic, stuck-at fault simulation, transition delay, SAT-based ATPG, gate libraries, timing analysis, GPU-accelerated (CuPy) | NEED      |
+
+### Quantum Dot Electrostatics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| QDsim    | Silicon quantum dot arrays: Poisson-Schrödinger self-consistent, 100+ dot systems, electrostatic potential landscape, charge stability diagrams, gate voltage maps, Thomas-Fermi | NEED      |
+
+### Ship Maneuvering
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| ShipMMG     | Ship maneuvering: JASNAOE standard MMG model, time-domain trajectory prediction, rudder/propeller forces, shallow water, wind/current effects | NEED      |
+| MCSimPython | Vessel dynamics: 6DOF surface/underwater vehicle simulation, added mass, Coriolis, damping, restoring forces, thrusters, NTNU | NEED      |
+
+### Biomechanical Optimization
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Bioptim  | Musculoskeletal optimal control: motion tracking, muscle-driven simulation, parameter optimization, multiphase problems, direct collocation, built on biorbd + CasADi | NEED      |
+
+### Motion Capture I/O
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Pyomeca  | Biomechanical data: reads c3d/trc/sto/mot/csv, marker trajectories, force plate data, EMG, joint angles, filtering, interpolation, gap filling | NEED      |
+
+### Kalman Filtering
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| FilterPy  | Kalman filters: standard KF, Extended KF (EKF), Unscented KF (UKF), particle filters, H-infinity, smoothers (RTS, fixed-interval), g-h filter, least squares. Companion to "Kalman and Bayesian Filters in Python" | NEED      |
+
+### IMU Sensor Fusion
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| imufusion | AHRS orientation estimation: Madgwick-derived algorithm, gyro/accel/mag fusion, heading correction, Earth acceleration rejection, C library + Python bindings, embedded-optimized | NEED      |
+
+### 3D Point Cloud
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Open3D   | Point cloud processing: registration (ICP, RANSAC), segmentation, surface reconstruction, voxelization, normal estimation, 3D visualization, RGBD images, mesh-to-cloud, GPU via Tensor API | NEED      |
+
+### Computer Vision (GPU)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Kornia   | PyTorch computer vision: pinhole/fisheye camera models, camera calibration, stereo depth, image transforms (affine, perspective), augmentation, differentiable (backprop through vision pipeline) | NEED      |
+
+### Passive Radar
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| pyAPRiL   | Passive radar DSP: cross-ambiguity function, CFAR detection, adaptive clutter cancellation (ECA, ECA-B), Wiener filter, Capon beamforming, FM/DVB-T reference signals | NEED      |
+
+### Opinion Dynamics
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| PyOpinions  | Continuous opinion models: bounded confidence (Hegselmann-Krause, Deffuant), energy-based dynamics, atomic/non-atomic populations, convergence analysis | NEED      |
+
+### Sequence Evolution
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Pyvolve  | DNA/RNA/protein sequence evolution: continuous-time Markov models along phylogenetic trees, site heterogeneity (gamma, invariant sites), custom rate matrices, codon models | NEED      |
+
+### Market Microstructure (Rust)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| bourse   | High-performance market sim: Rust matching engine with Python API, limit order book (LOB), discrete-event market, price-time priority, market impact, agent simulation | NEED      |
+
+### Ecosystem Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Ecosim   | Agent-based ecology: food webs, organism behavior, population dynamics, modular framework (domain objects, simulation engines, statistical analysis), habitat modeling | NEED      |
+
+### Species Distribution
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| elapid   | Species distribution modeling: MaxEnt, niche envelope models, point observation → habitat suitability maps, climate/terrain covariates, raster analysis, GeoPandas integration | NEED      |
+
+### Road Noise
+
+| Library           | Covers                                                                                  | Status    |
+|-------------------|------------------------------------------------------------------------------------------|-----------|
+| pyroadacoustics   | Road traffic noise: geometrical acoustics, source models (vehicles), propagation (reflection, diffraction, ground absorption), receiver grid, time-varying scenarios | NEED      |
+
+### Gamma-Ray Astronomy
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Gammapy   | Gamma-ray data analysis: CTA/MAGIC/VERITAS/HAWC, spectral/spatial/temporal analysis, flux maps, source detection, background modeling, IRF handling, FITS I/O. Astropy affiliated | NEED      |
+
+### Nuclear Activation Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Curie    | HPGe gamma spectroscopy: peak fitting, efficiency calibration, isotope identification, activation analysis, nuclear reaction cross-sections, decay data, ENSDF database | NEED      |
+
+### XRF / XAS Spectroscopy
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Larch    | X-ray spectroscopy: XRF (fluorescence mapping, fitting), XAS/XANES/EXAFS (pre-edge, normalization, FEFF paths), micro-XRF, layered materials, synchrotron beamline data | NEED      |
+| PyMca    | Quantitative XRF: multi-element spectrum fitting, matrix corrections (fundamental parameters), calibration, batch processing, ROI imaging, 25+ year maturity | NEED      |
+
+### Pair Distribution Function
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| DiffPy   | Atomic PDF analysis: structure refinement from total scattering data (X-ray, neutron), nanoparticle structure, disorder, SrFit optimization, DebyePDF calculator | NEED      |
+
+### Nuclear Astrophysics
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| pynucastro  | Thermonuclear reaction networks: rate evaluation (JINA REACLIB), network generation, Jacobian computation, stiff ODE integration, nucleosynthesis in stellar environments | NEED      |
+
+### Imaging Detector Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Pyxel    | CCD/CMOS detector: radiation damage (CTI, dark current increase), optical effects (PSF, diffusion, cross-talk), readout noise, ADC, cosmic rays, charge injection, ESA-validated | NEED      |
+
+### Laser Cavity Design
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| SimCav     | Laser resonator design: stability analysis, beam waist/divergence, round-trip matrix, thermal lensing, cavity parameter optimization, GUI + Python API | NEED      |
+| OpenCavity | Optical cavity eigenmodes: Hermite-Gaussian, Laguerre-Gaussian modes, stable/unstable resonators, intracavity elements, diffraction losses | NEED      |
+
+### Optical Components Library
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| opticomlib | Fiber optic components: FBG (fiber Bragg grating) simulation, SOA (semiconductor optical amplifier), modulators, photodetectors, GPU-accelerated, BER analysis | NEED      |
+
+### Plasma Formation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| pyplasma  | Laser-induced plasma: ionization rates, free electron density, electron temperature, 0D/1D/2D/3D solvers, Drude model, ultrafast laser-material interaction, CPU/GPU | NEED      |
+
+### Concrete Section Analysis
+
+| Library             | Covers                                                                                  | Status    |
+|---------------------|------------------------------------------------------------------------------------------|-----------|
+| concreteproperties  | RC section properties: gross/cracked/ultimate analysis, moment-curvature, biaxial bending diagram, stress-strain profiles, reinforcement layout, prestressed concrete | NEED      |
+
+### Fire Dynamics (Indoor)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| FDSpy    | Fire Dynamics Simulator interface: fire spread, smoke transport, heat transfer, sprinkler activation, evacuation coupling, compartment fire modeling, NIST FDS backend | NEED      |
+
+### Daylight Simulation
+
+| Library            | Covers                                                                                   | Status    |
+|--------------------|------------------------------------------------------------------------------------------|-----------|
+| honeybee-radiance  | Architectural daylighting: annual daylight (sDA, ASE), point-in-time illuminance, glare analysis (DGP), 3-phase/5-phase method, RADIANCE backend, LEED/WELL compliance | NEED      |
+
+### Dynamic Heat Transfer (FDM)
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| heatrapy  | 1D/2D finite difference: transient heat conduction, phase change materials (PCM), thermal energy storage, contact resistance, convection BC, simple API for quick thermal analysis | NEED      |
+
+### Packed Bed Thermal Storage
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| OpenTerrace  | Thermal energy storage: packed bed (rocks, PCM spheres), 1D FVM, charge/discharge cycles, heat loss, variable flow, temperature stratification | NEED      |
+
+### Ground Heat Exchanger
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| GHEDesigner  | Borehole ground heat exchanger: sizing, g-function, thermal response test, ground thermal conductivity, heat pump COP integration, ASHRAE design day | NEED      |
+
+### MBAR Free Energy
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pymbar   | Multistate Bennett acceptance ratio: free energy differences from multiple thermodynamic states, expectation values, uncertainty estimates, WHAM comparison, works with any MD engine | NEED      |
+
+### Docking Preparation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| meeko    | AutoDock ligand preparation: SMILES→PDBQT, flexible torsions, macrocycle handling, reactive docking, covalent docking setup, RDKit integration, AutoDock-Vina/GPU compatible | NEED      |
+
+### QSAR Automation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| QSARtuna   | Automated QSAR: Optuna hyperparameter tuning, descriptor comparison (Morgan, MACCS, PhysChem), model selection (RF, SVM, XGBoost, ChemProp), cross-validation, AstraZeneca | NEED      |
+
+### Retrosynthetic Planning
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| AiZynthFinder  | Retrosynthesis: Monte Carlo tree search, neural network expansion policy, template-based transforms, route scoring, stock availability check, multi-step planning, AstraZeneca | NEED      |
+
+### Nuclear Weapons Effects
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| GLASSTONE  | Nuclear blast: overpressure (Brode, Soviet models), thermal radiation, initial/residual radiation, crater dimensions, fallout, EMP. Analytical models from declassified data | NEED      |
+
+### Population Genetics
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| simuPOP   | Forward-time population genetics: allele frequency, mutation, selection, migration, recombination, quantitative traits, arbitrary mating schemes, large populations | NEED      |
+| stdpopsim | Standardized population genetic models: published demographic histories for human, Drosophila, Arabidopsis, 20+ species, multiple simulation backends (msprime, SLiM) | NEED      |
+| fwdpy11   | Fast forward-time genetics: C++11 core, multi-population, tree sequence recording, custom fitness, temporal sampling, discrete/continuous geography | NEED      |
+
+### Insect Digital Twin
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| FlyGym   | Drosophila neuromechanical twin: realistic morphology, vision, olfaction, walking, terrain interaction, CPG controllers, reinforcement learning, MuJoCo physics | NEED      |
+| SeqIKPy  | Insect inverse kinematics: joint angles from body coordinates, 6-legged locomotion, stick insect morphology, gait analysis | NEED      |
+
+### Animal Trajectory Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Traja    | Trajectory statistics: path tortuosity, turn angles, speed profiles, rediscretization, 3D trajectories, clustering, prediction (LSTM, VAE), habitat analysis | NEED      |
+
+### Radiocarbon Dating
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| radiocarbon  | C14 calibration: Summed Probability Distributions, IntCal20/SHCal20 curves, statistical testing, demographic inference from dates | NEED      |
+| iosacal      | Radiocarbon calibration: probability intervals, IntCal curves, stratigraphic constraints, Bayesian sequencing | NEED      |
+
+### Paleomagnetism
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| PmagPy         | Paleomagnetic analysis: Fisher statistics, fold/reversal/conglomerate tests, VGP calculation, Thellier experiments, MagIC database I/O, Zijderveld diagrams | NEED      |
+| Pymaginverse   | Geomagnetic field modeling: spherical harmonic inversion, regularization, pole movement, field intensity, secular variation, dipole/non-dipole decomposition | NEED      |
+
+### Skin Optics
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| SkinOptics  | Monte Carlo photon transport through skin: epidermis/dermis layers, melanin/hemoglobin absorption, scattering, skin color simulation, colorimetry, LED/laser interaction | NEED      |
+
+### Process Phase Equilibrium
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| NeqSim   | Process fluid thermodynamics: multi-phase flash (VLE/VLLE), hydrate formation, wax/asphaltene precipitation, pipeline flow assurance, gas processing, Equinor | NEED      |
+
+### Wireless Channel Models
+
+| Library          | Covers                                                                                   | Status    |
+|------------------|------------------------------------------------------------------------------------------|-----------|
+| py-channelmodel  | Wireless propagation: Rayleigh/Rician fading, power delay profile, frequency selectivity, MIMO channel matrices, path loss models | NEED      |
+| pyphysim         | Digital comm extended: modulation (BPSK-256QAM), AWGN/Rayleigh/TDL channels, MIMO precoding, OFDM, channel estimation, interference alignment | NEED      |
+
+### mmWave / 5G Extended
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| mmWave   | mmWave radar processing: 3GPP TR 38.901 channel model (up to 100 GHz), FMCW range-Doppler, point cloud, vital signs, gesture recognition | NEED      |
+
+### Antenna Array Processing
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| arlpy    | Array signal processing: beamforming (conventional, MVDR, MUSIC), direction of arrival, matched filter, array geometry, underwater acoustics (also) | NEED      |
+
+### Satellite Link Budget
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| link-budget  | Satellite/radar link budget: path loss, antenna gain, noise temperature, C/N ratio, rain attenuation, atmospheric loss, modulation margin | NEED      |
+
+### GPU Ray Tracing Renderer
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| PlotOptiX  | NVIDIA OptiX GPU ray tracing: photorealistic rendering, depth-of-field, ambient occlusion, denoising, large scientific dataset visualization, interactive 3D | NEED      |
+
+### Procedural Noise
+
+| Library          | Covers                                                                                   | Status    |
+|------------------|------------------------------------------------------------------------------------------|-----------|
+| vnoise           | Vectorized Perlin noise: NumPy-based, 2D/3D, tileable, octaves/persistence, no C dependencies, fast terrain/texture generation | NEED      |
+| opensimplex      | OpenSimplex noise: visually isotropic (no grid artifacts), 2D/3D/4D, deterministic seeding, smoother than classic Perlin | NEED      |
+| pyfastnoisesimd  | SIMD-accelerated noise: Perlin, OpenSimplex, cellular (Worley), value noise, fractal (FBM, ridged, billow), fastest Python noise library | NEED      |
+
+### Terrain Mesh Generation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| pymartini  | Height map → terrain mesh: RTIN algorithm, level-of-detail (LOD), adaptive triangle count, elevation data (DEM/SRTM), Mapbox Terrain-RGB | NEED      |
+
+### Fleet Management Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| simfleet  | Multi-agent transport: customer/transport/fleet manager/station agents, ride-hailing, demand-responsive, EV charging, SPADE multi-agent platform | NEED      |
+
+### Inventory Optimization
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| stockpyl  | Inventory management: EOQ, newsvendor, (s,S)/(r,Q) policies, Wagner-Whitin, multi-echelon, service level, demand uncertainty, lead time | NEED      |
+
+### Air Traffic Simulation
+
+| Library             | Covers                                                                                  | Status    |
+|---------------------|------------------------------------------------------------------------------------------|-----------|
+| bluesky-simulator   | Air traffic: 3D visualization, flight simulation, ATC scenarios, conflict detection, route planning, wind effects, performance models, plugin architecture | NEED      |
+
+### Microphone Array Processing
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Acoular  | Acoustic array: sound source localization/mapping, conventional/CLEAN-SC/DAMAS beamforming, time-domain, CSM, spherical/planar/arbitrary arrays, HDF5 I/O | NEED      |
+
+### HRTF / 3D Spatial Audio
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| slab        | Head-related transfer functions: SOFA file manipulation, binaural rendering, 3D spatialization, distance simulation, interaural differences, headphone equalization | NEED      |
+| PythonSOFA  | SOFA file I/O: read/write standardized HRTF datasets, room impulse responses, directivity patterns, AES69-2022 compliant | NEED      |
+
+### Mobile Ad-Hoc Networks
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| sim2net  | MANET simulation: node mobility (random walk, waypoint, Gauss-Markov), wireless channel, packet delivery, routing protocols, topology changes | NEED      |
+
+### Enterprise Cyber Simulation
+
+| Library         | Covers                                                                                    | Status    |
+|-----------------|-------------------------------------------------------------------------------------------|-----------|
+| CyberBattleSim  | Enterprise network attacks: credential harvesting, lateral movement, privilege escalation, network topology, defender response, OpenAI Gym RL. Microsoft Research | NEED      |
+
+### Chess Engine
+
+| Library       | Covers                                                                                      | Status    |
+|---------------|----------------------------------------------------------------------------------------------|-----------|
+| python-chess  | Chess simulation: legal move generation, check/checkmate/stalemate detection, PGN/FEN parsing, UCI engine communication (Stockfish), board evaluation, game tree | NEED      |
+
+### Maze Generation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| mazelib  | Maze algorithms: generation (DFS, Kruskal, Prim, Wilson, Eller, recursive division, growing tree), solving (BFS, A*, dead-end filling, chain), 2D grid | NEED      |
+
+### 3D Cellular Automata
+
+| Library       | Covers                                                                                      | Status    |
+|---------------|----------------------------------------------------------------------------------------------|-----------|
+| cellpylib-3d  | 3D CA: Moore/von Neumann neighborhoods in 3 dimensions, parallel update, custom rules, visualization of 3D structures, extends CellPyLib to volumetric | NEED      |
+
+### Rubik's Cube Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| pycuber   | Rubik's Cube: 3x3 state representation, standard notation moves (R, U, F, etc.), scramble generation, formula manipulation, expanded terminal view | NEED      |
+
+### Diabetes Simulator
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| simglucose  | Type 1 Diabetes: FDA UVa/Padova model, 30 virtual patients (10 adolescent/10 adult/10 child), insulin pump, CGM sensor, meal simulation, RL-ready (OpenAI Gym) | NEED      |
+
+### Cardiovascular MRI
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| CMRsim   | Cardiac MR imaging: Bloch simulation for cardiac motion, flow, diffusion, tissue properties, sequence design (bSSFP, GRE, spin echo), k-space trajectories, coil sensitivity | NEED      |
+
+### Telescope Optics
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| POPPY     | Physical optics: Fraunhofer/Fresnel propagation, PSF computation, coronagraphic optics, segmented mirrors, wavefront error, JWST/TMT/ELT optical models. STScI | NEED      |
+| ScopeSim  | End-to-end telescope simulation: optical train (mirrors, filters, dispersers), atmosphere, detector (dark current, read noise, cosmic rays) → synthetic FITS images. ESO instruments | NEED      |
+
+### Radio Interferometry
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyuvsim  | Radio interferometer visibility simulation: 21cm cosmology, point/extended sources, beam models, antenna layouts, Jones matrices, parallactic angle, high-precision | NEED      |
+| RASCIL   | Radio astronomy: aperture synthesis imaging, calibration, simulation, deconvolution (CLEAN, MFS), wide-field, spectral line, polarization. SKA precursor | NEED      |
+
+### Geothermal Resource Assessment
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| gppeval  | Geothermal power potential: volumetric method, Monte Carlo sampling, heat-in-place, recovery factor, conversion efficiency, probability distributions for reservoir parameters | NEED      |
+
+### Borehole Thermal Response
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| pygfunction | G-function thermal response: single boreholes, bore fields (rectangular, L-shaped, custom), finite/infinite line source, long-term temperature prediction, superposition | NEED      |
+
+### Permafrost THM
+
+| Library           | Covers                                                                                | Status    |
+|-------------------|----------------------------------------------------------------------------------------|-----------|
+| frozen-ground-fem | Thermo-hydro-mechanical coupling: ice lens formation, frost heave, thaw consolidation, unfrozen water content, soil freezing characteristic curve, FEM | NEED      |
+
+### Subsurface Flow (TOUGH2)
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| PyTOUGH   | TOUGH2 Python interface: multi-phase subsurface flow, geothermal reservoirs, CO2 sequestration, nuclear waste disposal, grid generation, result analysis, parameter optimization | NEED      |
+
+### Superconducting Qubits
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| scqubits  | SC qubit simulation: transmon, fluxonium, 0-pi, cos2phi qubit spectra, energy levels vs flux/charge, matrix elements, dressed states, coherence times, Hilbert space composition, QuTiP integration | NEED      |
+
+### Neutral Atom Control
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Pulser   | Neutral atom quantum devices: pulse-level analog control, register layout, Rydberg interaction, digital/analog sequences, QuTiP emulator, Pasqal QPU compatible | NEED      |
+
+### Trapped Ion Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pytrans  | Ion trap design: electrode optimization, trapping potentials, waveform generation, shuttling sequences, ion transport, trap-agnostic, cvxpy optimization | NEED      |
+
+### Quantum Network Simulation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| qunetsim   | Quantum networking: teleportation, superdense coding, EPR pair distribution, quantum repeaters, noisy channels, classical/quantum routing, multi-hop networks | NEED      |
+
+### Quantum Key Distribution
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| qkdpy    | QKD protocols: BB84, E91, B92, SARG04, decoy-state, measurement-device-independent, key rate calculation, QBER estimation, privacy amplification, error correction | NEED      |
+
+### Knitting Patterns
+
+| Library          | Covers                                                                                   | Status    |
+|------------------|------------------------------------------------------------------------------------------|-----------|
+| knittingpattern  | Knitting simulation: pattern generation for V-bed machines, hand-knit patterns, stitch types, row counting, gauge calculation, pattern visualization | NEED      |
+
+### Weaving Patterns
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| pyweaving  | Weave drafts: WIF (Weaving Information File) I/O, draft rendering to image/PDF/SVG, resource utilization, tie-up/threading/treadling, pattern generation from parameters | NEED      |
+
+### Garment / Cloth Simulation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| pygarment  | Sewing patterns → 3D: GarmentCode generation, box mesh from flat patterns, cloth deformation simulation, browser GUI (NiceGUI), garment fitting on body models | NEED      |
+
+### Billiards Physics
+
+| Library             | Covers                                                                                  | Status    |
+|---------------------|------------------------------------------------------------------------------------------|-----------|
+| pooltool-billiards  | Pool/billiards physics: cue-ball collision, cushion rebound, spin (draw, follow, english), ball-ball friction, pocket geometry, 3D visualization, peer-reviewed (JOSS) | NEED      |
+
+### Color Science
+
+| Library        | Covers                                                                                      | Status    |
+|----------------|----------------------------------------------------------------------------------------------|-----------|
+| colour-science | Color science toolkit: spectral rendering (CIE illuminants, observers), chromatic adaptation (von Kries, CMCCAT2000), color appearance (CIECAM02, CAM16), color difference (ΔE), radiometry, photometry | NEED      |
+| colorspacious  | Color space conversion: sRGB, XYZ, xyY, CIELab, CIELCh, CIECAM02, CAM02-UCS, color vision deficiency simulation (deuteranomaly, protanomaly, tritanomaly) | NEED      |
+
+### SAT Solver
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PySAT    | Boolean satisfiability: unified interface to 10+ solvers (Cadical, Glucose, Minisat, Lingeling), cardinality constraints, pseudo-Boolean, MaxSAT, MUS extraction | NEED      |
+
+### Constraint Satisfaction
+
+| Library             | Covers                                                                                  | Status    |
+|---------------------|------------------------------------------------------------------------------------------|-----------|
+| python-constraint2  | CSP solver: finite domain variables, constraint propagation, backtracking, AllDifferent, FunctionConstraint, ExactSum, InSet, custom constraints | NEED      |
+
+### Graph Coloring
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| GCol     | Graph coloring algorithms: node/edge coloring, equitable coloring, weighted coloring, partial coloring, chromatic number bounds, DSatur, greedy, exact (backtracking) | NEED      |
+
+### Sudoku
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| py-sudoku  | Sudoku puzzles: m×n grid generation, difficulty levels, solving (constraint propagation + backtracking), validation, string/array I/O | NEED      |
+
+### ML Theorem Proving
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| LeanDojo  | Machine learning for theorem proving: Lean 3/4 proof search, tactic prediction, premise selection, LeanDojo Benchmark, ReProver (retrieval-augmented prover) | NEED      |
+
+### Wave Energy Device Design
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| wecopttool   | WEC optimal control: constrained power maximization, device geometry, PTO (power take-off), hydrodynamic coefficients, regular/irregular waves, frequency/time domain | NEED      |
+
+### Tidal Prediction
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyTMD    | Global tide models: TPXO, FES2014, GOT, HAMTIDE — tidal elevation, currents, load tides, ocean/atmospheric tides, Antarctic ice shelf flexure, Arctic sea ice | NEED      |
+
+### Estuarine Exchange
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyTEF    | Total Exchange Flow: estuary salt/heat exchange in salinity coordinates, volume transport, mixing, stratification analysis, GETM/MOM6 output | NEED      |
+
+### Circuit-as-Code
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| SKiDL    | Circuit description in Python: hierarchical design, net/bus management, ERC checking, PCB footprint assignment, netlist export (KiCad, SPICE), SPICE simulation integration | NEED      |
+
+### Nanostructure Thermal Optics
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| WPTherml  | Nanophotonic thermal: solar thermophotovoltaics (STPV), radiative cooling, absorber design, TMM for multi-layer nanostructures, Wien thermal emission, concentrated solar | NEED      |
+
+### Origami Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Origami  | Computational origami: crease pattern generation, flat-foldability check, 3D folding simulation, mountain/valley assignment, SVG/FOLD export, graph-based model | NEED      |
+
+### PDE Solver (DUNE Framework)
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| dune-fem  | DUNE FEM: adaptive grids (simplex, cube, prism), high-order DG, multi-scale, parallel (MPI), Python UFL interface, error estimators, structured/unstructured, FEniCSx alternative architecture | NEED      |
+
+### Neural Architecture Search
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| DeepHyper  | NAS + hyperparameter optimization: Bayesian, evolutionary, multi-fidelity, asynchronous parallel, transfer learning, early stopping, Argonne National Lab | NEED      |
+
+### Federated Learning
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Flower   | Federated AI: framework-agnostic (PyTorch/TF/JAX/HF), cross-silo/cross-device, differential privacy, secure aggregation, simulation mode (virtual clients), gRPC/REST | NEED      |
+
+### Multi-Agent RL Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| VMAS     | Vectorized multi-agent: 2D continuous physics, GPU-parallelized, cooperative/competitive scenarios, TorchRL integration, custom environments, rendering | NEED      |
+| Abmarl   | ABM + RL fusion: agent-based modeling with reinforcement learning, custom environments, multi-policy training, LLNL | NEED      |
+
+### Gas Network Simulation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| GasNetSim  | Gas networks: hydrogen injection into natural gas grids, pipe flow, compressor stations, node pressure, Weymouth/Panhandle equations, blending limits | NEED      |
+
+### Ultrasound Wave (Extended)
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| fullwave25  | Ultrasound full-wave: heterogeneous tissue, power law attenuation, nonlinear propagation, finite difference, GPU, medical imaging forward model | NEED      |
+
+### Precipitation Nowcasting
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pysteps  | Short-term precipitation: optical flow, Lagrangian extrapolation, ensemble nowcasting, probabilistic forecasting, stochastic perturbation, radar data | NEED      |
+
+### Meteorological Forcing
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| MetSim   | Met simulator: daily→sub-daily disaggregation (temperature, shortwave, longwave, humidity, precipitation), Thornton-Running algorithm, multiple output formats | NEED      |
+
+### Stochastic Epidemics
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Epydemix  | Stochastic compartmental: custom SEIR variants, Approximate Bayesian Computation (ABC), parameter inference, mobility data, age structure, intervention scenarios | NEED      |
+
+### Reaction Mechanism Generation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| RMG-Py   | Automatic mechanism: generates chemical kinetic mechanisms from reactant structures, thermochemistry estimation (group additivity, ML), pressure-dependent networks, reaction families, 10,000+ species | NEED      |
+
+### High-Energy Physics Toolkit
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| scikit-hep  | HEP ecosystem: histogramming (boost-histogram), particle data (Particle), decay descriptions (DecayLanguage), Lorentz vectors, PDG IDs, ROOT I/O, fitting | NEED      |
+
+### SPH (GPU/CUDA)
+
+| Library       | Covers                                                                                     | Status    |
+|---------------|----------------------------------------------------------------------------------------------|-----------|
+| DualSPHysics  | GPU-accelerated SPH: free-surface flows, wave generation/absorption, floating bodies, mooring, fluid-driven objects, multi-phase, C++/CUDA core + Python post-processing | NEED      |
+
+### Music Theory
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| musicpy      | Music programming: notes, chords, scales, progressions, MIDI generation, algorithmic composition, transposition, modulation, chord analysis, polyphonic | NEED      |
+
+### Musical Tuning & Temperament
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| PyTuning   | Microtonality: EDO (equal divisions), Euler-Fokker genus, diatonic/harmonic scales, Scala/Timidity/FluidSynth export, SymPy symbolic precision | NEED      |
+
+### MIDI SoundFont Synthesis
+
+| Library       | Covers                                                                                   | Status    |
+|---------------|------------------------------------------------------------------------------------------|-----------|
+| pyfluidsynth  | FluidSynth: SoundFont (.sf2) loading, NOTEON/NOTEOFF, real-time MIDI playback, audio rendering, channel control, reverb/chorus effects | NEED      |
+
+### Enzyme Modeling Automation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| EnzyHTP  | Enzyme HTP pipeline: molecular construction, QM/MM computation setup, ONIOM, transition state, enzyme redesign, AMBER/Gaussian integration | NEED      |
+
+### DNA Cloning Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pydna    | DNA assembly: PCR simulation, restriction digestion, ligation, Gibson assembly, Golden Gate, SLIC, sequence verification, GenBank I/O | NEED      |
+
+### DNA Mutation Simulation
+
+| Library             | Covers                                                                                  | Status    |
+|---------------------|------------------------------------------------------------------------------------------|-----------|
+| Mutation-Simulator  | Genomic mutations: SNPs, insertions, deletions, duplications, inversions, translocations, tandem repeats, block substitutions, VCF/BED output | NEED      |
+
+### Ranked-Choice Voting
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| pyrankvote  | Voting systems: instant-runoff (IRV), single transferable vote (STV), preferential block voting, ballot counting, elimination rounds | NEED      |
+
+### Redox Flow Battery
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| RFBzero   | Flow battery cycling: vanadium, organic, hybrid, redox-targeting RFBs, capacity fade, crossover, SOC tracking, coulombic efficiency | NEED      |
+
+### Supercapacitor
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| SuperCap  | Supercapacitor modeling: charge/discharge curves, self-discharge, equivalent circuit (RC ladder), power/energy density, cycle life | NEED      |
+
+### Hydrogen Cost Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyH2A    | Levelized cost of hydrogen: production technology modules (electrolysis, SMR, photoelectrochemical), sensitivity analysis, Monte Carlo, DOE H2A compatible | NEED      |
+
+### Stationary Energy Storage
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| SimSES   | Energy storage system: battery aging, thermal management, power electronics, grid services, peak shaving, PV self-consumption, revenue optimization | NEED      |
+
+### Lithography (GPU Differentiable)
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| TorchLitho  | Computational lithography: Hopkins imaging model, mask optimization, source-mask optimization, full-chip ILT, PyTorch autodiff, GPU-native | NEED      |
+
+### Ion Implantation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pysrim   | SRIM/TRIM interface: Monte Carlo ion transport in matter, stopping powers, range distributions, damage cascades, sputtering yields, scripted batch runs | NEED      |
+
+### Thin Film Deposition (Atomistic)
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| PyThinFilm  | MD thin film growth: sputtering/vapor deposition, GROMACS-automated, surface morphology, roughness evolution, stress, adhesion, multi-layer | NEED      |
+
+### MEMS Design & Simulation
+
+| Library       | Covers                                                                                     | Status    |
+|---------------|----------------------------------------------------------------------------------------------|-----------|
+| RubicolaMEMS  | MEMS simulation: FEM mechanical analysis, squeeze film damping, electronic readout, genetic algorithm optimization, parametric design, Python-native | NEED      |
+
+### Peripheral Nerve Stimulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| NRV      | Multi-scale nerve stim: single fiber → whole multifascicular nerve, electrode models, fascicle geometry, recruitment curves, blocking, object-oriented Python | NEED      |
+
+### Myoelectric Control
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| LibEMG   | EMG for prosthetics: signal processing, feature extraction (RMS, MAV, WL, ZC, SSC), pattern recognition, regression, deep learning, real-time control | NEED      |
+
+### EEG Inverse Solvers
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| invertmeeg  | 112 inverse methods: eLORETA, dSPM, LCMV, MNE, Bayesian, sparse, deep learning, MNE-Python integration, benchmarking, source localization comparison | NEED      |
+
+### Surface Topography
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| Surfalize  | ISO 25178 surface analysis: Sa, Sq, Ssk, Sku, Sz roughness parameters, profile extraction, areal analysis, Abbott-Firestone curve, batch processing | NEED      |
+
+### Contact Angle / Wetting
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| contactangles  | Drop shape analysis: sessile drop, pendant drop, contact angle measurement, Young-Laplace fitting, surface energy, wettability assessment | NEED      |
+
+### Quantum Circuits (Pauli Propagation)
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| pyrauli   | Pauli-based quantum simulation: Heisenberg picture propagation, C++ ProPauli backend, Clifford+T circuits, expectation values, noise channels, faster than statevector for certain circuits | NEED      |
+
+### GPU Physics Engine
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Newton   | GPU-accelerated robotics physics: rigid/articulated bodies, contacts, OpenUSD scene description, differentiable, extensible, NVIDIA Isaac integration | NEED      |
+
+### Glass Relaxation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| RelaxPy   | Glass relaxation: fictive temperature evolution, viscosity vs temperature path, Tool-Narayanaswamy model, annealing/tempering simulation, cooling rate effects | NEED      |
+
+### Optical Fiber System
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Pyofss   | Fiber system simulation: chromatic dispersion, attenuation, SPM, XPM, FWM, Raman, soliton propagation, split-step Fourier, amplifier chains | NEED      |
+
+### Vadose Zone Hydrology
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| phydrus  | HYDRUS-1D wrapper: unsaturated soil water flow, root water uptake, solute transport, heat transport, dual-porosity, inverse parameter estimation | NEED      |
+
+### Geospatial Crop Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| SARRA-Py  | Spatially explicit agroclimatic modeling: raster-based crop simulation, xarray output, SARRA model family, regional yield estimation, climate forcing | NEED      |
+
+### Flow Cytometry Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| FlowCyPy  | Flow cytometry simulator: scattering/fluorescence signals, detector noise, coincidence events, forward/side scatter, multi-color, instrument characterization | NEED      |
+
+### Mass Cytometry (CyTOF)
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| Cytomulate  | CyTOF data simulation: creation mode (probabilistic), emulation mode (real-data-based), signal drift, batch effects, differentiation trajectories, protein markers | NEED      |
+
+### Solar Water Heating
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| MSWH     | Multi-scale solar thermal: flat plate/evacuated tube collectors, gas/electric backup heaters, storage tanks, heat pumps, system sizing, performance metrics | NEED      |
+
+### Solar Thermal Ray Tracing
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| OTSun    | Monte Carlo ray tracing: parabolic trough, linear Fresnel, heliostat field, PV cells, spectral analysis, shading, blocking, arbitrary 3D geometry | NEED      |
+
+### District Heating Topology
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PyDHN    | District heating networks: NetworkX graph model, pipe segments, consumers, producers, heat losses, temperature evolution, visualization, HDF5 storage | NEED      |
+
+### Rotor Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| ROSS     | Rotordynamic simulation: Timoshenko beam shaft, disk elements, bearing models (fluid film, rolling), unbalance response, Campbell diagram, critical speeds, whirl, mode shapes. Gold standard | NEED      |
+
+### Torsional Vibration
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| OpenTorsion  | Powertrain torsional dynamics: crankshaft, gearbox, propeller shaft, torsional natural frequencies, forced response, Campbell diagram, steady-state | NEED      |
+
+### Experimental Modal Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyEMA    | Modal analysis from measurements: FRF processing, pole identification (LSCF, LSFD), mode shape extraction, MAC (modal assurance criterion), MIMO, stabilization diagram | NEED      |
+
+### Vibration Analysis (Educational)
+
+| Library             | Covers                                                                                  | Status    |
+|---------------------|------------------------------------------------------------------------------------------|-----------|
+| vibration-toolbox   | Vibration fundamentals: SDOF/MDOF response, FRF, damping identification, mode shapes, free/forced response, educational companion to "Engineering Vibration" | NEED      |
+
+### Mooring Analysis (Static)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| MoorPy   | Quasi-static mooring: catenary equations, line tension/position, multi-line systems, anchor forces, shared anchors, seabed contact, NREL WETO stack | NEED      |
+
+### Mooring Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| MoorDyn  | Dynamic mooring lines: lumped-mass time-domain, wave/current loading, line drag, seabed friction, coupled to platform motion, multi-line/multi-body | NEED      |
+
+### Subsea Pipeline Engineering
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PDover2t | Subsea pipeline design: wall thickness (DNVGL-ST-F101), on-bottom stability, free span, upheaval buckling, lateral buckling, pressure containment | NEED      |
+
+### Orbital Debris Modeling
+
+| Library       | Covers                                                                                     | Status    |
+|---------------|----------------------------------------------------------------------------------------------|-----------|
+| MOCAT-pySSEM  | LEO debris population: source-sink model, launch rate, collision probability, post-mission disposal compliance, active debris removal scenarios, policy analysis | NEED      |
+
+### Cambridge Rocketry
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| CamPyRoS | 6DOF rocket: variable mass, thrust curves, aerodynamic coefficients, parachute deployment, wind effects, Monte Carlo landing dispersion, rail launch | NEED      |
+
+### Biofilm Growth
+
+| Library            | Covers                                                                                  | Status    |
+|--------------------|------------------------------------------------------------------------------------------|-----------|
+| BiofilmSimulation  | Bacterial biofilm MD: E. coli, B. subtilis, species-specific kinetics (splitting length, mass, doubling time), attachment, spatial growth | NEED      |
+| simbiofilm         | Biofilm framework: configuration management, parameter variation studies, experiment reproducibility, modular simulation setup | NEED      |
+
+### Antibiotic Resistance
+
+| Library            | Covers                                                                                  | Status    |
+|--------------------|------------------------------------------------------------------------------------------|-----------|
+| abx_amr_simulator  | AMR dynamics: antibiotic prescribing RL environment, leaky-balloon resistance model, Gymnasium API, treatment strategy optimization | NEED      |
+
+### Microbial Community Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| MIMIC    | Microbiome dynamics: Lotka-Volterra, Gaussian processes, vector autoregression, multi-omic integration, community trajectory prediction | NEED      |
+| pymgpipe | Community metabolic modeling: multi-genome-scale models, diet optimization, growth rate prediction, multi-threaded, large cohort studies | NEED      |
+
+### Color Blindness Simulation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| Daltonize  | Color vision deficiency: simulate protanopia/deuteranopia/tritanopia, correct images for accessibility, severity levels, Machado et al. model | NEED      |
+
+### Eye Optics
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Visisipy  | Human eye optics: foveal analysis, oculomotor simulation, accommodation, pupil response, retinal image quality, Zernike aberrations | NEED      |
+
+### Optical Design (GPU)
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| Optiland  | Lens/mirror design: sequential ray tracing, spot diagrams, MTF, wavefront, optimization (damped least squares), PyTorch GPU acceleration, tolerancing | NEED      |
+
+### Battle Simulation
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| battlesim   | Military combat: thousands of units, Lanchester-type models, spatial visualization, animation, data-driven unit values, JIT compilation, casualty tracking | NEED      |
+
+### Climate Risk Assessment
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| CLIMADA  | Natural hazard risk: tropical cyclones, river floods, storm surge, wildfire, drought, heatwave, crop failure. Exposure, vulnerability, adaptation measures. ETH Zürich | NEED      |
+
+### System Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PySD     | System dynamics: Vensim (.mdl) and XMILE import, stock-flow diagrams, feedback loops, delay functions, lookup tables, run/modify/analyze in Python | NEED      |
+
+### Bond Graph Modeling
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| BondGraphTools | Energy-based multi-physics: bond graph methodology, automatic DAE generation from system topology, effort/flow variables, junctions, transformers, gyrators | NEED      |
+
+### Modelica Interface
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| PyDelica  | OpenModelica runner: compile and run Modelica models from Python, parameter sweeps, result extraction, no server session required (simpler than OMPython) | NEED      |
+
+### Insurance Reserving
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| chainladder  | Claim reserving: triangle manipulation, link ratios, chain ladder, Bornhuetter-Ferguson, Cape Cod, Mack method, bootstrap, IBNR estimation, stochastic | NEED      |
+
+### Reinsurance Pricing
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| rippy    | Simulation-based reinsurance: layer recoveries from simulated claims, excess-of-loss, aggregate, quota share, fast lightweight pricing | NEED      |
+
+### Catastrophe Modeling
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| Oasis LMF  | Catastrophe platform: hazard → exposure → vulnerability → loss, event-based simulation, any peril (earthquake, flood, wind, fire), production-grade | NEED      |
+
+### Poker Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| PokerKit  | Full poker engine: Texas Hold'em, Omaha, Stud, Draw variants, hand evaluation, pot management, side pots, tournament structure, statistics | NEED      |
+
+### Backgammon
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| pygammon  | Backgammon engine: dice, legal moves, bearing off, doubling cube, game state management, move validation | NEED      |
+
+### Go (Board Game)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| gomill   | Go game tools: Go Text Protocol (GTP) for engine communication, SGF (Smart Game Format) reading/writing, tournament management, game analysis | NEED      |
+
+### Heat-Air-Moisture Transfer
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Hamopy   | HAM in porous materials: coupled heat, air, moisture transport, building envelope simulation, hygrothermal analysis, FEM, material database | NEED      |
+
+### Polymer Chain Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| wlcsim   | Worm-like chain: Monte Carlo, Brownian dynamics, semiflexible polymer chains, DNA/chromatin modeling, confinement, looping, persistence length | NEED      |
+
+### Elevator Simulation
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| elevator-py | Elevator/lift physics: acceleration, deceleration, floor-to-floor timing, multi-car, dispatching algorithms, passenger wait times, energy consumption | NEED      |
+
+### Hospital Patient Flow
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| patientflow  | Bed demand prediction: real-time from current/incoming patients, discharge forecasting, ward capacity planning, occupancy simulation | NEED      |
+
+### Queueing Networks (Extended)
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| queueing-tool  | Event-based queueing: probabilistic routing, finite capacity, loss networks, Jackson networks, multi-class, NetworkX integration | NEED      |
+
+### Ultra-Fast Physics Engine
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Genesis  | Multi-physics at 43M FPS: MPM (snow, sand), SPH (fluids), FEM (deformables), PBD (cloth), rigid body, stable fluid, photo-realistic rendering, differentiable, natural language → 4D world generation | NEED      |
+
+### L-System Plant Architecture
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| L-Py     | Lindenmayer systems: procedural plant growth, branching rules, turtle interpretation, parametric L-systems, stochastic/context-sensitive rules, PlantGL 3D visualization | NEED      |
+| PlantGL  | 3D plant geometry: multi-scale modeling (organ→plant→canopy→landscape), mesh generation, scene graph, rendering, import/export, OpenAlea integration | NEED      |
+
+### Root Architecture
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| CRootBox  | Root growth simulation: individual root systems, branching, tropisms, soil heterogeneity, water uptake coupling, RSML/VTP output, C++ core + Python | NEED      |
+
+### Radiation Transfer & Photosynthesis
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| PyHelios  | 3D radiation: shortwave/longwave transfer through plant canopies, leaf energy balance, photosynthesis (Farquhar), stomatal conductance, GPU via C++ Helios | NEED      |
+
+### Riparian Vegetation Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| BASEveg  | Vegetation + river morphodynamics: plant growth/decay on floodplains, effect on sediment transport and water flow, coupled with BASEMENT hydraulic model | NEED      |
+
+### Evolutionary Game Theory (C++)
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| EGTtools  | Evolutionary games: replicator dynamics, Moran process, finite/infinite populations, pairwise comparison, stochastic dynamics, spatial games, C++ core + Python | NEED      |
+
+### Economic Inequality
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| QuantEcon  | Computational economics: wealth dynamics, Lorenz curves, Gini coefficient, Markov chains, dynamic programming, optimal growth, search/matching models, rational expectations | NEED      |
+
+### Shallow Water Solver
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| FRESHKISS3D  | Shallow water equations: dam break (wet/dry), analytical solutions, dispersive terms, topography, friction, 2D unstructured meshes | NEED      |
+
+### Flood Inundation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Itzï     | Rainfall-runoff + 2D flood: GRASS GIS integration, raster-based shallow water, infiltration, drainage, real-time rainfall input, DEM-based | NEED      |
+
+### Coastal Sediment Tracking
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| SedTRAILS  | Lagrangian sediment particles: coastal/estuarine pathways, hydrodynamic coupling, deposition/erosion, residence time, connectivity matrices | NEED      |
+
+### Hydropower Turbines
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| hydropowerlib  | Turbine output: Francis, Kaplan, Pelton, crossflow — power curves from flow/head data, pre-configured turbine types, annual generation | NEED      |
+| HydroGenerate  | Hydro generation estimate: flow rate → power, USGS station data, efficiency curves by turbine type, capacity factor | NEED      |
+
+### Hydrokinetic Turbulence
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| pyTurbSim  | Water turbulence fields: tidal/river/ocean current, TurbSim-like spectra, coherence, IEC 61400, input for hydrokinetic turbine design | NEED      |
+
+### Battery Pack Simulation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| liionpack  | Cell-to-pack: heterogeneous cooling, cell-by-cell thermal, electrical network, degradation variation, PyBaMM single-cell models composed into packs | NEED      |
+
+### EV Fleet Charging
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| SpiceEV  | Fleet charging simulation: trip chains, charging strategies (greedy, balanced, V2G), power demand profiles, grid impact, scenario JSON input | NEED      |
+
+### Autonomous Driving (2D)
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| Highway-Env  | Highway driving environments: lane change, merging, intersection, roundabout, parking, Gymnasium API, continuous/discrete actions, DRL-ready | NEED      |
+
+### Vehicle Dynamics (Racing)
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| fastest-lap  | Race car dynamics: C++ core, TMeasy tire model, suspension kinematics, drivetrain, lap time optimization, chassis setup, Python wrapper | NEED      |
+
+### Standardized Vehicle Models
+
+| Library                  | Covers                                                                              | Status    |
+|--------------------------|--------------------------------------------------------------------------------------|-----------|
+| commonroad-vehicle-models | Kinematic/dynamic vehicle models: single-track, multi-body, bicycle model, CommonRoad scenario format, motion planning compatible | NEED      |
+
+### Beam Optics (Accelerator)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Xsuite   | Particle accelerator: optics (Twiss, chromaticity), tracking (symplectic, thick/thin), space charge, beam-beam, impedance, GPU via cupy/pyopencl, CERN | NEED      |
+
+### Differentiable Beam Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Cheetah  | ML-ready accelerator: differentiable tracking, PyTorch integration, RL/Bayesian optimization of beam parameters, fast surrogate models | NEED      |
+
+### Medical Accelerator Physics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Georges  | Proton/ion therapy: Manzoni beam tracking through beamline elements, Fermi energy degradation in matter, dose-relevant physics, treatment planning | NEED      |
+
+### PIC Plasma (3D HPC)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| WarpX    | Exascale PIC: 3D electromagnetic, laser/beam-driven wakefield, AMR mesh, GPU (CUDA/HIP/SYCL), MPI, plasma mirror, ionization, QED, 10B+ particles | NEED      |
+
+### Plasma Wakefield (Quick)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Wake-T   | Quasi-static wakefield: fast plasma acceleration modeling, blowout regime, beam loading, energy spread, emittance, Python-native, quick parameter scans | NEED      |
+
+### Synchrotron Radiation Wavefront
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| SRW      | X-ray wavefront propagation: undulator/wiggler/bending magnet sources, beamline optics (mirrors, crystals, gratings, CRLs), coherence, partial coherence | NEED      |
+
+### Solid Waste Management
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| SwolfPy  | Waste LCA: landfill gas, waste-to-energy, composting, anaerobic digestion, MRF, recycling, collection routes, emissions, Monte Carlo uncertainty | NEED      |
+
+### Biological Wastewater Treatment
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| PooPyLab  | Activated sludge: biological nutrient removal, ASM models, aeration, clarifier, SRT/HRT, MLSS, effluent quality prediction | NEED      |
+
+### Anaerobic Digestion
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PyADM1   | ADM1 model: biogas production, hydrolysis/acidogenesis/acetogenesis/methanogenesis, pH, VFA, gas composition, temperature effects | NEED      |
+
+### Sustainable Sanitation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| QSDsan   | Sanitation system design: activated sludge, membrane bioreactor, constructed wetland, cost analysis, environmental impact, technology comparison | NEED      |
+
+### Bridge Simulation
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| bridge-sim | Concrete slab bridge: load distribution, traffic scenarios, point loads, temperature effects, influence lines, response surfaces | NEED      |
+
+### Aerosol Monte Carlo
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| PyPartMC   | Particle-resolved aerosol: stochastic coagulation, condensation, emissions, Brownian diffusion, dry/wet deposition, mixing state, Fortran core | NEED      |
+
+### Aerosol Gas-Particle
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| Particula  | Gas-particle interactions: condensation, evaporation, nucleation, coagulation, optical properties, size distribution evolution, Python-native | NEED      |
+
+### Particle Reaction-Diffusion
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| ReaDDy   | Particle-based reaction-diffusion: Brownian dynamics, bimolecular reactions, compartmentalization, membrane interactions, C++ core + Python | NEED      |
+
+### Dusty Plasma Particles
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| OpenDust  | Microparticle dynamics in plasma: ion drag, electric field, Epstein drag, interparticle Yukawa interaction, GPU-accelerated, laboratory plasma conditions | NEED      |
+
+### Circadian Rhythm
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| circadian  | Human circadian clock: light schedule simulation, phase response curves, amplitude tracking, actograms, limit cycle models, jet lag prediction | NEED      |
+
+### Whole-Brain Neural Mass
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| neurolib  | Brain-wide simulation: Wilson-Cowan, FitzHugh-Nagumo, Hopf models on connectome, synthetic BOLD/EEG, bifurcation analysis, parameter exploration, noise | NEED      |
+
+### Virtual Brain (Patient-Specific)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| TVB      | Personalized brain simulation: structural connectivity from dMRI, neural mass models, MEG/EEG/fMRI generation, epilepsy/stroke/tumor modeling, clinical translation | NEED      |
+
+### Compartmental Neurons (HPC)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Arbor    | Modern neuron simulator: multi-compartment, morphologically detailed, GPU (CUDA/ROCm), SIMD, distributed (MPI), Python-first API, gap junctions, stochastic synapses | NEED      |
+
+### NV Center Coherence
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PyCCE    | Cluster Correlation Expansion: NV center in diamond, nuclear spin bath decoherence, Hahn echo, CPMG, T1/T2 relaxation, bath dynamics, diamond lattice | NEED      |
+
+### Quantum Parameter Estimation
+
+| Library         | Covers                                                                                   | Status    |
+|-----------------|------------------------------------------------------------------------------------------|-----------|
+| QuanEstimation  | Quantum metrology: Fisher information (classical/quantum), Cramér-Rao bound, optimal probe state, adaptive measurement, Bayesian estimation, channel estimation | NEED      |
+
+### Micromagnetic Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Ubermag  | Micromagnetics via OOMMF: domain walls, skyrmions, vortices, hysteresis loops, magnetization dynamics (LLG), exchange/Zeeman/DMI/anisotropy, Jupyter-driven | NEED      |
+
+### Virtual Magnetometry
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| mag2exp  | Virtual experiments: magnetometry (M-H loops), TEM (Lorentz, holography), SANS, ferromagnetic resonance — from mumax3/OOMMF magnetization fields | NEED      |
+
+### Particle Swarm Optimization
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| PySwarms  | PSO variants: global best, local best, discrete, constrained, multi-objective, ring/pyramid/random topology, visualization, hyperparameter search | NEED      |
+
+### Forest Ecosystem
+
+| Library            | Covers                                                                                  | Status    |
+|--------------------|------------------------------------------------------------------------------------------|-----------|
+| virtual-ecosystem  | Holistic ecosystem: tree demographics (growth, mortality, recruitment), soil processes, microclimate (light, temperature), hydrology, trophic interactions | NEED      |
+
+### Deforestation Risk
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| forestatrisk   | Spatial deforestation: logistic regression, random forest, iCAR model, future forest cover prediction, carbon emissions, tropical regions, JOSS published | NEED      |
+
+### Drone Swarm Search
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| DSSE     | Drone swarm SAR: search & rescue multi-agent environment, PettingZoo API, probability maps, target detection, cooperative search strategies, RL-ready | NEED      |
+
+### Bioreactor Modeling
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyFOOMB  | Fed-batch bioreactor: ODE-based, Monod kinetics, substrate inhibition, dissolved oxygen, pH control, parameter estimation, experiment design | NEED      |
+
+### 13C Metabolic Flux Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| mfapy    | 13C-MFA: isotopomer balancing, EMU decomposition, flux estimation from labeling experiments, GC-MS/LC-MS data fitting, confidence intervals | NEED      |
+
+### Cellular Systems (MCA)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PySCeS   | Metabolic control analysis: elasticity/control coefficients, steady-state, SBML import, structural analysis, bifurcation, parameter scanning | NEED      |
+
+### Center-Based Cell Simulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| CBMOS    | Cell-based off-lattice: 10k+ cells GPU, cell division/growth/adhesion, Voronoi tessellation, force-based, event-driven, CuPy backend | NEED      |
+
+### Automated Metabolic Models
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| DMPy     | Dynamic metabolic models: genome-scale → ODE automatically, enzyme kinetics, regulation, parameter fitting, SBML output | NEED      |
+
+### Bluetooth Stack Emulation
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Bumble   | Bluetooth emulation: HCI, L2CAP, ATT, GATT, SMP, SDP protocols, virtual controller, link-layer, BLE/BR-EDR, fuzzing, Google | NEED      |
+
+### Mesh Networking
+
+| Library          | Covers                                                                                   | Status    |
+|------------------|------------------------------------------------------------------------------------------|-----------|
+| mesh-networking  | Mesh topologies: flooding, routing tables, node discovery, message propagation, network partitioning, Python-native | NEED      |
+
+### Lighting & Photometry
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| luxpy    | Illumination engineering: CIE colorimetry, spectral rendering, color rendition (CRI, TM-30), photometry (lux, candela), circadian metrics, LED spectra, hyperspectral | NEED      |
+
+### Shock & Vibration Analysis
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyYeti   | Shock response spectrum (SRS), PSD acceleration, pseudo-velocity, Hurty-Craig-Bampton, force limiting, random vibration, NASA/JPL heritage | NEED      |
+| enDAQ    | IoT vibration: PSD, SRS, severity metrics from accelerometer data, frequency analysis, event detection, batch processing | NEED      |
+
+### Ocean Wave Spectra
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| wavespectra  | Wave spectral analysis: JONSWAP, Pierson-Moskowitz, TMA spectra, directional spreading, Hs/Tp/Tm, spectral partitioning, xarray-based | NEED      |
+
+### Ice/Water Thermodynamics
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| SeaFreeze  | Polymorphic ice phases: Ih, II, III, V, VI — Gibbs energy, density, Cp, sound speed, thermal expansion at extreme P/T. Icy moons, deep ocean | NEED      |
+
+### Traffic Crash Reconstruction
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| Pycrash  | 2D vehicle crash: impulse-momentum, damage analysis, NHTSA stiffness coefficients, trajectory reconstruction, impact speed estimation | NEED      |
+
+### Smoke Overlay
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| SmokeSim  | Smoke particle overlay: generate realistic smoke on images, particle systems, transparency, wind direction, density control | NEED      |
+
+### Voxel Modeling
+
+| Library    | Covers                                                                                        | Status    |
+|------------|-----------------------------------------------------------------------------------------------|-----------|
+| VoxelFuse  | Multi-material voxel: 3D printing design, Boolean ops, blurring, mesh export, multi-material grading, lattice structures, manufacturing simulation | NEED      |
+
+### Mesh to SDF
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| mesh-to-sdf | Signed distance field: watertight mesh → SDF grid, GPU-accelerated, inside/outside classification, visualization | NEED      |
+
+### SDF to Mesh (CSG)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| sdfcad   | Constructive solid geometry: SDF primitives (sphere, box, cylinder, torus), Boolean ops (union, intersection, difference), Marching Cubes → mesh | NEED      |
+
+### NURBS Curves & Surfaces
+
+| Library      | Covers                                                                                      | Status    |
+|--------------|----------------------------------------------------------------------------------------------|-----------|
+| NURBS-Python | NURBS/B-spline: curve/surface evaluation, derivatives, knot insertion/removal, tessellation, Gorilla3D visualization, exchange formats | NEED      |
+
+### Exoplanet Atmospheres
+
+| Library        | Covers                                                                                    | Status    |
+|----------------|-------------------------------------------------------------------------------------------|-----------|
+| petitRADTRANS  | Exoplanet spectra: line-by-line + correlated-k radiative transfer, emission/transmission, clouds (Ackerman-Marley), chemical equilibrium, retrieval | NEED      |
+
+### Stellar Atmosphere Spectra
+
+| Library       | Covers                                                                                     | Status    |
+|---------------|----------------------------------------------------------------------------------------------|-----------|
+| PySME         | Spectral synthesis: MARCS/ATLAS model atmospheres, line lists (VALD), abundances, broadening, radiative transfer, stellar parameter determination | NEED      |
+| ChromaStarPy  | LTE stellar structure + spectrum: T/P/opacity profiles, continuous+line opacity, molecular equilibrium, any spectral type, educational/research | NEED      |
+
+### Supernova Light Curves
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| sncosmo  | Type Ia SN: template light curves (SALT2, MLCS2k2), cosmological distance, dust extinction, bandpass photometry, MCMC fitting, survey simulation | NEED      |
+
+### Pulsar Signals
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| PsrSigSim  | Pulsar radio signals: emission profiles, ISM dispersion/scattering, Faraday rotation, scintillation, folded/search-mode data, telescope response | NEED      |
+
+### Fast Radio Burst Populations
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| frbpoppy  | FRB population synthesis: intrinsic energy/luminosity, DM-redshift, detection biases, survey simulation (CHIME, ASKAP, Parkes), repeater/non-repeater | NEED      |
+
+### Semiempirical QM (GPU)
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| PYSEQM   | Semiempirical QM on GPU: MNDO, AM1, PM3 Hamiltonians, PyTorch autodiff, excited states (TDDFT), forces, geometry optimization, 1000+ atom systems | NEED      |
+
+### Large-Scale Tight-Binding
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| sisl     | Million-orbital tight-binding: Siesta/Wannier90/OpenMX interface, Green's functions, NEGF transport, band structure, DOS, real-space, sparse Hamiltonians | NEED      |
+
+### Tight-Binding DFT + Dynamics
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| DFTBaby  | TD-DFTB: excited-state dynamics, non-adiabatic MD (surface hopping), Ehrenfest, long-range corrected, gradients, photochemistry | NEED      |
+
+### GW-BSE High-Throughput
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| pyGWBSE   | Automated GW+BSE: quasiparticle band structure, optical spectra, dielectric function, VASP/GPAW input, high-throughput screening, convergence testing | NEED      |
+
+### Orbital Visualization
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| ORBKIT   | Molecular orbital analysis: cube file I/O, orbital/density visualization, Mulliken/Löwdin populations, transition dipoles, electron density differences, multi-code support | NEED      |
+
+### Tennis Match Simulation
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| tennisim  | Points-based tennis: match simulation, rule variations (no-ad scoring, super tiebreak, abolish second serve), win probability, Monte Carlo | NEED      |
+
+### Dice & RPG Probability
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| dyce     | Complex dice mechanics: keep-highest/lowest, exploding dice, pool operations, finite discrete probability distributions, tabletop RPG balance testing | NEED      |
+
+### Card Game Engine
+
+| Library     | Covers                                                                                       | Status    |
+|-------------|----------------------------------------------------------------------------------------------|-----------|
+| pyCardDeck  | Card deck manipulation: standard/custom decks, shuffling, dealing, drawing, discarding, multiple deck types, game framework | NEED      |
+
+### Tennessee Eastman Process
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyTEP    | Industrial process benchmark: 41 measured variables, 12 manipulated variables, 28 fault scenarios, chemical reactor + separator + compressor, process control research standard | NEED      |
+
+### Structural Fire Engineering
+
+| Library   | Covers                                                                                          | Status    |
+|-----------|-------------------------------------------------------------------------------------------------|-----------|
+| SfePrapy  | Fire engineering: probabilistic analysis, travelling fire model, heat transfer to protected/unprotected steel, parametric fire curves, Monte Carlo reliability | NEED      |
+
+### Soil Carbon Turnover
+
+| Library  | Covers                                                                                           | Status    |
+|----------|--------------------------------------------------------------------------------------------------|-----------|
+| pyRothC  | RothC 26.3 model: decomposable/resistant plant material, microbial biomass, humified organic matter, inert carbon, monthly turnover, soil type/clay/temperature/moisture effects | NEED      |
+
 ### Building & Civil
 
 | Library      | Covers                                                                                       | Status    |
