@@ -28,6 +28,11 @@ contextBridge.exposeInMainWorld('spectra', {
       return () => ipcRenderer.removeListener('graph:load-data', cb)
     },
   },
+  onShortcut: (shortcut, cb) => {
+    const listener = () => cb()
+    ipcRenderer.on(`shortcut:${shortcut}`, listener)
+    return () => ipcRenderer.removeListener(`shortcut:${shortcut}`, listener)
+  },
   simulation: {
     runNode: (payload) => ipcRenderer.invoke('simulation:run-node', payload),
     runGraph: (data) => ipcRenderer.invoke('simulation:run-graph', data),
@@ -39,6 +44,7 @@ contextBridge.exposeInMainWorld('spectra', {
     },
     loadDomain: (domain) => ipcRenderer.invoke('simulation:load-domain', domain),
     restartEngine: () => ipcRenderer.invoke('simulation:restart'),
+    search: (payload) => ipcRenderer.invoke('simulation:search', payload),
     onPythonReady: (cb) => {
       ipcRenderer.on('python:ready', cb)
       return () => ipcRenderer.removeListener('python:ready', cb)

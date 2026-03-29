@@ -2,6 +2,8 @@ import React, { useMemo } from 'react'
 import type { NodeProps } from '@xyflow/react'
 import { NodeHeader } from './node-header'
 import { NodePort } from './node-port'
+import { NodeDataPreview } from './node-data-preview'
+import { NodeTerminal } from './node-terminal'
 import { getNodeType } from '@spectra/node-registry'
 import { CATEGORY_COLORS } from '@spectra/graph-engine'
 import { useGraphStore } from '../../../stores/graph-store'
@@ -45,10 +47,10 @@ export const BaseNode = React.memo(function BaseNode({ id, data, selected }: Nod
       className="min-w-[190px] rounded-md"
       style={{
         background: 'var(--bg-raised)',
-        border: `2px solid ${selected ? color : 'var(--border-strong)'}`,
+        border: `2px solid ${selected ? color : 'transparent'}`,
         boxShadow: selected
           ? `0 0 16px color-mix(in srgb, ${color} 30%, transparent), 0 4px 20px rgba(0,0,0,0.5)`
-          : '0 4px 16px rgba(0,0,0,0.4)',
+          : '0 2px 8px rgba(0,0,0,0.3)',
         overflow: 'visible',
       }}
       onClick={() => setSelectedNode(id)}
@@ -63,6 +65,8 @@ export const BaseNode = React.memo(function BaseNode({ id, data, selected }: Nod
           <NodePort key={output.name} nodeId={id} type="source" id={output.name} label={output.label} color={color} />
         ))}
       </div>
+      <NodeDataPreview nodeId={id} paramValues={data.paramValues as Record<string, unknown>} />
+      <NodeTerminal nodeId={id} />
     </div>
   )
 })

@@ -6,6 +6,7 @@
   "results.layer_view.empty": "Connect a Layer View node to see the stack visualization.",
   "results.tab.data_table": "Data",
   "results.tab.efficiency": "Efficiency",
+  "results.tab.terminal": "Terminal",
   "results.tab.run_log": "Log",
   "results.tab.history": "History",
   "results.tab.export": "Export",

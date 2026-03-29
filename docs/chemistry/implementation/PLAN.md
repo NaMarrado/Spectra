@@ -87,10 +87,18 @@ RULES (CLAUDE.md — follow ALL):
 4. NO try/except swallowing errors
 5. NO round() on outputs
 6. NO hardcoded data if library provides it
-7. Signature: def handle_xxx(params, inputs, request_id)
+7. Signature: def handle_xxx(params, inputs, request_id, log=None)
 8. Return: {'result': {data}} — numpy arrays .tolist()
 9. params.get('name', default) for params
 10. inputs.get('name', {}) for inputs
+11. MUST LOG every library call — see docs/IMPLEMENTATION_GUIDE.md Step 6b
+12. Use `if log:` guard before every log call
+13. Log exact library function name + args + return value
+14. Log skips as log.warn(), computations as log.info()
+15. Example:
+    val = library.function(arg)
+    if log:
+        log.info(f"library.function({arg}) = {val}")
 
 For EACH handler, argue:
 - What library function you call and why

@@ -14,6 +14,7 @@ export type PortDataType =
   | 'molecule'
   | 'reaction'
   | 'concentration-data'
+  | 'thermodynamics-data'
   | 'quantum-object'
   | 'quantum-system'
   | 'quantum-dynamics'

@@ -61,7 +61,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     const ws = createEmptyWorkspace(name ?? 'Untitled')
     set({ workspaces: [...get().workspaces, ws], activeId: ws.id })
     useGraphStore.setState({ nodes: [], edges: [], selectedNodeId: null, past: [], future: [], canUndo: false, canRedo: false })
-    useSimulationStore.setState({ status: 'idle', results: null, metrics: {}, domain: null, nodeTimings: [], perNodeOutputs: {}, lastRunDuration: null, error: null, progress: 0 })
+    useSimulationStore.setState({ status: 'idle', results: null, metrics: {}, domain: null, nodeTimings: [], perNodeOutputs: {}, nodeLogs: {}, nodeInputs: {}, lastRunDuration: null, error: null, progress: 0 })
   },
 
   removeWorkspace: (id) => {
@@ -85,7 +85,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     if (!target) return
     set({ activeId: id })
     useGraphStore.setState({ nodes: target.nodes, edges: target.edges, selectedNodeId: null, past: [], future: [], canUndo: false, canRedo: false })
-    useSimulationStore.setState({ status: target.results ? 'completed' : 'idle', results: target.results, metrics: target.metrics, domain: target.domain as never, nodeTimings: [], perNodeOutputs: {}, lastRunDuration: null, error: null, progress: 0 })
+    useSimulationStore.setState({ status: target.results ? 'completed' : 'idle', results: target.results, metrics: target.metrics, domain: target.domain as never, nodeTimings: [], perNodeOutputs: {}, nodeLogs: {}, nodeInputs: {}, lastRunDuration: null, error: null, progress: 0 })
   },
 
   renameWorkspace: (id, name) => {

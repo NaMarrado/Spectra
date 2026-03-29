@@ -44,6 +44,7 @@
   "results.export.clipboard": "Kop\u00edrovat",
   "results.export.clipboard_desc": "Kop\u00edrovat JSON do schr\u00e1nky",
   "results.tab.efficiency": "\u00da\u010dinnost",
+  "results.tab.terminal": "Termin\u00e1l",
   "results.tab.run_log": "Log b\u011bhu",
   "results.empty": "Spus\u0165te simulaci pro zobrazen\u00ed v\u00fdsledk\u016f",
   "results.collapse": "P\u0159epnout panel",

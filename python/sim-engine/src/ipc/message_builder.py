@@ -77,5 +77,32 @@ def send_result(request_id: str, outputs: dict):
     send({"id": request_id, "type": "result", "payload": {"outputs": outputs}})
 
 
+def send_log(request_id: str, level: str, message: str, data: dict = None):
+    import time
+    send({"id": request_id, "type": "log", "payload": {
+        "level": level,
+        "message": message,
+        "data": data or {},
+        "timestamp": time.time(),
+    }})
+
+
+class NodeLogger:
+    def __init__(self, request_id: str):
+        self._rid = request_id
+
+    def info(self, message: str, data: dict = None):
+        send_log(self._rid, "info", message, data)
+
+    def warn(self, message: str, data: dict = None):
+        send_log(self._rid, "warn", message, data)
+
+    def error(self, message: str, data: dict = None):
+        send_log(self._rid, "error", message, data)
+
+    def debug(self, message: str, data: dict = None):
+        send_log(self._rid, "debug", message, data)
+
+
 def send_error(request_id: str, message: str, traceback: str = ""):
     send({"id": request_id, "type": "error", "payload": {"message": message, "traceback": traceback}})

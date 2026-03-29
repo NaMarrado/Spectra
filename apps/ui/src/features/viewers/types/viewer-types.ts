@@ -24,4 +24,5 @@ export const VIEW_DEFINITIONS: ViewDefinition[] = [
   { id: 'floquet', labelKey: 'view_switcher.floquet', detectKey: 'floquet', tags: ['quantum'] },
   { id: 'fit', labelKey: 'view_switcher.fit', detectKey: 'fit', tags: ['numpy'] },
   { id: 'data', labelKey: 'view_switcher.data', universal: true },
+  { id: 'terminal', labelKey: 'view_switcher.terminal', universal: true },
 ]

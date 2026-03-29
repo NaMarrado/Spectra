@@ -5,7 +5,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        ui: ['Outfit', 'system-ui', 'sans-serif'],
+        ui: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
     },

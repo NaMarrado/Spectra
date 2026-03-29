@@ -1,5 +1,21 @@
 {
   "properties.title": "Vlastnosti",
   "properties.empty": "Vyberte uzel pro zobrazení vlastností",
-  "properties.parameters": "Parametry"
+  "properties.parameters": "Parametry",
+  "molecule.search_local": "Chemická databáze (70k+)",
+  "molecule.search_online": "PubChem Online (100M+)",
+  "molecule.open_periodic_table": "Otevřít periodickou tabulku",
+  "molecule.periodic_table_title": "Periodická tabulka prvků",
+  "molecule.selected": "Vybráno",
+  "element.category.alkali-metal": "Alkalický kov",
+  "element.category.alkaline-earth": "Kov alkalických zemin",
+  "element.category.transition-metal": "Přechodný kov",
+  "element.category.post-transition": "Nepřechodný kov",
+  "element.category.metalloid": "Polokov",
+  "element.category.nonmetal": "Nekov",
+  "element.category.halogen": "Halogen",
+  "element.category.noble-gas": "Vzácný plyn",
+  "element.category.lanthanide": "Lanthanoid",
+  "element.category.actinide": "Aktinoid",
+  "element.category.unknown": "Neznámý"
 }

@@ -6,7 +6,7 @@
 
 @layer base {
   body {
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     background: var(--bg-abyss);
     color: var(--text-primary);
     overflow: hidden;

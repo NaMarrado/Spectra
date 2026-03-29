@@ -10,7 +10,11 @@ export function MetricCard({ label, value, highlight }: MetricCardProps) {
       <div className="text-[11px] mb-1.5" style={{ color: 'var(--text-muted)' }}>{label}</div>
       <div
         className="text-[20px] font-semibold font-mono"
-        style={{ color: highlight ? 'var(--node-source)' : 'var(--text-primary)' }}
+        style={{
+          color: highlight ? 'var(--node-source)' : 'var(--text-primary)',
+          wordBreak: 'break-all',
+          lineHeight: 1.3,
+        }}
       >
         {value}
       </div>

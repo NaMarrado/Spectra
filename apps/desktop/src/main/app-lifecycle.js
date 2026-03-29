@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, Menu } = require('electron')
 const path = require('path')
 const { registerFileChannels } = require('./ipc/file-channels')
 const { registerSimulationChannels } = require('./ipc/simulation-channels')
@@ -41,10 +41,18 @@ function createMainWindow() {
 
   mainWindow.loadURL('http://localhost:5173')
 
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (input.control && input.key.toLowerCase() === 's' && input.type === 'keyDown') {
+      event.preventDefault()
+      mainWindow.webContents.send('shortcut:save')
+    }
+  })
+
   return mainWindow
 }
 
 app.whenReady().then(() => {
+  Menu.setApplicationMenu(null)
   createMainWindow()
 
   app.on('activate', () => {

@@ -1,160 +1,182 @@
-const http = require('http')
+if (!process.env.NODE_ENV) process.env.NODE_ENV = 'development'
+const express = require('express')
+const expressOasGenerator = require('express-oas-generator')
 const { sendAndWait, isRunning } = require('../python/spawner')
 const crypto = require('crypto')
 
 let mainWindow = null
 let lastResults = null
-let apiServer = null
+let lastNodeLogs = null
+let lastNodeInputs = null
+let lastNodeOutputs = null
 
 function startAPIServer(window, port = 3777) {
   mainWindow = window
+  const app = express()
 
-  apiServer = http.createServer(async (req, res) => {
-    res.setHeader('Content-Type', 'application/json')
+  app.use(express.json({ limit: '50mb' }))
+
+  expressOasGenerator.handleResponses(app, {
+    openapi: '3.0.0',
+    info: { title: 'Spectra Engine API', version: '1.0.0' },
+  })
+
+  app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*')
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    if (req.method === 'OPTIONS') return res.sendStatus(200)
+    next()
+  })
 
-    if (req.method === 'OPTIONS') {
-      res.writeHead(200)
-      res.end()
-      return
+  app.get('/api/status', (req, res) => {
+    res.json({ python: isRunning(), api: true, port })
+  })
+
+  app.get('/api/results', (req, res) => {
+    res.json({ results: lastResults })
+  })
+
+  app.get('/api/views', (req, res) => {
+    const views = ['summary', 'data']
+    if (lastResults) {
+      if (lastResults.spectrum) views.push('spectrum')
+      if (lastResults.image) views.push('layers')
+      if (lastResults.electrical) views.push('electrical')
+      if (lastResults.profitability) views.push('profitability')
     }
+    res.json({ views })
+  })
 
+  app.get('/api/results/:type', (req, res) => {
+    if (!lastResults) return res.status(404).json({ error: 'No results available' })
+    const data = lastResults[req.params.type]
+    if (!data) return res.status(404).json({ error: `No "${req.params.type}" in results` })
+    res.json({ [req.params.type]: data })
+  })
+
+  app.get('/api/logs', (req, res) => {
+    if (!lastNodeLogs) return res.status(404).json({ error: 'No logs available' })
+    const allLogs = []
+    for (const [nodeId, logs] of Object.entries(lastNodeLogs)) {
+      for (const entry of logs) allLogs.push({ ...entry, nodeId })
+    }
+    allLogs.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0))
+    res.json({ logs: allLogs })
+  })
+
+  app.get('/api/node/:id/logs', (req, res) => {
+    const nodeId = req.params.id
+    if (!lastNodeLogs) return res.status(404).json({ error: 'No logs available — run a simulation first' })
+    const logs = lastNodeLogs[nodeId]
+    if (!logs) return res.status(404).json({ error: `No logs for node "${nodeId}"` })
+    res.json({ nodeId, logs, inputs: lastNodeInputs?.[nodeId], outputs: lastNodeOutputs?.[nodeId] })
+  })
+
+  app.post('/api/graph', (req, res) => {
+    mainWindow.webContents.send('graph:load-data', normalizeGraph(req.body))
+    res.json({ loaded: true, nodes: req.body.nodes?.length ?? 0 })
+  })
+
+  app.post('/api/run', async (req, res) => {
     try {
-      const body = await readBody(req)
-      const url = req.url
-
-      if (req.method === 'GET' && url === '/api/status') {
-        return respond(res, 200, {
-          python: isRunning(),
-          api: true,
-          port,
-        })
+      const data = req.body
+      if (!isRunning()) {
+        return res.status(503).json({ error: 'Python not connected' })
       }
 
-      if (req.method === 'GET' && url === '/api/results') {
-        return respond(res, 200, { results: lastResults })
-      }
+      const normalizedGraph = normalizeGraph(data.graph)
+      mainWindow.webContents.send('graph:load-data', normalizedGraph)
 
-      if (req.method === 'GET' && url === '/api/views') {
-        const views = ['summary', 'data']
-        if (lastResults) {
-          if (lastResults.spectrum) views.push('spectrum')
-          if (lastResults.image) views.push('layers')
-          if (lastResults.electrical) views.push('electrical')
-          if (lastResults.profitability) views.push('profitability')
+      const steps = data.steps || buildStepsFromGraph(data.graph)
+      const nodeOutputs = {}
+      const nodeLogs = {}
+      const nodeInputs = {}
+
+      for (const step of steps) {
+        const inputs = {}
+        for (const mapping of (step.inputMappings || [])) {
+          inputs[mapping.portName] = nodeOutputs[mapping.sourceNodeId]?.[mapping.sourcePortName]
         }
-        return respond(res, 200, { views })
-      }
 
-      if (req.method === 'GET' && url?.startsWith('/api/results/')) {
-        const type = url.split('/api/results/')[1]
-        if (!lastResults) return respond(res, 404, { error: 'No results available' })
-        const data = lastResults[type]
-        if (!data) return respond(res, 404, { error: `No "${type}" in results` })
-        return respond(res, 200, { [type]: data })
-      }
+        nodeInputs[step.nodeId] = inputs
+        const stepLogs = []
 
-      if (req.method === 'POST' && url === '/api/workspace/create') {
-        const data = JSON.parse(body)
-        mainWindow.webContents.send('workspace:create', data.name || 'Untitled')
-        return respond(res, 200, { created: true })
-      }
-
-      if (req.method === 'POST' && url === '/api/workspace/switch') {
-        const data = JSON.parse(body)
-        mainWindow.webContents.send('workspace:switch', data.index ?? 0)
-        return respond(res, 200, { switched: true })
-      }
-
-      if (req.method === 'POST' && url === '/api/graph') {
-        const data = JSON.parse(body)
-        mainWindow.webContents.send('graph:load-data', normalizeGraph(data))
-        return respond(res, 200, { loaded: true, nodes: data.nodes?.length ?? 0 })
-      }
-
-      if (req.method === 'POST' && url === '/api/python/exec') {
-        const data = JSON.parse(body)
-        if (!isRunning()) {
-          return respond(res, 503, { error: 'Python not connected' })
-        }
         const id = crypto.randomUUID()
-        const result = await sendAndWait({ id, type: 'execute_node', payload: data })
-        return respond(res, 200, result)
-      }
-
-      if (req.method === 'POST' && url === '/api/run') {
-        const data = JSON.parse(body)
-        if (!isRunning()) {
-          return respond(res, 503, { error: 'Python not connected' })
-        }
-
-        const normalizedGraph = normalizeGraph(data.graph)
-        mainWindow.webContents.send('graph:load-data', normalizedGraph)
-
-        const steps = data.steps || buildStepsFromGraph(data.graph)
-        const nodeOutputs = {}
-
-        for (const step of steps) {
-          const inputs = {}
-          for (const mapping of (step.inputMappings || [])) {
-            inputs[mapping.portName] = nodeOutputs[mapping.sourceNodeId]?.[mapping.sourcePortName]
-          }
-
-          const id = crypto.randomUUID()
-          const result = await sendAndWait({
-            id,
-            type: 'execute_node',
-            payload: { handler: step.handler, params: step.params || {}, inputs },
-          })
-
-          if (result.type === 'error') {
-            return respond(res, 500, { error: result.payload?.message, step: step.nodeId })
-          }
-
-          if (result.type === 'result' && result.payload?.outputs) {
-            nodeOutputs[step.nodeId] = result.payload.outputs
-          }
-        }
-
-        // Collect ONLY from Output node — no fallback
-        const outputStep = steps.find(s => s.handler === 'output_collector')
-        if (!outputStep) {
-          return respond(res, 400, { error: 'No Output node in graph. Add an Output node and connect results to it.' })
-        }
-        const allResults = nodeOutputs[outputStep.nodeId] || {}
-        lastResults = allResults
-
-        mainWindow.webContents.send('simulation:complete', allResults)
-
-        return respond(res, 200, {
-          results: allResults,
-          nodeOutputs,
+        const result = await sendAndWait({
+          id,
+          type: 'execute_node',
+          payload: { handler: step.handler, params: step.params || {}, inputs },
+        }, null, (logEntry) => {
+          stepLogs.push({ ...logEntry, handler: step.handler, nodeId: step.nodeId })
         })
+
+        nodeLogs[step.nodeId] = stepLogs
+
+        if (result.type === 'error') {
+          lastNodeLogs = nodeLogs
+          lastNodeInputs = nodeInputs
+          lastNodeOutputs = nodeOutputs
+          return res.status(500).json({ error: result.payload?.message, step: step.nodeId, nodeLogs, nodeInputs })
+        }
+
+        if (result.type === 'result' && result.payload?.outputs) {
+          nodeOutputs[step.nodeId] = result.payload.outputs
+        }
       }
 
-      respond(res, 404, { error: 'Not found' })
+      const outputStep = steps.find(s => s.handler === 'output_collector')
+      if (!outputStep) {
+        return res.status(400).json({ error: 'No Output node in graph. Add an Output node and connect results to it.' })
+      }
+      const allResults = nodeOutputs[outputStep.nodeId] || {}
+      lastResults = allResults
+      lastNodeLogs = nodeLogs
+      lastNodeInputs = nodeInputs
+      lastNodeOutputs = nodeOutputs
+
+      mainWindow.webContents.send('simulation:complete', allResults)
+
+      res.json({
+        results: allResults,
+        nodeOutputs,
+        nodeLogs,
+        nodeInputs,
+      })
     } catch (e) {
-      respond(res, 500, { error: e.message })
+      res.status(500).json({ error: e.message })
     }
   })
 
-  apiServer.listen(port, '127.0.0.1', () => {
-    console.log(`[Spectra API] http://127.0.0.1:${port}`)
+  app.post('/api/python/exec', async (req, res) => {
+    try {
+      if (!isRunning()) {
+        return res.status(503).json({ error: 'Python not connected' })
+      }
+      const id = crypto.randomUUID()
+      const result = await sendAndWait({ id, type: 'execute_node', payload: req.body })
+      res.json(result)
+    } catch (e) {
+      res.status(500).json({ error: e.message })
+    }
   })
-}
 
-function respond(res, status, data) {
-  res.writeHead(status)
-  res.end(JSON.stringify(data, null, 2))
-}
+  app.post('/api/workspace/create', (req, res) => {
+    mainWindow.webContents.send('workspace:create', req.body.name || 'Untitled')
+    res.json({ created: true })
+  })
 
-function readBody(req) {
-  return new Promise((resolve) => {
-    let body = ''
-    req.on('data', (chunk) => { body += chunk })
-    req.on('end', () => resolve(body))
+  app.post('/api/workspace/switch', (req, res) => {
+    mainWindow.webContents.send('workspace:switch', req.body.index ?? 0)
+    res.json({ switched: true })
+  })
+
+  expressOasGenerator.handleRequests()
+
+  app.listen(port, '127.0.0.1', () => {
+    console.log(`[Spectra API] http://127.0.0.1:${port}`)
+    console.log(`[Spectra API] Docs: http://127.0.0.1:${port}/api-docs/v3`)
+    console.log(`[Spectra API] Spec: http://127.0.0.1:${port}/api-spec/v3`)
   })
 }
 

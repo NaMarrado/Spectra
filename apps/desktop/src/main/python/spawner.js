@@ -54,6 +54,8 @@ function spawnPython() {
         messageCallbacks.delete(msg.id)
       } else if (msg.type === 'progress' && cb.onProgress) {
         cb.onProgress(msg.payload)
+      } else if (msg.type === 'log' && cb.onLog) {
+        cb.onLog(msg.payload)
       }
     }
   }
@@ -80,9 +82,9 @@ function sendMessage(msg) {
   pythonProcess.stdin.write(packed)
 }
 
-function sendAndWait(msg, onProgress) {
+function sendAndWait(msg, onProgress, onLog) {
   return new Promise((resolve, reject) => {
-    messageCallbacks.set(msg.id, { resolve, reject, onProgress })
+    messageCallbacks.set(msg.id, { resolve, reject, onProgress, onLog })
     sendMessage(msg)
     setTimeout(() => {
       if (messageCallbacks.has(msg.id)) {

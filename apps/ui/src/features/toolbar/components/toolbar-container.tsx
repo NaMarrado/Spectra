@@ -8,6 +8,8 @@ import { useT } from '@spectra/i18n'
 import { ViewSwitcher } from '../../view-switcher/components/view-switcher'
 import { useAvailableViews } from '../../view-switcher/hooks/use-available-views'
 import { useRunHandler } from '../hooks/use-run-handler'
+import { saveToLocalStorage } from '../../../hooks/use-autosave'
+import { SettingsModal } from '../../settings/components/settings-modal'
 
 export function ToolbarContainer() {
   const { theme, toggle } = useThemeToggle()
@@ -16,13 +18,14 @@ export function ToolbarContainer() {
   const canRedo = useGraphStore((s) => s.canRedo)
   const undo = useGraphStore((s) => s.undo)
   const redo = useGraphStore((s) => s.redo)
-  const save = useProjectStore((s) => s.save)
+  const saveAs = useProjectStore((s) => s.saveAs)
   const fileName = useProjectStore((s) => s.fileName)
   const isDirty = useProjectStore((s) => s.isDirty)
   const activeView = useViewerStore((s) => s.activeView)
   const isCanvasMode = activeView === 'canvas'
   const { handleRun, handleCancel, simStatus } = useRunHandler()
   const [showFreeConfirm, setShowFreeConfirm] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
 
   useAvailableViews()
 
@@ -67,7 +70,8 @@ export function ToolbarContainer() {
         <div className="flex items-center gap-0.5 mr-2 pr-2" style={{ borderRight: '1px solid var(--border-subtle)' }}>
           <ToolbarBtn title={t('common.undo')} disabled={!canUndo} onClick={undo}>{t('common.undo')}</ToolbarBtn>
           <ToolbarBtn title={t('common.redo')} disabled={!canRedo} onClick={redo}>{t('common.redo')}</ToolbarBtn>
-          <ToolbarBtn title={t('common.save')} onClick={save}>{t('common.save')}</ToolbarBtn>
+          <ToolbarBtn title={t('common.save')} onClick={saveToLocalStorage}>{t('common.save')}</ToolbarBtn>
+          <ToolbarBtn title={t('common.export')} onClick={saveAs}>{t('common.export')}</ToolbarBtn>
         </div>
       )}
 
@@ -133,6 +137,16 @@ export function ToolbarContainer() {
       >
         {theme === 'dark' ? '\u263D' : '\u2600'}
       </button>
+
+      <button
+        onClick={() => setShowSettings(true)}
+        className="w-7 h-7 rounded-full flex items-center justify-center text-xs"
+        style={{ background: 'var(--bg-hover)', color: 'var(--text-secondary)' }}
+        title={t('settings.title')}
+      >
+        {'\u2699'}
+      </button>
+      {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}
     </div>
   )
 }

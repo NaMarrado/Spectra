@@ -1,3 +1,19 @@
+# TLDR
+
+**Spectra** — open-source real-life simulation engine. Nothing like this exists. A simulation engine that can simulate absolutely everything — chemistry, optics, quantum, thermal, CFD, ballistics, metamaterials, electrical, and every other physical domain. Zero custom code. Every calculation comes from established scientific libraries because accuracy must be 100%. 99.999999% is not acceptable — this is a simulation engine, not an approximation engine. Every public function in every installed library gets its own node. 600+ libraries planned.
+
+**Stack**: Electron · React · TypeScript · React Flow · Zustand · Tailwind · Python · pnpm monorepo
+
+**Architecture**: Plugin-based — each domain is a self-contained `plugins/<domain>/` folder. Python child process for simulation, stdio NDJSON IPC. Express API server with auto-generated OpenAPI spec. DAG execution. API-first — integrates with external CLI for controlling UE, Blender, and this engine.
+
+## Roadmap
+1. Finish chemistry plugin — 100% coverage of chemicals, periodictable, PubChemPy
+2. Audit all existing nodes for correctness and completeness
+3. Implement remaining libraries from docs/LIBRARIES.md
+4. Build viewers/UI for all output types
+
+---
+
 # CRITICAL RULES — READ FIRST
 
 1. **ALWAYS use installed Python libraries for calculations. NEVER write manual approximations.** We have Solcore, tmm, QuTiP, scipy — USE THEM. This is a simulation engine, accuracy is everything.
@@ -71,11 +87,6 @@ Universal node-based simulation engine. Desktop app (Electron) where users visua
 4. **Command bus** — all graph mutations go through command system (undo/redo, shortcuts, palette).
 5. **No hardcoded strings** — every user-facing string uses translation keys.
 6. **Electron hardened** — contextIsolation, no nodeIntegration, sandbox, allowlisted IPC.
-
-## Current Focus
-
-- Phase 0: Project initialization, architecture setup, UI mockups
-- First plugin: Optics & Photonics (tmm, PyMieSim, Solcore)
 
 ## Key Files
 

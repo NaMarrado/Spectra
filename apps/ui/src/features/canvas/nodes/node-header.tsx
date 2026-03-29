@@ -17,6 +17,8 @@ export function NodeHeader({ name, icon, color, description }: NodeHeaderProps) 
       style={{
         background: color,
         borderRadius: '4px 4px 0 0',
+        margin: '-2px -2px 0 -2px',
+        padding: '0 2px',
       }}
     >
       <div className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-semibold"

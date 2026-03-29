@@ -28,6 +28,22 @@ Every piece of custom code in Spectra that is NOT from an external library is li
 - **Why custom:** UI data formatter. Finds spectrum data in various input formats.
 - **Physics:** None. Pure data reshaping.
 
+### Reaction (`plugins/chemistry/python/handlers/reaction.py`)
+- **What:** Assembles a reaction from reactant list + product list + rate constants + activation energy.
+- **Why custom:** Data assembly node. No library assembles arbitrary user-defined reactions from node inputs.
+- **Physics:** None. Pure data routing — bundles species lists with kinetic parameters.
+
+### Species List (`plugins/chemistry/python/handlers/species_list.py`)
+- **What:** Collects molecules from dynamic inputs, assigns stoichiometric coefficients from comma-separated text param.
+- **Why custom:** Data collection node. No library collects graph node outputs into a list.
+- **Physics:** None. Pure data routing.
+
+### Kinetics Solver ODE System (`plugins/chemistry/python/handlers/kinetics_solver.py`)
+- **What:** Defines the ODE system for bimolecular reversible reaction A + B ⇌ C: `rate = kf*A*B - kr*C`.
+- **Why custom:** No library solves arbitrary user-defined reaction ODEs. The ODE system depends on the reaction topology which is user-configured. scipy.integrate.solve_ivp (library) solves the ODE — our custom code only defines the equations.
+- **Physics:** Standard chemical kinetics rate law. Not an approximation — this IS the physics.
+- **Limitation:** Hardcoded for 2 reactants + 1 product. Will be replaced by Cantera reactor when installed.
+
 ---
 
 ## Financial Nodes (economics, not physics)
@@ -87,12 +103,6 @@ Every piece of custom code in Spectra that is NOT from an external library is li
 - **Source:** Adolphs & Renger, Biophysical Journal 91, 2778-2797 (2006)
 - **Data:** Site energies (cm⁻¹) and inter-site coupling matrix elements.
 
-### Formation Enthalpies (`plugins/chemistry/python/handlers/molecule.py`)
-- **Values:** ΔHf for common molecules (H2O: -285.83, CO2: -393.51, etc.)
-- **Why custom:** PubChem (used via PubChemPy for molar mass) does not provide thermochemical data.
-- **Source:** NIST Chemistry WebBook (https://webbook.nist.gov)
-- **Note:** Molar masses come from PubChem (NIH database) via PubChemPy library. Only ΔHf is custom.
-
 ---
 
 ## Visualization
@@ -130,7 +140,9 @@ These appear as "magic numbers" but are standard unit conversions:
 | numpy | Linear algebra, FFT, statistics, random, polynomial | 22 handlers in `plugins/numpy/python/handlers/` | 100% |
 | scipy | ODE solver (solve_ivp), physical constants (R) | `kinetics_solver.py`, `thermodynamics.py` | 10% |
 | refidx | refractiveindex.info database (ITO, Bi2Te3) | `material.py` | 100% |
-| PubChemPy | PubChem molecular data (NIH) | `molecule.py` | 30% |
+| PubChemPy | PubChem molecular data (NIH), autocomplete search | `molecule.py`, `molecule_search.py` | 30% |
+| chemicals | NIST thermochemical data (70k+ compounds: MW, Hf, Tb, Tc, Pc, omega) | `molecule.py`, `molecule_search.py` | 10% |
+| periodictable | Element properties (118 elements: mass, density, crystal structure, isotopes, X-ray) | `element_lookup.py` | 100% |
 | matplotlib | Plot/image generation | `layer_visualizer.py`, `bloch_sphere_plot.py`, `wigner_plot.py`, `hinton_plot.py`, `population_plot.py`, `matrix_histogram.py` | 100% |
 | S4 | RCWA solver for periodic nanostructures | Available, not yet used in handlers | 0% |
 | pymatgen | Crystal structures, band diagrams | Available, not yet used in handlers | 0% |

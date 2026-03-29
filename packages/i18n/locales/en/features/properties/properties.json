@@ -1,5 +1,21 @@
 {
   "properties.title": "Properties",
   "properties.empty": "Select a node to view its properties",
-  "properties.parameters": "Parameters"
+  "properties.parameters": "Parameters",
+  "molecule.search_local": "Chemical Database (70k+)",
+  "molecule.search_online": "PubChem Online (100M+)",
+  "molecule.open_periodic_table": "Open Periodic Table",
+  "molecule.periodic_table_title": "Periodic Table of Elements",
+  "molecule.selected": "Selected",
+  "element.category.alkali-metal": "Alkali Metal",
+  "element.category.alkaline-earth": "Alkaline Earth",
+  "element.category.transition-metal": "Transition Metal",
+  "element.category.post-transition": "Post-Transition",
+  "element.category.metalloid": "Metalloid",
+  "element.category.nonmetal": "Nonmetal",
+  "element.category.halogen": "Halogen",
+  "element.category.noble-gas": "Noble Gas",
+  "element.category.lanthanide": "Lanthanide",
+  "element.category.actinide": "Actinide",
+  "element.category.unknown": "Unknown"
 }

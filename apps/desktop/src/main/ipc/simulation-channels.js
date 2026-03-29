@@ -35,6 +35,8 @@ function registerSimulationChannels(mainWindow) {
     const steps = data.steps || []
     const nodeOutputs = {}
     const nodeTimings = []
+    const nodeLogs = {}
+    const nodeInputs = {}
 
     for (const step of steps) {
       const inputs = {}
@@ -42,18 +44,27 @@ function registerSimulationChannels(mainWindow) {
         inputs[mapping.portName] = nodeOutputs[mapping.sourceNodeId]?.[mapping.sourcePortName]
       }
 
+      nodeInputs[step.nodeId] = inputs
+      const stepLogs = []
+
       const id = crypto.randomUUID()
       const stepStart = Date.now()
       const result = await sendAndWait({
         id,
         type: 'execute_node',
         payload: { handler: step.handler, params: step.params || {}, inputs },
+      }, (progress) => {
+        mainWindow.webContents.send('simulation:progress', { id, ...progress })
+      }, (logEntry) => {
+        stepLogs.push({ ...logEntry, handler: step.handler, nodeId: step.nodeId })
       })
       const stepDuration = Date.now() - stepStart
 
+      nodeLogs[step.nodeId] = stepLogs
+
       if (result.type === 'error') {
         nodeTimings.push({ nodeId: step.nodeId, handler: step.handler, duration_ms: stepDuration, status: 'failed' })
-        return { error: result.payload?.message, step: step.nodeId, nodeTimings }
+        return { error: result.payload?.message, step: step.nodeId, nodeTimings, nodeLogs, nodeInputs }
       }
 
       nodeTimings.push({ nodeId: step.nodeId, handler: step.handler, duration_ms: stepDuration, status: 'completed' })
@@ -65,11 +76,11 @@ function registerSimulationChannels(mainWindow) {
 
     const outputStep = steps.find(s => s.handler === 'output_collector')
     if (!outputStep) {
-      return { error: 'No Output node in graph', nodeTimings }
+      return { error: 'No Output node in graph', nodeTimings, nodeLogs, nodeInputs }
     }
     const results = nodeOutputs[outputStep.nodeId] || {}
 
-    return { results, nodeOutputs, nodeTimings }
+    return { results, nodeOutputs, nodeTimings, nodeLogs, nodeInputs }
   })
 
   ipcMain.handle('simulation:ping', async () => {
@@ -85,6 +96,19 @@ function registerSimulationChannels(mainWindow) {
 
   ipcMain.handle('simulation:status', () => {
     return isRunning()
+  })
+
+  ipcMain.handle('simulation:search', async (_event, payload) => {
+    if (!isRunning()) {
+      return { type: 'error', payload: { message: 'Python not connected' } }
+    }
+    const id = crypto.randomUUID()
+    try {
+      const result = await sendAndWait({ id, type: 'execute_node', payload: { handler: payload.handler, params: { query: payload.query, symbol: payload.query, source: payload.source || 'chemicals' }, inputs: {} } })
+      return result
+    } catch (e) {
+      return { type: 'error', payload: { message: e.message } }
+    }
   })
 
   ipcMain.handle('simulation:load-domain', async (_event, domain) => {

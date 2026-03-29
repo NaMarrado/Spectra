@@ -8,5 +8,9 @@
   },
   "devDependencies": {
     "electron": "^34.0.0"
+  },
+  "dependencies": {
+    "express": "^4.22.1",
+    "express-oas-generator": "^1.0.48"
   }
 }

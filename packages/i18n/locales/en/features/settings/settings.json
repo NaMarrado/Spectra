@@ -1,0 +1,7 @@
+{
+  "settings.title": "Settings",
+  "settings.general": "General",
+  "settings.terminal_position": "Node Terminal Position",
+  "settings.terminal_below": "Below node",
+  "settings.terminal_left": "Left of node"
+}

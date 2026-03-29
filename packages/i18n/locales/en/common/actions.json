@@ -2,6 +2,7 @@
   "common.run": "Run",
   "common.stop": "Stop",
   "common.save": "Save",
+  "common.save_as": "Save As",
   "common.undo": "Undo",
   "common.redo": "Redo",
   "common.delete": "Delete",

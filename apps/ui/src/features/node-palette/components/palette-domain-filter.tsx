@@ -58,7 +58,7 @@ export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onTo
         }}
       >
         {isAll ? (
-          <span>{t('palette.domains')} {'\u25BE'}</span>
+          <span>{t('palette.domains')}</span>
         ) : (
           <div className="flex items-center gap-1 overflow-hidden flex-1">
             {domains.filter((d) => active.has(d)).map((d) => (
@@ -72,7 +72,16 @@ export function PaletteDomainFilter({ domains, active, isAll, domainCounts, onTo
             ))}
           </div>
         )}
-        <span className="ml-auto text-[9px]" style={{ color: 'var(--text-muted)' }}>{'\u25BE'}</span>
+        <span
+          className="ml-auto text-[9px]"
+          style={{
+            color: 'var(--text-primary)',
+            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: 'transform 0.15s ease',
+          }}
+        >
+          {'\u25B4'}
+        </span>
       </button>
 
       {open && (

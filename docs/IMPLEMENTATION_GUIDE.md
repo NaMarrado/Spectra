@@ -59,7 +59,8 @@ For each function:
    - One handler per function (CLAUDE.md #5)
    - Direct library call, zero custom code (CLAUDE.md #10)
    - No fallbacks (CLAUDE.md #7)
-   - Signature: `def handle_xxx(params, inputs, request_id)`
+   - Signature: `def handle_xxx(params, inputs, request_id, log=None)`
+   - **MUST include per-call logging** — see Logging section below
 
 2. **Register** — `plugins/{domain}/python/handlers/__init__.py`
    - `register_lazy_handler('name', 'handlers.module', 'handle_func', domain='xxx')`
@@ -127,6 +128,92 @@ Every output port type needs a viewer. Check `apps/ui/src/features/viewers/`.
 - Detection: `detectKey` matching result keys
 - Tags: viewers have `tags?: string[]` — only show when relevant domain nodes are in graph
 - i18n: `packages/i18n/locales/{en,cs}/features/viewers/viewers.json`
+
+## Step 6b: Per-Handler Logging
+
+**EVERY handler MUST log every library call.** Worker.py provides automatic input/output/timing logs, but handlers must log the DETAILS — what library function was called, with what args, what it returned.
+
+### How it works
+
+Worker (`python/sim-engine/src/execution/worker.py`) passes `log` (a `NodeLogger` instance) to every handler. `NodeLogger` is defined in `python/sim-engine/src/ipc/message_builder.py` and sends structured logs over CBOR IPC.
+
+### Handler signature
+
+```python
+def handle_xxx(params, inputs, request_id, log=None):
+```
+
+`log=None` for backwards compatibility — handlers without logging still work (worker catches TypeError).
+
+### Logging API
+
+```python
+log.info(message, data_dict)   # normal operation
+log.warn(message, data_dict)   # non-fatal issue (e.g. property not found, data skipped)
+log.error(message, data_dict)  # error (also sent via send_error)
+log.debug(message, data_dict)  # verbose detail
+```
+
+### What to log
+
+1. **Every library function call** — function name, arguments, return value
+2. **Every computation** — formula used, intermediate values, final result
+3. **Every skip** — property not found, data missing, why it was skipped
+4. **Every conversion** — unit conversion, type conversion, divisors applied
+
+### Example: simple property lookup
+
+```python
+def handle_molecule(params, inputs, request_id, log=None):
+    cas = params.get('compound', {}).get('cas', '')
+    if log:
+        log.info(f"Looking up CAS {cas}")
+
+    # In property loop:
+    try:
+        val = MW(cas)
+        if val is not None:
+            result['molar_mass'] = val
+            if log:
+                log.info(f"chemicals.MW('{cas}') = {val}")
+    except Exception:
+        if log:
+            log.warn(f"chemicals.MW('{cas}') — no data available")
+```
+
+### Example: computation handler
+
+```python
+def handle_kinetics_solver(params, inputs, request_id, log=None):
+    kf = reaction.get('rate_forward', 0.1)
+    Ea = reaction.get('activation_energy', 50.0)
+    temp_factor = np.exp(-Ea * 1000 / (GAS_CONSTANT * temperature))
+    kf_eff = kf * temp_factor
+
+    if log:
+        log.info(f"Arrhenius: kf={kf} * exp(-{Ea}*1000 / ({GAS_CONSTANT:.3f}*{temperature})) = {kf_eff:.6e}")
+        log.info(f"solve_ivp(method={method}, t=[0, {time_span}], y0={y0}, rtol={rtol}, atol={atol})")
+
+    sol = solve_ivp(...)
+
+    if log:
+        log.info(f"solve_ivp completed — {len(sol.t)} points, success={sol.success}")
+```
+
+### Rules
+
+- `if log:` guard on every log call (backwards compatibility)
+- Log the EXACT library function name: `chemicals.MW`, `scipy.integrate.solve_ivp`, `periodictable.Fe.mass`
+- Log return values — full for scalars, summarized for arrays (`[200 points]`)
+- Log skipped properties as `warn`, not silently
+- No generic messages like "Executing handler" — worker already does that
+- Keep log messages concise — one line per library call
+
+### Where logs appear
+
+- **Per-node terminal** — rozkliknutelný panel na každém nodu na canvasu
+- **Global terminal** — tab v sidebar results panelu, chronologicky všechny nody
+- **API** — `GET /api/node/:id/logs`, `POST /api/run` response obsahuje `nodeLogs`
 
 ## Step 7: Audit + test
 

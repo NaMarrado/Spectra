@@ -1,4 +1,4 @@
-export type ParamType = 'number' | 'range' | 'select' | 'boolean' | 'text'
+export type ParamType = 'number' | 'range' | 'select' | 'boolean' | 'text' | 'search'
 
 export interface ParamDefinition {
   name: string
@@ -9,4 +9,5 @@ export interface ParamDefinition {
   max?: number
   step?: number
   options?: { label: string; value: string }[]
+  searchHandler?: string
 }

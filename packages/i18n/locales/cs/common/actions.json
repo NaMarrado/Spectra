@@ -2,6 +2,7 @@
   "common.run": "Spustit",
   "common.stop": "Zastavit",
   "common.save": "Uložit",
+  "common.save_as": "Uložit jako",
   "common.undo": "Zpět",
   "common.redo": "Znovu",
   "common.delete": "Smazat",

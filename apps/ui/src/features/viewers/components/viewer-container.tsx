@@ -19,6 +19,7 @@ const VIEWERS: Record<string, React.LazyExoticComponent<React.ComponentType>> = 
   histogram: lazy(() => import('../histogram-viewer/components/histogram-viewer').then((m) => ({ default: m.HistogramViewer }))),
   floquet: lazy(() => import('../floquet-viewer/components/floquet-viewer').then((m) => ({ default: m.FloquetViewer }))),
   fit: lazy(() => import('../fit-viewer/components/fit-viewer').then((m) => ({ default: m.FitViewer }))),
+  terminal: lazy(() => import('../terminal-viewer/components/terminal-viewer').then((m) => ({ default: m.TerminalViewer }))),
 }
 
 export function ViewerContainer() {

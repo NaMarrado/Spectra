@@ -73,9 +73,17 @@ Read the ACTUAL code — don't trust pre-written contracts:
 13. **Check accuracy/speed tradeoff** — expose select if alternative exists in LIBRARIES.md (CLAUDE.md #18)
 14. **Never run Python on Windows** — WSL only (CLAUDE.md #19)
 
+### Per-handler logging (MANDATORY)
+
+15. **Every handler MUST have detailed logging.** Signature: `def handle_xxx(params, inputs, request_id, log=None)`. Log every library call, every result, every skip. See `docs/IMPLEMENTATION_GUIDE.md` Step 6b for full spec.
+16. **`if log:` guard** on every log call for backwards compatibility.
+17. **Log exact library function names** — `chemicals.MW`, `scipy.integrate.solve_ivp`, not generic "computing".
+18. **Log skipped properties as `warn`** — `log.warn(f"chemicals.Hfs('{cas}') — no data")`.
+19. **Log computations** — show formula, intermediate values, result. E.g. `log.info(f"ΔH = {Hf_products} - {Hf_reactants} = {delta_H} kJ")`.
+
 ### Technical context
 
-15. **CBOR IPC** — numpy arrays serialize natively. `.tolist()` is optional.
+20. **CBOR IPC** — numpy arrays serialize natively. `.tolist()` is optional.
 16. **CUSTOM_CODE_REGISTRY.md** — READ BEFORE flagging custom code. reaction.py is legitimate connector.
 17. **Python is source of truth** — TS adapts to Python, not reverse.
 18. **Port types** — only from `packages/graph-engine/src/model/data-types.ts`.

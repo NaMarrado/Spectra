@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@chemistry/elements": "^3.1.3",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
     "@spectra/i18n": "workspace:^",
     "@tanstack/react-table": "^8.21.3",
     "@xyflow/react": "^12.10.1",

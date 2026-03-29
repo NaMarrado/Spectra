@@ -20,7 +20,7 @@ interface SpectraAPI {
   }
   simulation: {
     runNode: (payload: { handler: string; params: Record<string, unknown>; inputs: Record<string, unknown> }) => Promise<unknown>
-    runGraph: (data: { steps: unknown[] }) => Promise<{ results?: Record<string, unknown>; nodeOutputs?: Record<string, unknown>; error?: string }>
+    runGraph: (data: { steps: unknown[] }) => Promise<{ results?: Record<string, unknown>; nodeOutputs?: Record<string, unknown>; nodeLogs?: Record<string, unknown[]>; nodeInputs?: Record<string, Record<string, unknown>>; error?: string }>
     ping: () => Promise<boolean>
     status: () => Promise<boolean>
     onProgress: (cb: (data: unknown) => void) => () => void

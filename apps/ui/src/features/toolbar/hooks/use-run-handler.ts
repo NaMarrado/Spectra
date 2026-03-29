@@ -15,6 +15,8 @@ export function useRunHandler() {
   const failRun = useSimulationStore((s) => s.failRun)
   const addNodeTiming = useSimulationStore((s) => s.addNodeTiming)
   const setPerNodeOutputs = useSimulationStore((s) => s.setPerNodeOutputs)
+  const setNodeLogs = useSimulationStore((s) => s.setNodeLogs)
+  const setNodeInputs = useSimulationStore((s) => s.setNodeInputs)
   const setDomain = useSimulationStore((s) => s.setDomain)
   const setMetrics = useSimulationStore((s) => s.setMetrics)
 
@@ -60,6 +62,8 @@ export function useRunHandler() {
 
       completeRun(allResults, duration)
       setPerNodeOutputs(nodeOutputs)
+      setNodeLogs(data.nodeLogs ?? {})
+      setNodeInputs(data.nodeInputs ?? {})
       for (const ti of timings) { addNodeTiming(ti) }
       logger.info('simulation', 'Run completed', { duration, nodeCount: nodes.length })
 
@@ -75,7 +79,7 @@ export function useRunHandler() {
       logger.error('simulation', 'Run failed', { error: errMsg })
       addRun({ id: `run-${Date.now()}`, timestamp: new Date().toISOString(), duration: Date.now() - startTime, status: 'failed', nodeCount: nodes.length, edgeCount: edges.length, params: {}, results: null, error: errMsg })
     }
-  }, [simStatus, locale, startRun, completeRun, failRun, addNodeTiming, setPerNodeOutputs, setDomain, setMetrics])
+  }, [simStatus, locale, startRun, completeRun, failRun, addNodeTiming, setPerNodeOutputs, setNodeLogs, setNodeInputs, setDomain, setMetrics])
 
   const handleCancel = useCallback(() => {
     failRun(t('common.cancelled'))

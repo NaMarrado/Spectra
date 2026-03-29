@@ -16,5 +16,6 @@
   "view_switcher.fft": "FFT",
   "view_switcher.histogram": "Histogram",
   "view_switcher.floquet": "Floquet",
-  "view_switcher.fit": "Fit"
+  "view_switcher.fit": "Fit",
+  "view_switcher.terminal": "Terminál"
 }
