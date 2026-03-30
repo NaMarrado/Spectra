@@ -10,7 +10,7 @@ let lastNodeLogs = null
 let lastNodeInputs = null
 let lastNodeOutputs = null
 
-function startAPIServer(window, port = 3777) {
+function startAPIServer(window, port) {
   mainWindow = window
   const app = express()
 
