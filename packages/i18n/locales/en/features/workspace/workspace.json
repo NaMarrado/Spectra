@@ -1,5 +1,6 @@
 {
   "workspace.rename": "Rename",
   "workspace.close": "Close",
-  "workspace.new": "New workspace"
+  "workspace.new": "New workspace",
+  "workspace.untitled": "Untitled"
 }

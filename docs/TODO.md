@@ -5,6 +5,14 @@ udelat nejaky error system jako ze bychom to ukazovali tem lidem nebo tak, treba
 V nodech chybi preklady - chybi i u nazvu tech nodu
 podivat se jestli existuje library na mixovani dna ras a tak
 
+opravit TS errory (61 jich je, 
+● Bash(cd D:/Projects/Spectra/apps/ui && npx tsc --noEmit 2>&1 | grep -c "error TS")
+  ⎿  61
+  ⎿  (timeout 2m)
+)
+
+
+
 hele mozna bych tam dal nejaky gpu/cpu/memory tracker do toho popupu na ten reset co? Ze by se tam ukazovalo kolik to zatezuje a tak, jako kolik zatezujeme jen my nemyslim cely system, dalo by se tohle implementovat?   
 
 ● Jo, to jde. Python běží ve WSL takže máme přístup k /proc/self/status — RSS (kolik RAM zabírá náš Python process), CPU time přes resource.getrusage(). Všechno built-in, žádná nová závislost.

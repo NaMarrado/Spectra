@@ -17,5 +17,6 @@
   "element.category.noble-gas": "Vzácný plyn",
   "element.category.lanthanide": "Lanthanoid",
   "element.category.actinide": "Aktinoid",
-  "element.category.unknown": "Neznámý"
+  "element.category.unknown": "Neznámý",
+  "molecule.no_results": "Žádné výsledky"
 }

@@ -17,5 +17,6 @@
   "element.category.noble-gas": "Noble Gas",
   "element.category.lanthanide": "Lanthanide",
   "element.category.actinide": "Actinide",
-  "element.category.unknown": "Unknown"
+  "element.category.unknown": "Unknown",
+  "molecule.no_results": "No results"
 }

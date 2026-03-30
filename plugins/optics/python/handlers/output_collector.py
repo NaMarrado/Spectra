@@ -18,6 +18,7 @@ DETECTORS = {
     "concentration": lambda v: isinstance(v, list) and len(v) > 0 and isinstance(v[0], dict) and "time" in v[0],
     "thermodynamics": lambda v: isinstance(v, dict) and "delta_H_kJ" in v and "K_equilibrium" in v,
     "molecule": lambda v: isinstance(v, dict) and "molar_mass" in v and ("formula" in v or "name" in v),
+    "reaction": lambda v: isinstance(v, dict) and "reactants" in v and "products" in v,
 }
 
 

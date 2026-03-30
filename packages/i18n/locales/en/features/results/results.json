@@ -62,5 +62,12 @@
   "results.summary.band_ir": "IR (1400nm+)",
   "results.summary.delta_g": "\u0394G (kJ/mol)",
   "results.summary.k_eq": "K\u2091\u2091",
-  "results.summary.input": "Input"
+  "results.summary.input": "Input",
+  "results.terminal.empty": "Run a simulation to see logs",
+  "results.terminal.no_logs": "No logs yet",
+  "results.terminal.title": "Terminal",
+  "results.node_data.params": "Params",
+  "results.node_data.input": "Input",
+  "results.node_data.output": "Output",
+  "results.node_data.keys": "keys"
 }

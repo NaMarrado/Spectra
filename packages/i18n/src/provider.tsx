@@ -19,6 +19,7 @@ import enNodesQuantum from '../locales/en/features/nodes/quantum.json'
 import enNodesChemistry from '../locales/en/features/nodes/chemistry.json'
 import enNodesNumpy from '../locales/en/features/nodes/numpy.json'
 import enNodesUtility from '../locales/en/features/nodes/utility.json'
+import enSettings from '../locales/en/features/settings/settings.json'
 
 import csCommon from '../locales/cs/common/actions.json'
 import csToolbar from '../locales/cs/features/toolbar/toolbar.json'
@@ -38,10 +39,11 @@ import csNodesQuantum from '../locales/cs/features/nodes/quantum.json'
 import csNodesChemistry from '../locales/cs/features/nodes/chemistry.json'
 import csNodesNumpy from '../locales/cs/features/nodes/numpy.json'
 import csNodesUtility from '../locales/cs/features/nodes/utility.json'
+import csSettings from '../locales/cs/features/settings/settings.json'
 
 const translations: Record<Locale, TranslationDict> = {
-  en: { ...enCommon, ...enToolbar, ...enCanvas, ...enPalette, ...enProperties, ...enResults, ...enStatusBar, ...enWorkspace, ...enViewSwitcher, ...enViewerDetail, ...enViewers, ...enRunList, ...enRunHistory, ...enNodesOptics, ...enNodesQuantum, ...enNodesChemistry, ...enNodesNumpy, ...enNodesUtility },
-  cs: { ...csCommon, ...csToolbar, ...csCanvas, ...csPalette, ...csProperties, ...csResults, ...csStatusBar, ...csWorkspace, ...csViewSwitcher, ...csViewerDetail, ...csViewers, ...csRunList, ...csRunHistory, ...csNodesOptics, ...csNodesQuantum, ...csNodesChemistry, ...csNodesNumpy, ...csNodesUtility },
+  en: { ...enCommon, ...enToolbar, ...enCanvas, ...enPalette, ...enProperties, ...enResults, ...enStatusBar, ...enWorkspace, ...enViewSwitcher, ...enViewerDetail, ...enViewers, ...enRunList, ...enRunHistory, ...enNodesOptics, ...enNodesQuantum, ...enNodesChemistry, ...enNodesNumpy, ...enNodesUtility, ...enSettings },
+  cs: { ...csCommon, ...csToolbar, ...csCanvas, ...csPalette, ...csProperties, ...csResults, ...csStatusBar, ...csWorkspace, ...csViewSwitcher, ...csViewerDetail, ...csViewers, ...csRunList, ...csRunHistory, ...csNodesOptics, ...csNodesQuantum, ...csNodesChemistry, ...csNodesNumpy, ...csNodesUtility, ...csSettings },
 }
 
 interface I18nContextValue {

@@ -62,5 +62,12 @@
   "results.summary.band_ir": "IR (1400nm+)",
   "results.summary.delta_g": "\u0394G (kJ/mol)",
   "results.summary.k_eq": "K\u2091\u2091",
-  "results.summary.input": "Vstup"
+  "results.summary.input": "Vstup",
+  "results.terminal.empty": "Spusťte simulaci pro zobrazení logů",
+  "results.terminal.no_logs": "Zatím žádné logy",
+  "results.terminal.title": "Terminál",
+  "results.node_data.params": "Parametry",
+  "results.node_data.input": "Vstup",
+  "results.node_data.output": "Výstup",
+  "results.node_data.keys": "klíčů"
 }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useT } from '@spectra/i18n'
 import { useSimulationStore } from '../../../stores/simulation-store'
 import { useSettingsStore } from '../../../stores/settings-store'
 
@@ -21,6 +22,7 @@ interface Props {
 }
 
 export const NodeTerminal = React.memo(function NodeTerminal({ nodeId }: Props) {
+  const { t } = useT()
   const logs = useSimulationStore((s) => s.nodeLogs[nodeId])
   const position = useSettingsStore((s) => s.terminalPosition)
   const [open, setOpen] = useState(false)
@@ -54,7 +56,7 @@ export const NodeTerminal = React.memo(function NodeTerminal({ nodeId }: Props) 
         style={{ background: 'var(--bg-deep)', color: 'var(--text-muted)', border: '1px solid var(--border-subtle)' }}
         onClick={(e) => { e.stopPropagation(); e.preventDefault(); setOpen(!open) }}
       >
-        {open ? openIcon : closedIcon} Terminal ({count})
+        {open ? openIcon : closedIcon} {t('results.terminal.title')} ({count})
       </button>
       {open && (
         <div
@@ -85,11 +87,11 @@ export const NodeTerminal = React.memo(function NodeTerminal({ nodeId }: Props) 
             className="px-2 py-1 text-[9px] font-semibold uppercase tracking-wider"
             style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)', flexShrink: 0, direction: 'ltr' }}
           >
-            Terminal ({count})
+            {t('results.terminal.title')} ({count})
           </div>
           <div className="flex-1 overflow-y-auto px-1.5 py-1" style={{ direction: 'ltr', userSelect: 'text', cursor: 'text' }}>
             {count === 0 ? (
-              <div className="py-4 text-center" style={{ color: 'var(--text-muted)' }}>No logs yet</div>
+              <div className="py-4 text-center" style={{ color: 'var(--text-muted)' }}>{t('results.terminal.no_logs')}</div>
             ) : (
               logs!.map((entry, i) => {
                 const icon = LEVEL_ICON[entry.level] || '\u25B6'

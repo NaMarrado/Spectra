@@ -24,6 +24,7 @@ function SearchSection({ title, source, searchHandler, onSelect }: {
   searchHandler: string
   onSelect: (r: SearchResult) => void
 }) {
+  const { t } = useT()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchResult[]>([])
   const [loading, setLoading] = useState(false)
@@ -102,7 +103,7 @@ function SearchSection({ title, source, searchHandler, onSelect }: {
       )}
       {open && results.length === 0 && !loading && query.length >= 1 && (
         <div className="mt-1 rounded px-2 py-1.5 text-[10px]" style={{ background: 'var(--bg-base)', border: '1px solid var(--border-default)', color: 'var(--text-muted)' }}>
-          No results
+          {t('molecule.no_results')}
         </div>
       )}
     </div>

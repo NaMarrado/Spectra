@@ -62,7 +62,7 @@ export function WorkspaceTab({ id, name, active, isDirty, canClose, onActivate, 
             onKeyDown={handleKeyDown}
           />
         ) : (
-          <span>{name}{isDirty ? ' *' : ''}</span>
+          <span>{name === 'Untitled' ? t('workspace.untitled') : name}{isDirty ? ' *' : ''}</span>
         )}
       </div>
 

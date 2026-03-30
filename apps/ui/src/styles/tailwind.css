@@ -44,7 +44,7 @@
     transform: translate(-50%, -50%) scale(1.25) !important;
   }
 
-  /* Viewer pages — kill ALL focus/selection/outline */
+  /* Viewer pages — kill outline/focus rings (Plotly, 3Dmol click artifacts) */
   .viewer-no-focus,
   .viewer-no-focus *,
   .viewer-no-focus *:focus,
@@ -53,12 +53,6 @@
     outline: none !important;
     box-shadow: none !important;
     -webkit-tap-highlight-color: transparent !important;
-    -webkit-user-select: none !important;
-    user-select: none !important;
-  }
-
-  .viewer-no-focus *::selection {
-    background: transparent !important;
   }
 
   /* Number inputs — kill spinner arrows */

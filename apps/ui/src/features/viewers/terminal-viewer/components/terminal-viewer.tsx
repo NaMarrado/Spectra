@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useT } from '@spectra/i18n'
 import { useSimulationStore, type NodeLog } from '../../../../stores/simulation-store'
 
 const LEVEL_STYLES: Record<string, { icon: string; color: string }> = {
@@ -15,6 +16,7 @@ function formatTimestamp(ts: number): string {
 }
 
 export function TerminalViewer() {
+  const { t } = useT()
   const nodeLogs = useSimulationStore((s) => s.nodeLogs)
   const status = useSimulationStore((s) => s.status)
 
@@ -32,7 +34,7 @@ export function TerminalViewer() {
   if (status === 'idle' || allLogs.length === 0) {
     return (
       <div className="flex-1 flex items-center justify-center" style={{ background: 'var(--bg-base)' }}>
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Run a simulation to see logs</p>
+        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{t('results.terminal.empty')}</p>
       </div>
     )
   }

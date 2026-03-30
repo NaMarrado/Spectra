@@ -20,5 +20,9 @@
   "common.simulation_result": "Simulation result",
   "common.layer_stack": "Layer stack",
   "common.error": "Error",
-  "common.input": "Input"
+  "common.input": "Input",
+  "common.yes": "Yes",
+  "common.no": "No",
+  "common.items": "items",
+  "common.count": "Count"
 }

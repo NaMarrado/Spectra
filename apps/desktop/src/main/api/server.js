@@ -37,14 +37,39 @@ function startAPIServer(window, port = 3777) {
     res.json({ results: lastResults })
   })
 
+  const VIEW_DETECTORS = [
+    { id: 'spectrum', key: 'spectrum' },
+    { id: 'layers', key: 'image' },
+    { id: 'electrical', key: 'electrical' },
+    { id: 'profitability', key: 'profitability' },
+    { id: 'dynamics', key: 'dynamics' },
+    { id: 'quantum-state', key: 'quantum_state' },
+    { id: 'wigner', key: 'wigner' },
+    { id: 'q-function', key: 'q_function' },
+    { id: 'correlation', key: 'correlation' },
+    { id: 'power-spectrum', key: 'spectrum_result' },
+    { id: 'matrix', key: 'matrix_result' },
+    { id: 'fft', key: 'fft_data' },
+    { id: 'histogram', key: 'histogram' },
+    { id: 'floquet', key: 'floquet' },
+    { id: 'fit', key: 'fit' },
+    { id: 'kinetics', key: 'concentration' },
+    { id: 'thermodynamics', key: 'thermodynamics' },
+    { id: 'molecule', key: 'molecule' },
+    { id: 'reaction', key: 'reaction' },
+    { id: 'molecule_3d', key: 'molecule' },
+  ]
+
   app.get('/api/views', (req, res) => {
     const views = ['summary', 'data']
     if (lastResults) {
-      if (lastResults.spectrum) views.push('spectrum')
-      if (lastResults.image) views.push('layers')
-      if (lastResults.electrical) views.push('electrical')
-      if (lastResults.profitability) views.push('profitability')
+      for (const { id, key } of VIEW_DETECTORS) {
+        if (lastResults[key]) {
+          views.push(id)
+        }
+      }
     }
+    views.push('terminal')
     res.json({ views })
   })
 

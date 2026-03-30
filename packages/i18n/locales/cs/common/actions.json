@@ -20,5 +20,9 @@
   "common.simulation_result": "Výsledek simulace",
   "common.layer_stack": "Struktura vrstev",
   "common.error": "Chyba",
-  "common.input": "Vstup"
+  "common.input": "Vstup",
+  "common.yes": "Ano",
+  "common.no": "Ne",
+  "common.items": "položek",
+  "common.count": "Počet"
 }

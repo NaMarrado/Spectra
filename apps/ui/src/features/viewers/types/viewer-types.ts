@@ -23,6 +23,11 @@ export const VIEW_DEFINITIONS: ViewDefinition[] = [
   { id: 'histogram', labelKey: 'view_switcher.histogram', detectKey: 'histogram', tags: ['numpy'] },
   { id: 'floquet', labelKey: 'view_switcher.floquet', detectKey: 'floquet', tags: ['quantum'] },
   { id: 'fit', labelKey: 'view_switcher.fit', detectKey: 'fit', tags: ['numpy'] },
+  { id: 'kinetics', labelKey: 'view_switcher.kinetics', detectKey: 'concentration', tags: ['chemistry'] },
+  { id: 'thermodynamics', labelKey: 'view_switcher.thermodynamics', detectKey: 'thermodynamics', tags: ['chemistry'] },
+  { id: 'molecule', labelKey: 'view_switcher.molecule', detectKey: 'molecule', tags: ['chemistry'] },
+  { id: 'reaction', labelKey: 'view_switcher.reaction', detectKey: 'reaction', tags: ['chemistry'] },
+  { id: 'molecule_3d', labelKey: 'view_switcher.molecule_3d', detectKey: 'molecule', tags: ['chemistry'] },
   { id: 'data', labelKey: 'view_switcher.data', universal: true },
   { id: 'terminal', labelKey: 'view_switcher.terminal', universal: true },
 ]

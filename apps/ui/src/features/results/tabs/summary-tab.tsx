@@ -7,16 +7,16 @@ function formatKey(key: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
-function formatValue(value: unknown): string {
+function formatValue(value: unknown, t: (key: string) => string): string {
   if (value === null || value === undefined) return '-'
-  if (typeof value === 'boolean') return value ? 'Yes' : 'No'
+  if (typeof value === 'boolean') return value ? t('common.yes') : t('common.no')
   if (typeof value === 'number') {
     if (Number.isInteger(value)) return String(value)
     if (Math.abs(value) < 0.001 || Math.abs(value) > 1e6) return value.toExponential(4)
     return value.toPrecision(6)
   }
   if (typeof value === 'string') return value
-  if (Array.isArray(value)) return `[${value.length} items]`
+  if (Array.isArray(value)) return `[${value.length} ${t('common.items')}]`
   if (typeof value === 'object') {
     return Object.entries(value as Record<string, unknown>)
       .map(([k, v]) => `${k}: ${v}`)
@@ -52,7 +52,7 @@ export function SummaryTab() {
               <SectionTitle text={formatKey(sectionKey)} />
               <div className="grid grid-cols-2 gap-2 mb-3">
                 {entries.map(([k, v]) => (
-                  <MetricCard key={k} label={formatKey(k)} value={formatValue(v)} />
+                  <MetricCard key={k} label={formatKey(k)} value={formatValue(v, t)} />
                 ))}
               </div>
             </div>
@@ -64,7 +64,7 @@ export function SummaryTab() {
             <div key={sectionKey}>
               <SectionTitle text={formatKey(sectionKey)} />
               <div className="grid grid-cols-2 gap-2 mb-3">
-                <MetricCard label={t('results.summary.nodes_executed').replace(/\d+/, '') || 'Count'} value={`${sectionValue.length} items`} />
+                <MetricCard label={t('common.count')} value={`${sectionValue.length} ${t('common.items')}`} />
               </div>
             </div>
           )
@@ -73,7 +73,7 @@ export function SummaryTab() {
         return (
           <div key={sectionKey}>
             <div className="grid grid-cols-2 gap-2 mb-3">
-              <MetricCard label={formatKey(sectionKey)} value={formatValue(sectionValue)} />
+              <MetricCard label={formatKey(sectionKey)} value={formatValue(sectionValue, t)} />
             </div>
           </div>
         )

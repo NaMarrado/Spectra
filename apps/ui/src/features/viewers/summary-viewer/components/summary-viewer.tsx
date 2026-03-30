@@ -9,16 +9,16 @@ function formatKey(key: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
-function formatValue(value: unknown): string {
+function formatValue(value: unknown, t: (key: string) => string): string {
   if (value === null || value === undefined) return '-'
-  if (typeof value === 'boolean') return value ? 'Yes' : 'No'
+  if (typeof value === 'boolean') return value ? t('common.yes') : t('common.no')
   if (typeof value === 'number') {
     if (Number.isInteger(value)) return String(value)
     if (Math.abs(value) < 0.001 || Math.abs(value) > 1e6) return value.toExponential(4)
     return value.toPrecision(6)
   }
   if (typeof value === 'string') return value
-  if (Array.isArray(value)) return `[${value.length} items]`
+  if (Array.isArray(value)) return `[${value.length} ${t('common.items')}]`
   if (typeof value === 'object') {
     return Object.entries(value as Record<string, unknown>)
       .map(([k, v]) => `${k}: ${v}`)
@@ -54,7 +54,7 @@ export function SummaryViewer() {
           return (
             <MetricSection key={sectionKey} title={formatKey(sectionKey)}>
               {entries.map(([k, v]) => (
-                <MetricCard key={k} label={formatKey(k)} value={formatValue(v)} />
+                <MetricCard key={k} label={formatKey(k)} value={formatValue(v, t)} />
               ))}
             </MetricSection>
           )
@@ -63,14 +63,14 @@ export function SummaryViewer() {
         if (Array.isArray(sectionValue)) {
           return (
             <MetricSection key={sectionKey} title={formatKey(sectionKey)}>
-              <MetricCard label="Data Points" value={`${sectionValue.length}`} />
+              <MetricCard label={t('viewers.summary.data_points')} value={`${sectionValue.length}`} />
             </MetricSection>
           )
         }
 
         return (
           <MetricSection key={sectionKey} title={formatKey(sectionKey)}>
-            <MetricCard label={formatKey(sectionKey)} value={formatValue(sectionValue)} />
+            <MetricCard label={formatKey(sectionKey)} value={formatValue(sectionValue, t)} />
           </MetricSection>
         )
       })}

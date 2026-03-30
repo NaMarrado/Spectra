@@ -1,5 +1,6 @@
 {
   "workspace.rename": "Přejmenovat",
   "workspace.close": "Zavřít",
-  "workspace.new": "Nový pracovní prostor"
+  "workspace.new": "Nový pracovní prostor",
+  "workspace.untitled": "Bez názvu"
 }

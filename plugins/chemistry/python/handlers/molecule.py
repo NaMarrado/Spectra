@@ -233,4 +233,18 @@ def handle_molecule(params, inputs, request_id, log=None):
     if log:
         log.info(f"Returning {len(result)} properties")
 
+    cid = result.get('pubchem_cid') or (compound_data or {}).get('pubchem_cid')
+    if cid:
+        try:
+            import requests
+            sdf_url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/SDF?record_type=3d"
+            sdf_resp = requests.get(sdf_url, timeout=10)
+            if sdf_resp.status_code == 200 and sdf_resp.text.strip():
+                result['mol_sdf_3d'] = sdf_resp.text
+                if log:
+                    log.info(f"Fetched 3D SDF from PubChem (CID {cid})")
+        except Exception:
+            if log:
+                log.info("3D SDF fetch failed — 3D viewer will be unavailable")
+
     return {'molecule': result}

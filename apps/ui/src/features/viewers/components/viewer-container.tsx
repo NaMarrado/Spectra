@@ -19,6 +19,11 @@ const VIEWERS: Record<string, React.LazyExoticComponent<React.ComponentType>> = 
   histogram: lazy(() => import('../histogram-viewer/components/histogram-viewer').then((m) => ({ default: m.HistogramViewer }))),
   floquet: lazy(() => import('../floquet-viewer/components/floquet-viewer').then((m) => ({ default: m.FloquetViewer }))),
   fit: lazy(() => import('../fit-viewer/components/fit-viewer').then((m) => ({ default: m.FitViewer }))),
+  kinetics: lazy(() => import('../kinetics-viewer/components/kinetics-viewer').then((m) => ({ default: m.KineticsViewer }))),
+  thermodynamics: lazy(() => import('../thermodynamics-viewer/components/thermodynamics-viewer').then((m) => ({ default: m.ThermodynamicsViewer }))),
+  molecule: lazy(() => import('../molecule-viewer/components/molecule-viewer').then((m) => ({ default: m.MoleculeViewer }))),
+  reaction: lazy(() => import('../reaction-viewer/components/reaction-viewer').then((m) => ({ default: m.ReactionViewer }))),
+  molecule_3d: lazy(() => import('../molecule-3d-viewer/components/molecule-3d-viewer').then((m) => ({ default: m.Molecule3dViewer }))),
   terminal: lazy(() => import('../terminal-viewer/components/terminal-viewer').then((m) => ({ default: m.TerminalViewer }))),
 }
 

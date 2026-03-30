@@ -17,5 +17,10 @@
   "view_switcher.histogram": "Histogram",
   "view_switcher.floquet": "Floquet",
   "view_switcher.fit": "Fit",
-  "view_switcher.terminal": "Terminál"
+  "view_switcher.terminal": "Terminál",
+  "view_switcher.kinetics": "Kinetika",
+  "view_switcher.thermodynamics": "Termodynamika",
+  "view_switcher.molecule": "Molekula",
+  "view_switcher.reaction": "Reakce",
+  "view_switcher.molecule_3d": "3D Struktura"
 }

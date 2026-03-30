@@ -14,6 +14,7 @@ export function MetricCard({ label, value, highlight }: MetricCardProps) {
           color: highlight ? 'var(--node-source)' : 'var(--text-primary)',
           wordBreak: 'break-all',
           lineHeight: 1.3,
+          whiteSpace: 'pre-line',
         }}
       >
         {value}
